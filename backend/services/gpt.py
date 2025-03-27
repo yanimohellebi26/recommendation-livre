@@ -1,46 +1,55 @@
-import os
-from dotenv import load_dotenv
 from openai import OpenAI
+import os
 
-load_dotenv()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-async def generate_recommendation(title: str, feeling: str, book_info: dict) -> str:
-    description = book_info.get("description", "")
-    subjects = book_info.get("subjects", [])
-    subjects_text = ", ".join(subjects[:5])  # max 5 sujets
-
+def generate_recommendation(title: str, feeling: str) -> str:
     prompt = f"""
-Tu es un assistant littéraire.
+L'utilisateur a adoré le livre « {title} ».
+Il a précisé ce qu’il a le plus aimé : {feeling}.
 
-L'utilisateur a aimé le livre "{title}".
-Il a aimé particulièrement : "{feeling}"
+Tu es un expert littéraire très pointu. Tu dois proposer **trois suggestions de livres** parfaitement argumentées et différenciées. Chaque suggestion doit être cohérente avec le ressenti de l'utilisateur et bien ancrée dans une logique de recommandation littéraire.
 
-Description du livre :
-{description if description else "Non disponible"}
+Voici les trois angles attendus :
 
-Thèmes principaux : {subjects_text if subjects_text else "Non disponibles"}
+1. 🔥 **Suggestion populaire proche** :
+   - Recommande un livre **très connu ou grand public** qui partage des **points communs narratifs, thématiques ou stylistiques** avec {title}.
+   - Appuie ta suggestion sur des éléments clés partagés : univers magique, rivalité, ton, structure de l’histoire, etc.
+   - Sois clair sur **ce qui rend les deux livres proches** dans leur impact ou leur accessibilité.
 
-Peux-tu recommander un autre livre qui aurait une ambiance ou un message similaire ?
-Réponds sous cette forme :
+2. 🧠 **Suggestion profonde par thèmes et ressentis** :
+   - Propose un livre **plus subtil ou moins connu**, mais qui aborde avec finesse les **thèmes émotionnels** exprimés par l'utilisateur (comme {feeling}).
+   - Montre comment le nouveau livre aborde des concepts similaires (ex : solitude, quête de sens, loyauté, rédemption) à travers une approche littéraire riche.
+   - Idéalement, cite un auteur qui traite ces sujets avec profondeur.
+
+3. 💫 **Suggestion basée sur le personnage** :
+   - Analyse le héros de {title} et déduis **son influence dans le ressenti du lecteur** : est-il un guide, un révélateur de valeurs, un anti-héros attachant ?
+   - Recommande un livre dont le personnage principal évoque un **mélange similaire de complexité, de charisme et d'impact narratif**.
+   - Mentionne aussi comment ce personnage agit sur le lecteur de façon comparable.
+
+Réponds dans ce format clair et organisé :
+
+🔥 Suggestion populaire :
 📖 Titre : ...
 ✍️ Auteur : ...
-💬 Pourquoi cette recommandation : ...
+💬 Pourquoi : ...
+
+🧠 Suggestion profonde :
+📖 Titre : ...
+✍️ Auteur : ...
+💬 Pourquoi : ...
+
+💫 Suggestion par personnage :
+📖 Titre : ...
+✍️ Auteur : ...
+💬 Pourquoi : ...
 """
 
-    try:
-        response = client.chat.completions.create(
-            model="gpt-3.5-turbo",
-            messages=[{
-                "role": "user",
-                "content": prompt
-            }],
-            temperature=0.7,
-            max_tokens=300
-        )
+    response = client.chat.completions.create(
+        model="gpt-3.5-turbo",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.9,
+        max_tokens=800
+    )
 
-        return response.choices[0].message.content.strip()
-
-    except Exception as e:
-        print("❌ Erreur GPT :", e)
-        return f"Erreur lors de la génération de la réponse : {str(e)}"
+    return response.choices[0].message.content

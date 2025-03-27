@@ -10,6 +10,7 @@ function App() {
   const [step, setStep] = useState(1);
   const [bookTitle, setBookTitle] = useState("");
   const [userFeeling, setUserFeeling] = useState("");
+  const [books, setBooks] = useState(null);
 
   const handleSend = async () => {
     if (!input.trim()) return;
@@ -43,13 +44,13 @@ function App() {
           }
         );
 
-        const { reply, book } = res.data;
+        const { reply, books } = res.data;
 
         setMessages(prev => [
           ...prev,
-          { from: "bot", text: reply },
-          { from: "bot", text: <BookCard book={book} /> }
+          { from: "bot", text: reply }
         ]);
+        setBooks(books);
       } catch (error) {
         console.error(error);
         setMessages(prev => [
@@ -76,9 +77,22 @@ function App() {
               backgroundColor: msg.from === "bot" ? "#e6f0ff" : "#d9f7be"
             }}
           >
-            {typeof msg.text === "string" ? msg.text : msg.text}
+            {msg.text}
           </div>
         ))}
+
+        {books && (
+          <div style={{ marginTop: 20 }}>
+            <h3>🔥 Suggestion populaire</h3>
+            <BookCard book={books.popular} />
+
+            <h3>🧠 Suggestion profonde</h3>
+            <BookCard book={books.deep} />
+
+            <h3>💫 Suggestion centrée sur le personnage</h3>
+            <BookCard book={books.character} />
+          </div>
+        )}
       </div>
 
       <div style={styles.inputGroup}>

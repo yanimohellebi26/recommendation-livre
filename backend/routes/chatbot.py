@@ -1,8 +1,13 @@
 from fastapi import APIRouter, Request
 from services.openlibrary import get_book_info
 from services.gpt import generate_recommendation
+import re
 
 router = APIRouter()
+
+# 🔍 Fonction pour extraire tous les titres entre guillemets dans le texte GPT
+def extract_titles(text: str) -> list:
+    return re.findall(r'["\u201c](.+?)["\u201d]', text)
 
 @router.post("/")
 async def chatbot_endpoint(request: Request):
@@ -10,15 +15,20 @@ async def chatbot_endpoint(request: Request):
     title = data.get("title")
     feeling = data.get("feeling")
 
-    book_info = await get_book_info(title)
-    recommendation = await generate_recommendation(title, feeling, book_info)
+    # 🧠 Génère les recommandations textuelles via GPT
+    recommendation_text = generate_recommendation(title, feeling)
+
+    # 🔍 Extrait les titres des 3 suggestions
+    titles = extract_titles(recommendation_text)
+    popular = await get_book_info(titles[0]) if len(titles) > 0 else None
+    deep = await get_book_info(titles[1]) if len(titles) > 1 else None
+    character = await get_book_info(titles[2]) if len(titles) > 2 else None
 
     return {
-        "reply": recommendation,
-        "book": {
-            "title": book_info.get("title"),
-            "author": book_info.get("author"),
-            "description": book_info.get("description"),
-            "cover_url": book_info.get("cover_url")
+        "reply": recommendation_text,
+        "books": {
+            "popular": popular,
+            "deep": deep,
+            "character": character
         }
     }
