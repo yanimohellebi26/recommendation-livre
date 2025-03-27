@@ -35,10 +35,13 @@ function App() {
       setStep(3);
 
       try {
-        const res = await axios.post("http://127.0.0.1:8000/chatbot/", {
-          title: bookTitle,
-          feeling: input
-        });
+        const res = await axios.post(
+          "https://recommendation-livre.onrender.com/chatbot/",
+          {
+            title: bookTitle,
+            feeling: input
+          }
+        );
 
         const { reply, book } = res.data;
 
@@ -51,70 +54,87 @@ function App() {
         console.error(error);
         setMessages(prev => [
           ...prev,
-          { from: "bot", text: "❌ Une erreur est survenue lors de la recommandation." }
+          {
+            from: "bot",
+            text: "❌ Une erreur est survenue lors de la recommandation."
+          }
         ]);
       }
     }
   };
 
   return (
-    <div style={{
-      maxWidth: 600,
-      margin: "0 auto",
-      padding: "1rem",
-      fontFamily: "Arial, sans-serif"
-    }}>
+    <div style={styles.container}>
       <h1>📖 BookBot</h1>
 
-      <div style={{
-        minHeight: 300,
-        marginBottom: 16,
-        backgroundColor: "#f5f5f5",
-        padding: "10px",
-        borderRadius: "10px"
-      }}>
+      <div style={styles.chatBox}>
         {messages.map((msg, i) => (
-          <div key={i} style={{
-            background: msg.from === "bot" ? "#e6f0ff" : "#d9f7be",
-            padding: "10px",
-            margin: "5px 0",
-            borderRadius: "8px"
-          }}>
+          <div
+            key={i}
+            style={{
+              ...styles.message,
+              backgroundColor: msg.from === "bot" ? "#e6f0ff" : "#d9f7be"
+            }}
+          >
             {typeof msg.text === "string" ? msg.text : msg.text}
           </div>
         ))}
       </div>
 
-      <div style={{ display: "flex", gap: "10px" }}>
+      <div style={styles.inputGroup}>
         <input
           type="text"
           value={input}
           placeholder="Écris ta réponse..."
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === "Enter" && handleSend()}
-          style={{
-            flexGrow: 1,
-            padding: "10px",
-            borderRadius: "6px",
-            border: "1px solid #ccc"
-          }}
+          style={styles.input}
         />
-        <button
-          onClick={handleSend}
-          style={{
-            padding: "10px 16px",
-            borderRadius: "6px",
-            border: "none",
-            backgroundColor: "#007bff",
-            color: "white",
-            cursor: "pointer"
-          }}
-        >
+        <button onClick={handleSend} style={styles.button}>
           Envoyer
         </button>
       </div>
     </div>
   );
 }
+
+const styles = {
+  container: {
+    maxWidth: 600,
+    margin: "0 auto",
+    padding: "1rem",
+    fontFamily: "Arial, sans-serif"
+  },
+  chatBox: {
+    minHeight: 300,
+    marginBottom: 16,
+    backgroundColor: "#f5f5f5",
+    padding: "10px",
+    borderRadius: "10px"
+  },
+  message: {
+    padding: "10px",
+    margin: "5px 0",
+    borderRadius: "8px"
+  },
+  inputGroup: {
+    display: "flex",
+    gap: "10px"
+  },
+  input: {
+    flexGrow: 1,
+    padding: "10px",
+    borderRadius: "6px",
+    border: "1px solid #ccc"
+  },
+  button: {
+    padding: "10px 16px",
+    borderRadius: "6px",
+    border: "none",
+    backgroundColor: "#007bff",
+    color: "white",
+    cursor: "pointer"
+  }
+};
 
 export default App;
