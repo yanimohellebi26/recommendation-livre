@@ -4,19 +4,24 @@ from routes.chatbot import router as chatbot_router
 
 app = FastAPI()
 
-# ✅ Ajoute cette configuration CORS :
+# 🌍 Autoriser les domaines front (Vercel + localhost)
+origins = [
+    "https://recommendation-livre.vercel.app",
+    "http://localhost:5173"
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=origins,        # ✅ autorise uniquement ces domaines
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# ➕ Route test (facultative)
+# 🚀 Route de test racine
 @app.get("/")
 def read_root():
-    return {"message": "API OK ✅"}
+    return {"message": "API BookBot en ligne 🧠"}
 
-# Inclusion des routes
+# 📚 Routes principales
 app.include_router(chatbot_router, prefix="/chatbot")
