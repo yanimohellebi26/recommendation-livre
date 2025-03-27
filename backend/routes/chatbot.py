@@ -6,8 +6,10 @@ import re
 router = APIRouter()
 
 # 🔍 Fonction pour extraire tous les titres entre guillemets dans le texte GPT
-def extract_titles(text: str) -> list:
-    return re.findall(r'["\u201c](.+?)["\u201d]', text)
+def extract_unique_titles(text: str) -> list:
+    titles = re.findall(r'\"([^\"]+)\"', text)
+    seen = set()
+    return [t for t in titles if not (t in seen or seen.add(t))][:3]
 
 @router.post("/")
 async def chatbot_endpoint(request: Request):

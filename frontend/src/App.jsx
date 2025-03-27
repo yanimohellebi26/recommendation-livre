@@ -48,7 +48,10 @@ function App() {
 
         setMessages(prev => [
           ...prev,
-          { from: "bot", text: reply }
+          {
+            from: "bot",
+            text: reply.split('\n').map((line, i) => <p key={i} style={{ margin: 0 }}>{line}</p>)
+          }
         ]);
         setBooks(books);
       } catch (error) {
@@ -82,15 +85,21 @@ function App() {
         ))}
 
         {books && (
-          <div style={{ marginTop: 20 }}>
-            <h3>🔥 Suggestion populaire</h3>
-            <BookCard book={books.popular} />
+          <div style={styles.suggestionsContainer}>
+            <div style={styles.suggestionBlock}>
+              <h3 style={styles.suggestionTitle}>🔥 Suggestion populaire</h3>
+              <BookCard book={books.popular} />
+            </div>
 
-            <h3>🧠 Suggestion profonde</h3>
-            <BookCard book={books.deep} />
+            <div style={styles.suggestionBlock}>
+              <h3 style={styles.suggestionTitle}>🧠 Suggestion profonde</h3>
+              <BookCard book={books.deep} />
+            </div>
 
-            <h3>💫 Suggestion centrée sur le personnage</h3>
-            <BookCard book={books.character} />
+            <div style={styles.suggestionBlock}>
+              <h3 style={styles.suggestionTitle}>💫 Suggestion centrée sur le personnage</h3>
+              <BookCard book={books.character} />
+            </div>
           </div>
         )}
       </div>
@@ -148,6 +157,25 @@ const styles = {
     backgroundColor: "#007bff",
     color: "white",
     cursor: "pointer"
+  },
+  suggestionsContainer: {
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
+    marginTop: "20px"
+  },
+  suggestionBlock: {
+    backgroundColor: "#fff",
+    border: "1px solid #ddd",
+    borderRadius: "10px",
+    padding: "15px",
+    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.1)"
+  },
+  suggestionTitle: {
+    marginTop: 0,
+    marginBottom: "10px",
+    fontSize: "18px",
+    color: "#333"
   }
 };
 
