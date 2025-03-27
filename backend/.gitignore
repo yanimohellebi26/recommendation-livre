@@ -1,0 +1,23 @@
+# Fichiers Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Environnement virtuel
+venv/
+.env
+
+# Fichiers de logs ou temporaires
+*.log
+*.db
+*.sqlite3
+.DS_Store
+
+# IDE & éditeurs
+.vscode/
+.idea/
+
+# Pytest
+.pytest_cache/
