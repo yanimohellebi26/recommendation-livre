@@ -18,19 +18,19 @@ async def chatbot_endpoint(request: Request):
     feeling = data.get("feeling")
 
     # 🧠 Génère les recommandations textuelles via GPT
-    recommendation_text = generate_recommendation(title, feeling)
+    recommendation_result = generate_recommendation(title, feeling)
 
-    # 🔍 Extrait les titres des 3 suggestions
-    titles = extract_unique_titles(recommendation_text)  # Corrected function name
-    popular = await get_book_info(titles[0]) if len(titles) > 0 else None
-    deep = await get_book_info(titles[1]) if len(titles) > 1 else None
-    character = await get_book_info(titles[2]) if len(titles) > 2 else None
+    # 🔍 Récupère les titres des suggestions
+    titles = recommendation_result["books_titles"]
+
+    # 📚 Récupère les informations des livres via OpenLibrary
+    books_data = {
+        "popular": await get_book_info(titles["popular"]) if titles["popular"] else None,
+        "deep": await get_book_info(titles["deep"]) if titles["deep"] else None,
+        "character": await get_book_info(titles["character"]) if titles["character"] else None
+    }
 
     return {
-        "reply": recommendation_text,
-        "books": {
-            "popular": popular,
-            "deep": deep,
-            "character": character
-        }
+        "reply": recommendation_result["reply"],
+        "books": books_data
     }

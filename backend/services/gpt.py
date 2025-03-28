@@ -1,9 +1,16 @@
 from openai import OpenAI
 import os
+import re
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-def generate_recommendation(title: str, feeling: str) -> str:
+def extract_unique_titles(text: str) -> list:
+    """Extract up to 3 unique book titles enclosed in quotes."""
+    titles = re.findall(r'\"([^\"]+)\"', text)
+    seen = set()
+    return [t for t in titles if not (t in seen or seen.add(t))][:3]
+
+def generate_recommendation(title: str, feeling: str) -> dict:
     prompt = f"""
 L'utilisateur a adoré le livre « {title} ».
 Il a précisé ce qu’il a le plus aimé : {feeling}.
@@ -52,4 +59,14 @@ Réponds dans ce format clair et organisé :
         max_tokens=800
     )
 
-    return response.choices[0].message.content
+    recommendation_text = response.choices[0].message.content
+    titles = extract_unique_titles(recommendation_text)
+
+    return {
+        "reply": recommendation_text,
+        "books_titles": {
+            "popular": titles[0] if len(titles) > 0 else None,
+            "deep": titles[1] if len(titles) > 1 else None,
+            "character": titles[2] if len(titles) > 2 else None
+        }
+    }
