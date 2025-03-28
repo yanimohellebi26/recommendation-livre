@@ -9,7 +9,6 @@ function App() {
   const [input, setInput] = useState("");
   const [step, setStep] = useState(1);
   const [bookTitle, setBookTitle] = useState("");
-  const [userFeeling, setUserFeeling] = useState("");
   const [books, setBooks] = useState(null);
 
   const handleSend = async () => {
@@ -24,11 +23,10 @@ function App() {
       setBookTitle(input);
       setMessages([
         ...updatedMessages,
-        { from: "bot", text: `✨ Super ! Qu’as-tu aimé dans "${input}" ?` }
+        { from: "bot", text: `✨ Super ! Qu’as-tu aimé dans « ${input} » ?` }
       ]);
       setStep(2);
     } else if (step === 2) {
-      setUserFeeling(input);
       setMessages([
         ...updatedMessages,
         { from: "bot", text: "🤔 Je réfléchis à une belle recommandation pour toi..." }
@@ -69,7 +67,7 @@ function App() {
 
   return (
     <div style={styles.container}>
-      <h1>📖 BookBot</h1>
+      <h1 style={styles.title}>📖 BookBot</h1>
 
       <div style={styles.chatBox}>
         {messages.map((msg, i) => (
@@ -77,7 +75,8 @@ function App() {
             key={i}
             style={{
               ...styles.message,
-              backgroundColor: msg.from === "bot" ? "#e6f0ff" : "#d9f7be"
+              backgroundColor: msg.from === "bot" ? "#eef6ff" : "#d4f7d4",
+              alignSelf: msg.from === "bot" ? "flex-start" : "flex-end"
             }}
           >
             {msg.text}
@@ -86,20 +85,16 @@ function App() {
 
         {books && (
           <div style={styles.suggestionsContainer}>
-            <div style={styles.suggestionBlock}>
-              <h3 style={styles.suggestionTitle}>🔥 Suggestion populaire</h3>
-              <BookCard book={books.popular} />
-            </div>
-
-            <div style={styles.suggestionBlock}>
-              <h3 style={styles.suggestionTitle}>🧠 Suggestion profonde</h3>
-              <BookCard book={books.deep} />
-            </div>
-
-            <div style={styles.suggestionBlock}>
-              <h3 style={styles.suggestionTitle}>💫 Suggestion centrée sur le personnage</h3>
-              <BookCard book={books.character} />
-            </div>
+            {[
+              { label: "🔥 Suggestion populaire", data: books.popular },
+              { label: "🧠 Suggestion profonde", data: books.deep },
+              { label: "💫 Suggestion personnage", data: books.character }
+            ].map((suggestion, idx) => (
+              <div key={idx} style={styles.suggestionBlock}>
+                <h3 style={styles.suggestionTitle}>{suggestion.label}</h3>
+                <BookCard book={suggestion.data} />
+              </div>
+            ))}
           </div>
         )}
       </div>
@@ -123,56 +118,68 @@ function App() {
 
 const styles = {
   container: {
-    maxWidth: 600,
-    margin: "0 auto",
-    padding: "1rem",
-    fontFamily: "Arial, sans-serif"
+    maxWidth: 700,
+    margin: "40px auto",
+    padding: "20px",
+    fontFamily: "Roboto, Arial, sans-serif",
+    backgroundColor: "#ffffff",
+    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
+    borderRadius: "12px"
+  },
+  title: {
+    textAlign: "center",
+    marginBottom: "20px"
   },
   chatBox: {
-    minHeight: 300,
-    marginBottom: 16,
-    backgroundColor: "#f5f5f5",
-    padding: "10px",
-    borderRadius: "10px"
+    minHeight: "300px",
+    display: "flex",
+    flexDirection: "column",
+    padding: "15px",
+    backgroundColor: "#f9fafb",
+    borderRadius: "10px",
+    overflowY: "auto"
   },
   message: {
-    padding: "10px",
+    padding: "10px 15px",
     margin: "5px 0",
-    borderRadius: "8px"
+    borderRadius: "12px",
+    maxWidth: "80%",
+    lineHeight: "1.5"
   },
   inputGroup: {
     display: "flex",
-    gap: "10px"
+    marginTop: "15px"
   },
   input: {
-    flexGrow: 1,
-    padding: "10px",
+    flex: 1,
+    padding: "12px",
     borderRadius: "6px",
-    border: "1px solid #ccc"
+    border: "1px solid #ddd",
+    fontSize: "16px"
   },
   button: {
-    padding: "10px 16px",
+    padding: "12px 18px",
+    marginLeft: "10px",
     borderRadius: "6px",
     border: "none",
-    backgroundColor: "#007bff",
-    color: "white",
-    cursor: "pointer"
+    backgroundColor: "#1d4ed8",
+    color: "#ffffff",
+    cursor: "pointer",
+    fontSize: "16px"
   },
   suggestionsContainer: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "20px",
-    marginTop: "20px"
+    marginTop: "20px",
+    display: "grid",
+    gridTemplateColumns: "1fr",
+    gap: "15px"
   },
   suggestionBlock: {
     backgroundColor: "#fff",
-    border: "1px solid #ddd",
     borderRadius: "10px",
     padding: "15px",
-    boxShadow: "0 2px 6px rgba(0, 0, 0, 0.1)"
+    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)"
   },
   suggestionTitle: {
-    marginTop: 0,
     marginBottom: "10px",
     fontSize: "18px",
     color: "#333"

@@ -4,11 +4,20 @@ import re
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
+
 def extract_unique_titles(text: str) -> list:
     """Extract up to 3 unique book titles enclosed in quotes."""
     titles = re.findall(r'\"([^\"]+)\"', text)
+    unique_titles = []
     seen = set()
-    return [t for t in titles if not (t in seen or seen.add(t))][:3]
+    for title in titles:
+        if title not in seen:
+            unique_titles.append(title)
+            seen.add(title)
+        if len(unique_titles) == 3:
+            break
+    return unique_titles
+
 
 def generate_recommendation(title: str, feeling: str) -> dict:
     prompt = f"""
@@ -20,21 +29,18 @@ Tu es un expert littéraire très pointu. Tu dois proposer **trois suggestions d
 Voici les trois angles attendus :
 
 1. 🔥 **Suggestion populaire proche** :
-   - Recommande un livre **très connu ou grand public** qui partage des **points communs narratifs, thématiques ou stylistiques** avec {title}.
-   - Appuie ta suggestion sur des éléments clés partagés : univers magique, rivalité, ton, structure de l’histoire, etc.
-   - Sois clair sur **ce qui rend les deux livres proches** dans leur impact ou leur accessibilité.
+   - Livre très connu ou grand public avec points communs narratifs, thématiques ou stylistiques avec {title}.
+   - Explique clairement la similarité (univers, rivalité, ton, structure, etc.).
 
 2. 🧠 **Suggestion profonde par thèmes et ressentis** :
-   - Propose un livre **plus subtil ou moins connu**, mais qui aborde avec finesse les **thèmes émotionnels** exprimés par l'utilisateur (comme {feeling}).
-   - Montre comment le nouveau livre aborde des concepts similaires (ex : solitude, quête de sens, loyauté, rédemption) à travers une approche littéraire riche.
-   - Idéalement, cite un auteur qui traite ces sujets avec profondeur.
+   - Livre plus subtil ou moins connu abordant profondément les thèmes émotionnels exprimés ({feeling}).
+   - Explique comment l'auteur traite ces sujets de manière approfondie et littéraire.
 
 3. 💫 **Suggestion basée sur le personnage** :
-   - Analyse le héros de {title} et déduis **son influence dans le ressenti du lecteur** : est-il un guide, un révélateur de valeurs, un anti-héros attachant ?
-   - Recommande un livre dont le personnage principal évoque un **mélange similaire de complexité, de charisme et d'impact narratif**.
-   - Mentionne aussi comment ce personnage agit sur le lecteur de façon comparable.
+   - Livre avec un personnage principal similaire au héros de {title} (complexité, charisme, impact).
+   - Explique l’influence comparable sur le lecteur.
 
-Réponds dans ce format clair et organisé :
+Utilise le format clair suivant :
 
 🔥 Suggestion populaire :
 📖 Titre : ...
@@ -59,7 +65,7 @@ Réponds dans ce format clair et organisé :
         max_tokens=800
     )
 
-    recommendation_text = response.choices[0].message.content
+    recommendation_text = response.choices[0].message.content.strip()
     titles = extract_unique_titles(recommendation_text)
 
     return {
