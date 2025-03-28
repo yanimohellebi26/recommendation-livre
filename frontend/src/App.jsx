@@ -87,8 +87,7 @@ function App() {
           <div style={styles.suggestionsContainer}>
             {[
               { label: "🔥 Suggestion populaire", data: books.popular },
-              { label: "🧠 Suggestion profonde", data: books.deep },
-              { label: "💫 Suggestion personnage", data: books.character }
+              { label: "🧠 Suggestion profonde", data: books.character }
             ].map((suggestion, idx) => (
               <div key={idx} style={styles.suggestionBlock}>
                 <h3 style={styles.suggestionTitle}>{suggestion.label}</h3>
