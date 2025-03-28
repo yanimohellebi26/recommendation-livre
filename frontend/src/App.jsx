@@ -83,10 +83,11 @@ function App() {
           </div>
         ))}
 
-        {books && (
+        {/* {books && (
           <div style={styles.suggestionsContainer}>
             {[
               { label: "🔥 Suggestion populaire", data: books.popular },
+              { label: "🧠 Suggestion profonde", data: books.deep },
               { label: "🧠 Suggestion profonde", data: books.character }
             ].map((suggestion, idx) => (
               <div key={idx} style={styles.suggestionBlock}>
@@ -95,7 +96,7 @@ function App() {
               </div>
             ))}
           </div>
-        )}
+        )} */}
       </div>
 
       <div style={styles.inputGroup}>
