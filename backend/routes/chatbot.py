@@ -21,7 +21,7 @@ async def chatbot_endpoint(request: Request):
     recommendation_text = generate_recommendation(title, feeling)
 
     # 🔍 Extrait les titres des 3 suggestions
-    titles = extract_titles(recommendation_text)
+    titles = extract_unique_titles(recommendation_text)  # Corrected function name
     popular = await get_book_info(titles[0]) if len(titles) > 0 else None
     deep = await get_book_info(titles[1]) if len(titles) > 1 else None
     character = await get_book_info(titles[2]) if len(titles) > 2 else None
