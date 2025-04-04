@@ -83,20 +83,24 @@ function App() {
           </div>
         ))}
 
-        {/* {books && (
+        {books && (
           <div style={styles.suggestionsContainer}>
             {[
               { label: "🔥 Suggestion populaire", data: books.popular },
               { label: "🧠 Suggestion profonde", data: books.deep },
-              { label: "🧠 Suggestion profonde", data: books.character }
+              { label: "💫 Suggestion par personnage", data: books.character }
             ].map((suggestion, idx) => (
               <div key={idx} style={styles.suggestionBlock}>
                 <h3 style={styles.suggestionTitle}>{suggestion.label}</h3>
-                <BookCard book={suggestion.data} />
+                {suggestion.data ? (
+                  <BookCard book={suggestion.data} />
+                ) : (
+                  <p style={styles.noSuggestionText}>Aucune suggestion disponible.</p>
+                )}
               </div>
             ))}
           </div>
-        )} */}
+        )}
       </div>
 
       <div style={styles.inputGroup}>
@@ -170,20 +174,29 @@ const styles = {
   suggestionsContainer: {
     marginTop: "20px",
     display: "grid",
-    gridTemplateColumns: "1fr",
-    gap: "15px"
+    gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", // Grille responsive
+    gap: "20px",
   },
   suggestionBlock: {
-    backgroundColor: "#fff",
-    borderRadius: "10px",
+    backgroundColor: "#ffffff",
+    borderRadius: "12px",
     padding: "15px",
-    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)"
+    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+    transition: "transform 0.2s",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    textAlign: "center",
   },
   suggestionTitle: {
     marginBottom: "10px",
-    fontSize: "18px",
-    color: "#333"
-  }
+    fontSize: "1.2rem",
+    color: "#1d4ed8",
+  },
+  noSuggestionText: {
+    color: "#888",
+    fontStyle: "italic",
+  },
 };
 
 export default App;
