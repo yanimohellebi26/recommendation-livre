@@ -4,7 +4,7 @@ import BookCard from "./components/BookCard";
 
 function App() {
   const [messages, setMessages] = useState([
-    { from: "bot", text: "📚 Salut ! Quel livre as-tu adoré récemment ?" }
+    { from: "bot", text: "Salut ! Quel livre as-tu adoré récemment ?" }
   ]);
   const [input, setInput] = useState("");
   const [step, setStep] = useState(1);
@@ -23,13 +23,13 @@ function App() {
       setBookTitle(input);
       setMessages([
         ...updatedMessages,
-        { from: "bot", text: `✨ Super ! Qu’as-tu aimé dans « ${input} » ?` }
+        { from: "bot", text: `Super ! Qu’as-tu aimé dans « ${input} » ?` }
       ]);
       setStep(2);
     } else if (step === 2) {
       setMessages([
         ...updatedMessages,
-        { from: "bot", text: "🤔 Je réfléchis à une belle recommandation pour toi..." }
+        { from: "bot", text: "Je réfléchis à une belle recommandation pour toi..." }
       ]);
       setStep(3);
 
@@ -58,7 +58,7 @@ function App() {
           ...prev,
           {
             from: "bot",
-            text: "❌ Une erreur est survenue lors de la recommandation."
+            text: "Une erreur est survenue lors de la recommandation."
           }
         ]);
       }
@@ -67,7 +67,7 @@ function App() {
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>📖 BookBot</h1>
+      <h1 style={styles.title}>BookBot</h1>
 
       <div style={styles.chatBox}>
         {messages.map((msg, i) => (
@@ -86,17 +86,16 @@ function App() {
         {books && (
           <div style={styles.suggestionsContainer}>
             {[
-              { label: "🔥 Suggestion populaire", data: books.popular },
-              { label: "🧠 Suggestion profonde", data: books.deep },
-              { label: "💫 Suggestion par personnage", data: books.character }
+              { label: "Suggestion populaire", data: books.popular },
+              { label: "Suggestion profonde", data: books.deep },
+              { label: "Suggestion de personnage", data: books.character }
             ].map((suggestion, idx) => (
               <div key={idx} style={styles.suggestionBlock}>
-                <h3 style={styles.suggestionTitle}>{suggestion.label}</h3>
-                {suggestion.data ? (
-                  <BookCard book={suggestion.data} />
-                ) : (
-                  <p style={styles.noSuggestionText}>Aucune suggestion disponible.</p>
-                )}
+                <h3 style={{ ...styles.suggestionTitle, color: idx % 2 === 0 ? "#1d4ed8" : "#d97706" }}>
+                  {suggestion.label}
+                </h3>
+                <BookCard book={suggestion.data} />
+                {idx < 2 && <hr style={styles.divider} />}
               </div>
             ))}
           </div>
@@ -174,29 +173,26 @@ const styles = {
   suggestionsContainer: {
     marginTop: "20px",
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", // Grille responsive
-    gap: "20px",
+    gridTemplateColumns: "1fr",
+    gap: "15px"
   },
   suggestionBlock: {
-    backgroundColor: "#ffffff",
-    borderRadius: "12px",
+    backgroundColor: "#fff",
+    borderRadius: "10px",
     padding: "15px",
-    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-    transition: "transform 0.2s",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    textAlign: "center",
+    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)"
   },
   suggestionTitle: {
     marginBottom: "10px",
-    fontSize: "1.2rem",
-    color: "#1d4ed8",
+    fontSize: "18px",
+    fontWeight: "bold",
+    textDecoration: "underline"
   },
-  noSuggestionText: {
-    color: "#888",
-    fontStyle: "italic",
-  },
+  divider: {
+    margin: "15px 0",
+    border: "none",
+    borderTop: "1px solid #ddd"
+  }
 };
 
 export default App;
