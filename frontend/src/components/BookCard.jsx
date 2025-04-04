@@ -2,69 +2,68 @@ function BookCard({ book }) {
   if (!book) return null;
 
   return (
-    <div style={{
-      marginTop: "1.5rem",
-      padding: "1rem",
-      border: "1px solid #ddd",
-      borderRadius: "12px",
-      backgroundColor: "#f9f9f9",
-      boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-      display: "flex",
-      gap: "1rem",
-      alignItems: "flex-start",
-      transition: "transform 0.2s, box-shadow 0.2s",
-      cursor: "pointer",
-    }}
-    onMouseEnter={(e) => {
-      e.currentTarget.style.transform = "scale(1.02)";
-      e.currentTarget.style.boxShadow = "0 6px 16px rgba(0,0,0,0.15)";
-    }}
-    onMouseLeave={(e) => {
-      e.currentTarget.style.transform = "scale(1)";
-      e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.1)";
-    }}
-    >
+    <div style={styles.card}>
       {book.cover_url && (
         <img
           src={book.cover_url}
           alt={book.title}
-          style={{
-            width: "120px",
-            height: "180px",
-            borderRadius: "8px",
-            objectFit: "cover",
-            flexShrink: 0,
-          }}
+          style={styles.coverImage}
         />
       )}
-
-      <div>
-        <h2 style={{
-          margin: 0,
-          fontSize: "1.5rem",
-          color: "#333",
-        }}>{book.title}</h2>
-
-        <p style={{
-          margin: "4px 0",
-          fontStyle: "italic",
-          color: "#666",
-        }}>
-          {book.author} — {book.year}
-        </p>
-
+      <div style={styles.cardContent}>
+        <h2 style={styles.title}>{book.title}</h2>
+        <p style={styles.author}>{book.author} — {book.year}</p>
         {book.description && (
-          <p style={{
-            marginTop: "0.75rem",
-            lineHeight: 1.6,
-            color: "#444",
-          }}>
-            {book.description}
+          <p style={styles.description}>
+            {book.description.length > 120
+              ? `${book.description.substring(0, 120)}...`
+              : book.description}
           </p>
         )}
       </div>
     </div>
   );
 }
+
+const styles = {
+  card: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    backgroundColor: "#ffffff",
+    borderRadius: "12px",
+    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
+    padding: "15px",
+    transition: "transform 0.2s",
+    cursor: "pointer",
+    overflow: "hidden",
+  },
+  coverImage: {
+    width: "100%",
+    height: "200px",
+    objectFit: "cover",
+    borderRadius: "8px",
+    marginBottom: "10px",
+  },
+  cardContent: {
+    textAlign: "center",
+  },
+  title: {
+    fontSize: "1.2rem",
+    fontWeight: "bold",
+    color: "#333",
+    marginBottom: "5px",
+  },
+  author: {
+    fontSize: "1rem",
+    fontStyle: "italic",
+    color: "#666",
+    marginBottom: "10px",
+  },
+  description: {
+    fontSize: "0.9rem",
+    color: "#444",
+  },
+};
 
 export default BookCard;
