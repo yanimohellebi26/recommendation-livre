@@ -1,0 +1,1010 @@
+/* ═══════════════════════════════════════════════
+   BookBot — The Reading Nook
+   An immersive literary experience for book lovers
+   ═══════════════════════════════════════════════ */
+
+/* ── Design Tokens ── */
+
+:root {
+  --bg: #f4ede4;
+  --bg-warm: #f9f3eb;
+  --paper: #fdfaf6;
+  --ink: #2a2118;
+  --ink-soft: #4a4239;
+  --muted: #8a7e72;
+  --accent: #c45d35;
+  --accent-hover: #d4693f;
+  --accent-2: #3d7a6a;
+  --accent-soft: rgba(196, 93, 53, 0.08);
+  --line: #e6dace;
+  --line-soft: #efe7dc;
+  --glow-warm: rgba(232, 168, 124, 0.1);
+  --glow-amber: rgba(255, 193, 112, 0.06);
+  --shadow-xs: 0 1px 3px rgba(44, 37, 32, 0.04);
+  --shadow-sm: 0 2px 12px rgba(44, 37, 32, 0.06);
+  --shadow-md: 0 4px 24px rgba(44, 37, 32, 0.08);
+  --shadow-lg: 0 12px 40px rgba(44, 37, 32, 0.12);
+  --shadow-book: 4px 6px 20px rgba(44, 37, 32, 0.22), 0 1px 4px rgba(44, 37, 32, 0.1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --transition: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* ── Reset ── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Ambient Background ── */
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -5%, var(--glow-warm) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 25% 15%, var(--glow-amber) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 75% 15%, var(--glow-amber) 0%, transparent 60%);
+}
+
+/* ── App Shell ── */
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+  animation: fade-in 600ms ease-out;
+}
+
+/* ── Header ── */
+
+.app-header {
+  text-align: center;
+  margin-bottom: 36px;
+  animation: fade-up 700ms ease-out;
+}
+
+.brand__icon {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: center;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.brand__tagline {
+  margin: 8px auto 0;
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* ── Reading Nook (main) ── */
+
+.reading-nook {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Conversation ── */
+
+.conversation {
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: var(--shadow-sm);
+  min-height: 280px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.conversation::-webkit-scrollbar {
+  width: 5px;
+}
+
+.conversation::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.conversation::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 5px;
+}
+
+/* ── Chat Bubbles ── */
+
+.bubble {
+  display: flex;
+  gap: 10px;
+  max-width: 88%;
+  animation: rise-in 350ms ease-out;
+}
+
+.bubble--bot {
+  align-self: flex-start;
+}
+
+.bubble--user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.bubble__avatar {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.bubble--bot .bubble__avatar {
+  background: linear-gradient(135deg, #faf3e8, #f0e4d0);
+  color: var(--accent);
+  border: 1px solid #ecdcc8;
+}
+
+.bubble--user .bubble__avatar {
+  background: linear-gradient(135deg, #e6f0eb, #d4e6de);
+  color: var(--accent-2);
+  border: 1px solid #c4ddd4;
+}
+
+.bubble__content {
+  padding: 10px 14px;
+  border-radius: 14px;
+  line-height: 1.6;
+  font-size: 0.94rem;
+}
+
+.bubble--bot .bubble__content {
+  background: var(--bg-warm);
+  border: 1px solid var(--line-soft);
+  border-top-left-radius: 4px;
+}
+
+.bubble--user .bubble__content {
+  background: #e9f2ed;
+  border: 1px solid #d2e4da;
+  border-top-right-radius: 4px;
+}
+
+.bubble__name {
+  display: block;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.bubble__text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* ── Typing Indicator ── */
+
+.bubble--typing .bubble__content {
+  padding: 10px 18px;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 20px;
+}
+
+.typing-dots span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--muted);
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: typing-bounce 1.4s ease-in-out infinite;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.typing-dots--btn span {
+  width: 5px;
+  height: 5px;
+  background: #fff;
+  opacity: 0.6;
+}
+
+/* ── Input Area ── */
+
+.input-area {
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 14px 20px 18px;
+}
+
+/* ── Settings Row ── */
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.settings-row__spacer {
+  flex: 1;
+}
+
+/* ── Pills ── */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.02em;
+}
+
+.pill:hover {
+  background: var(--bg-warm);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.pill--active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pill--subtle {
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.pill--subtle:hover {
+  background: var(--bg);
+  border-color: var(--line);
+}
+
+.pill--reset {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+.pill--reset:hover {
+  background: rgba(61, 122, 106, 0.06);
+}
+
+/* ── Settings Dropdown ── */
+
+.settings-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  animation: fade-in 200ms ease;
+}
+
+.settings-dropdown label {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.settings-dropdown select {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  padding: 5px 8px;
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: #fff;
+}
+
+.settings-dropdown select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* ── Input Row ── */
+
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.input-row input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: "Lora", Georgia, serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input-row input::placeholder {
+  color: var(--muted);
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.input-row input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Send Button ── */
+
+.btn-send {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.btn-send:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(196, 93, 53, 0.3);
+}
+
+.btn-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Step Prompt ── */
+
+.step-prompt {
+  text-align: center;
+  padding: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-style: italic;
+}
+
+/* ── Results Section ── */
+
+.results-section {
+  margin-top: 28px;
+  animation: fade-up 500ms ease-out;
+}
+
+.results-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, #fff8ee, #fef5e7);
+  border: 1px solid #e8d9c4;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+}
+
+.results-intro svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.results-intro h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.results-intro p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ── Book Shelf ── */
+
+.book-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* ── Book Card ── */
+
+.book-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+  animation: card-enter 500ms ease-out backwards;
+}
+
+.book-card:hover {
+  transform: translateY(-6px) rotateX(1deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.book-card--warm {
+  background: linear-gradient(to bottom, #fffcf5, #fff);
+}
+
+.book-card--deep {
+  background: linear-gradient(to bottom, #f9f8ff, #fff);
+}
+
+.book-card--character {
+  background: linear-gradient(to bottom, #f5fcf8, #fff);
+}
+
+.book-card--empty {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--muted);
+  padding: 48px 24px;
+  min-height: 260px;
+  gap: 12px;
+}
+
+.book-card--empty svg {
+  opacity: 0.3;
+}
+
+.book-card--empty p {
+  margin: 0;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* ── Cover Zone ── */
+
+.book-card__cover-zone {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 24px 20px 0;
+  min-height: 240px;
+}
+
+.book-card__cover-wrapper {
+  position: relative;
+  transition: transform var(--transition-slow);
+}
+
+.book-card:hover .book-card__cover-wrapper {
+  transform: scale(1.04) translateY(-2px);
+}
+
+.book-card__cover {
+  width: 140px;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: var(--shadow-book);
+  display: block;
+}
+
+/* Book spine shadow */
+
+.book-card__spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.12), transparent);
+  border-radius: 3px 0 0 3px;
+  pointer-events: none;
+}
+
+/* Fallback cover */
+
+.book-card__cover-fallback {
+  width: 140px;
+  height: 210px;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #3d3029, #5c4a3d, #3d3029);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 18px 14px;
+  box-shadow: var(--shadow-book);
+}
+
+.book-card__cover-title {
+  color: #f0e6d6;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.book-card__cover-author {
+  color: #b8a994;
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+/* ── Badge ── */
+
+.book-card__badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-family: "Inter", system-ui, sans-serif;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ── Card Content ── */
+
+.book-card__content {
+  padding: 16px 18px 0;
+  flex: 1;
+}
+
+.book-card__title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.book-card__meta {
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.book-card__description {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-card__description--full {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+/* ── Read More Button ── */
+
+.book-card__read-more {
+  background: none;
+  border: none;
+  padding: 4px 0 0;
+  color: var(--accent);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity var(--transition);
+}
+
+.book-card__read-more:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ── Insights ── */
+
+.book-card__insights {
+  margin: 14px 18px 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Match Meter ── */
+
+.insight-match {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.insight-match__bar {
+  flex: 1;
+  height: 5px;
+  background: var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.insight-match__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-2), #5aad97);
+  border-radius: 5px;
+  transition: width 1s ease-out;
+}
+
+.insight-match__label {
+  flex-shrink: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  letter-spacing: 0.01em;
+}
+
+/* ── Insight Blocks ── */
+
+.insight-block {
+  padding: 8px 10px;
+  background: var(--bg);
+  border-radius: var(--radius-xs);
+  border-left: 3px solid var(--line);
+}
+
+.insight-block__label {
+  display: block;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.insight-block__text {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ── Card Link ── */
+
+.book-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 14px 18px 18px;
+  color: var(--accent-2);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: "Inter", system-ui, sans-serif;
+  opacity: 0.7;
+  transition: opacity var(--transition);
+}
+
+.book-card__link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ── Card Overlay (Expanded View) ── */
+
+.card-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(42, 33, 24, 0.45);
+  backdrop-filter: blur(4px);
+  animation: overlay-in 250ms ease;
+}
+
+.card-overlay__panel {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(44, 37, 32, 0.25), 0 4px 16px rgba(44, 37, 32, 0.1);
+  animation: panel-in 300ms ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.card-overlay__panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.card-overlay__panel::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 5px;
+}
+
+.card-overlay__close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin: 12px 12px 0 0;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition);
+}
+
+.card-overlay__close:hover {
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transform: scale(1.08);
+}
+
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Footer ── */
+
+.app-footer {
+  text-align: center;
+  margin-top: 48px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.app-footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-style: italic;
+  opacity: 0.6;
+}
+
+/* ── Animations ── */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 20px 14px 40px;
+  }
+
+  .brand__tagline {
+    font-size: 0.92rem;
+  }
+
+  .book-shelf {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .conversation {
+    max-height: 380px;
+    padding: 18px 14px;
+  }
+
+  .bubble {
+    max-width: 92%;
+  }
+
+  .settings-row {
+    gap: 4px;
+  }
+
+  .pill {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+
+  .results-intro {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand h1 {
+    font-size: 1.8rem;
+  }
+
+  .brand__tagline {
+    font-size: 0.86rem;
+  }
+
+  .input-row input {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .btn-send {
+    width: 42px;
+    height: 42px;
+  }
+
+  .input-area {
+    padding: 12px 14px 16px;
+  }
+}

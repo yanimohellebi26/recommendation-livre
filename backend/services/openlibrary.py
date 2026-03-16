@@ -1,4 +1,5 @@
 import httpx
+from urllib.parse import quote
 
 async def get_book_info(title: str) -> dict:
     """
@@ -8,7 +9,7 @@ async def get_book_info(title: str) -> dict:
     print(f"🔎 Recherche Open Library pour : {title}")
 
     base_url = "https://openlibrary.org"
-    search_url = f"{base_url}/search.json?title={title}"
+    search_url = f"{base_url}/search.json?title={quote(title)}"
 
     async with httpx.AsyncClient(timeout=10.0) as client:
         try:

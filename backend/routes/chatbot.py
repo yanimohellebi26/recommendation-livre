@@ -1,29 +1,140 @@
-from fastapi import APIRouter, Request
+from typing import Literal
+import logging
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
 from services.openlibrary import get_book_info
-from services.gpt import generate_recommendation
+from services.gpt import (
+    LLMResponseError,
+    ProviderUnavailableError,
+    extract_title_from_image,
+    generate_recommendation,
+)
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
-@router.post("/")
-async def chatbot_endpoint(request: Request):
-    data = await request.json()
-    title = data.get("title")
-    feeling = data.get("feeling")
+class RecommendationRequest(BaseModel):
+    title: str = Field(..., min_length=1, max_length=200)
+    feeling: str = Field(..., min_length=1, max_length=500)
+    mode: Literal["flash", "deep"] = "flash"
+    provider: Literal["auto", "gemini", "openai"] = "gemini"
 
-    # 🧠 Génération de recommandations avec GPT
-    recommendation_result = generate_recommendation(title, feeling)
 
-    # 📖 Récupération précise des titres suggérés
-    suggested_titles = recommendation_result["books_titles"]
+class ImageRecommendationRequest(BaseModel):
+    image_base64: str = Field(..., min_length=30)
+    mime_type: Literal["image/jpeg", "image/png", "image/webp"] = "image/jpeg"
+    feeling: str = Field(..., min_length=1, max_length=500)
+    mode: Literal["flash", "deep"] = "flash"
+    provider: Literal["auto", "gemini", "openai"] = "gemini"
 
-    # 📚 Obtention des informations détaillées depuis OpenLibrary
+
+async def _build_books_payload(recommendation_result: dict) -> dict:
+    suggested_titles = recommendation_result.get("books_titles", {})
+    llm_books = recommendation_result.get("books_data", {})
     books_data = {}
     for category in ["popular", "deep", "character"]:
         book_title = suggested_titles.get(category)
-        books_data[category] = await get_book_info(book_title) if book_title else None
+        llm_book = llm_books.get(category) or {}
+
+        ol_info = await get_book_info(book_title) if book_title else None
+
+        if ol_info:
+            if ol_info.get("description") in (None, "", "Pas de description disponible."):
+                ol_info["description"] = llm_book.get("description") or ol_info.get("description")
+            if ol_info.get("author") in (None, "", "Auteur inconnu"):
+                ol_info["author"] = llm_book.get("author") or ol_info.get("author")
+            books_data[category] = ol_info
+        elif llm_book and llm_book.get("title"):
+            books_data[category] = {
+                "title": llm_book.get("title", "Unknown"),
+                "author": llm_book.get("author") or "Unknown author",
+                "year": llm_book.get("year") or "Unknown year",
+                "description": llm_book.get("description") or "No description available.",
+                "cover_url": None,
+            }
+        else:
+            books_data[category] = None
+    return books_data
+
+
+@router.post("/")
+async def chatbot_endpoint(body: RecommendationRequest):
+    # 🧠 Génération de recommandations avec GPT
+    try:
+        recommendation_result = await generate_recommendation(
+            body.title,
+            body.feeling,
+            body.mode,
+            body.provider,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except ProviderUnavailableError as exc:
+        logger.warning("LLM provider unavailable: %s", exc)
+        raise HTTPException(
+            status_code=503,
+            detail="Recommendation service unavailable",
+        ) from exc
+    except LLMResponseError as exc:
+        logger.error("Invalid LLM response: %s", exc)
+        raise HTTPException(
+            status_code=502,
+            detail="Invalid recommendation response from provider",
+        ) from exc
+    except Exception as exc:
+        logger.exception("Unexpected recommendation failure")
+        raise HTTPException(status_code=500, detail="Internal server error") from exc
+
+    books_data = await _build_books_payload(recommendation_result)
 
     return {
         "reply": recommendation_result["reply"],
-        "books": books_data
+        "books": books_data,
+        "insights": recommendation_result.get("insights", {}),
+    }
+
+
+@router.post("/from-image")
+async def chatbot_from_image(body: ImageRecommendationRequest):
+    try:
+        title = await extract_title_from_image(
+            image_base64=body.image_base64,
+            mime_type=body.mime_type,
+            provider=body.provider,
+        )
+        if not title:
+            raise HTTPException(
+                status_code=422,
+                detail="Impossible d'identifier clairement le titre depuis l'image.",
+            )
+
+        recommendation_result = await generate_recommendation(
+            title,
+            body.feeling,
+            body.mode,
+            body.provider,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except ProviderUnavailableError as exc:
+        logger.warning("LLM provider unavailable (image flow): %s", exc)
+        raise HTTPException(status_code=503, detail="Recommendation service unavailable") from exc
+    except LLMResponseError as exc:
+        logger.error("Invalid LLM response (image flow): %s", exc)
+        raise HTTPException(status_code=502, detail="Invalid recommendation response from provider") from exc
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.exception("Unexpected image recommendation failure")
+        raise HTTPException(status_code=500, detail="Internal server error") from exc
+
+    books_data = await _build_books_payload(recommendation_result)
+
+    return {
+        "detected_title": title,
+        "reply": recommendation_result["reply"],
+        "books": books_data,
+        "insights": recommendation_result.get("insights", {}),
     }

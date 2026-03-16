@@ -1,198 +1,316 @@
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import BookCard from "./components/BookCard";
+import "./App.css";
+import {
+  Bot,
+  BookOpen,
+  Layers3,
+  RotateCcw,
+  SendHorizontal,
+  Settings,
+  Sparkles,
+  User,
+  Zap,
+} from "lucide-react";
 
 function App() {
+  const apiUrl =
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.DEV
+      ? "http://127.0.0.1:8000"
+      : "https://recommendation-livre.onrender.com");
+
   const [messages, setMessages] = useState([
-    { from: "bot", text: "Salut ! Quel livre as-tu adoré récemment ?" }
+    { from: "bot", text: "Welcome! Tell me about a book that stayed with you \u2014 I'll find your next favorite." },
   ]);
-  const [input, setInput] = useState("");
+  const [books, setBooks] = useState(null);
+  const [insights, setInsights] = useState({});
+  const [loading, setLoading] = useState(false);
   const [step, setStep] = useState(1);
   const [bookTitle, setBookTitle] = useState("");
-  const [books, setBooks] = useState(null);
+  const [feeling, setFeeling] = useState("");
+  const [titleInput, setTitleInput] = useState("");
+  const [mode, setMode] = useState("flash");
+  const [provider, setProvider] = useState(import.meta.env.VITE_DEFAULT_PROVIDER || "gemini");
+  const [showSettings, setShowSettings] = useState(false);
 
-  const handleSend = async () => {
-    if (!input.trim()) return;
+  const conversationEndRef = useRef(null);
+  const resultsRef = useRef(null);
 
-    const userMessage = { from: "user", text: input };
-    const updatedMessages = [...messages, userMessage];
-    setMessages(updatedMessages);
-    setInput("");
+  const suggestions = useMemo(
+    () => [
+      { key: "popular", label: "Popular Pick", tone: "warm" },
+      { key: "deep", label: "Deep Dive", tone: "deep" },
+      { key: "character", label: "Character Match", tone: "character" },
+    ],
+    []
+  );
 
-    if (step === 1) {
-      setBookTitle(input);
-      setMessages([
-        ...updatedMessages,
-        { from: "bot", text: `Super ! Qu’as-tu aimé dans « ${input} » ?` }
-      ]);
-      setStep(2);
-    } else if (step === 2) {
-      setMessages([
-        ...updatedMessages,
-        { from: "bot", text: "Je réfléchis à une belle recommandation pour toi..." }
-      ]);
+  useEffect(() => {
+    conversationEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, loading]);
+
+  useEffect(() => {
+    if (books) {
+      const timer = setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 200);
+      return () => clearTimeout(timer);
+    }
+  }, [books]);
+
+  const appendMessage = (from, text) => {
+    setMessages((prev) => [...prev, { from, text }]);
+  };
+
+  const resetConversation = () => {
+    setMessages([
+      { from: "bot", text: "Welcome! Tell me about a book that stayed with you \u2014 I'll find your next favorite." },
+    ]);
+    setBooks(null);
+    setInsights({});
+    setStep(1);
+    setBookTitle("");
+    setFeeling("");
+    setTitleInput("");
+    setLoading(false);
+    setShowSettings(false);
+  };
+
+  const askRecommendations = async () => {
+    if (!bookTitle || !feeling.trim()) {
+      appendMessage("bot", "I need both a title and how it made you feel to find the right books for you.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await axios.post(`${apiUrl}/chatbot/`, {
+        title: bookTitle,
+        feeling: feeling.trim(),
+        mode,
+        provider,
+      });
+
+      setBooks(response.data.books || null);
+      setInsights(response.data.insights || {});
       setStep(3);
-
-      try {
-        const res = await axios.post(
-          "https://recommendation-livre.onrender.com/chatbot/",
-          {
-            title: bookTitle,
-            feeling: input
-          }
-        );
-
-        const { reply, books } = res.data;
-
-        setMessages(prev => [
-          ...prev,
-          {
-            from: "bot",
-            text: reply.split('\n').map((line, i) => <p key={i} style={{ margin: 0 }}>{line}</p>)
-          }
-        ]);
-        setBooks(books);
-      } catch (error) {
-        console.error(error);
-        setMessages(prev => [
-          ...prev,
-          {
-            from: "bot",
-            text: "Une erreur est survenue lors de la recommandation."
-          }
-        ]);
-      }
+      appendMessage("bot", response.data.reply || "Here are some books I think you'll love.");
+    } catch (error) {
+      appendMessage("bot", "Something went wrong on my end. Give it another try in a moment.");
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
 
-  return (
-    <div style={styles.container}>
-      <h1 style={styles.title}>BookBot</h1>
+  const handleTitleSubmit = () => {
+    const clean = titleInput.trim();
+    if (!clean) return;
 
-      <div style={styles.chatBox}>
-        {messages.map((msg, i) => (
-          <div
-            key={i}
-            style={{
-              ...styles.message,
-              backgroundColor: msg.from === "bot" ? "#eef6ff" : "#d4f7d4",
-              alignSelf: msg.from === "bot" ? "flex-start" : "flex-end"
-            }}
-          >
-            {msg.text}
+    setBookTitle(clean);
+    appendMessage("user", clean);
+    appendMessage("bot", `${clean} \u2014 great taste! What is it about that book that stuck with you?`);
+    setTitleInput("");
+    setStep(2);
+  };
+
+  const handleFeelingSubmit = async () => {
+    if (!feeling.trim()) return;
+    appendMessage("user", feeling.trim());
+    await askRecommendations();
+  };
+
+  const currentInput = step === 1 ? titleInput : feeling;
+  const currentOnChange = step === 1
+    ? (e) => setTitleInput(e.target.value)
+    : (e) => setFeeling(e.target.value);
+  const currentOnSubmit = step === 1 ? handleTitleSubmit : handleFeelingSubmit;
+  const currentPlaceholder = step === 1
+    ? "Name a book that stayed with you..."
+    : "What about it moved you...";
+
+  return (
+    <div className="app-shell">
+      <div className="ambient-glow" aria-hidden="true" />
+
+      <header className="app-header">
+        <div className="brand">
+          <div className="brand__icon">
+            <BookOpen size={28} strokeWidth={1.5} />
           </div>
-        ))}
+          <h1>BookBot</h1>
+          <p className="brand__tagline">
+            Your personal librarian. Tell me what moved you, and I'll find what's next.
+          </p>
+        </div>
+      </header>
+
+      <main className="reading-nook">
+        <div className="conversation">
+          {messages.map((msg, index) => (
+            <div
+              key={`${msg.from}-${index}`}
+              className={`bubble bubble--${msg.from}`}
+            >
+              <div className="bubble__avatar">
+                {msg.from === "bot" ? <Bot size={15} /> : <User size={15} />}
+              </div>
+              <div className="bubble__content">
+                <span className="bubble__name">
+                  {msg.from === "bot" ? "BookBot" : "You"}
+                </span>
+                <p className="bubble__text">{msg.text}</p>
+              </div>
+            </div>
+          ))}
+
+          {loading && (
+            <div className="bubble bubble--bot bubble--typing">
+              <div className="bubble__avatar">
+                <Bot size={15} />
+              </div>
+              <div className="bubble__content">
+                <span className="bubble__name">BookBot</span>
+                <div className="typing-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div ref={conversationEndRef} />
+        </div>
+
+        <div className="input-area">
+          <div className="settings-row">
+            <button
+              className={`pill ${mode === "flash" ? "pill--active" : ""}`}
+              onClick={() => setMode("flash")}
+              type="button"
+            >
+              <Zap size={13} /> Quick
+            </button>
+            <button
+              className={`pill ${mode === "deep" ? "pill--active" : ""}`}
+              onClick={() => setMode("deep")}
+              type="button"
+            >
+              <Layers3 size={13} /> Deep
+            </button>
+
+            <div className="settings-row__spacer" />
+
+            <button
+              className="pill pill--subtle"
+              onClick={() => setShowSettings((prev) => !prev)}
+              type="button"
+              aria-label="Toggle engine settings"
+            >
+              <Settings size={13} />
+            </button>
+
+            {step === 3 && (
+              <button
+                className="pill pill--reset"
+                onClick={resetConversation}
+                type="button"
+              >
+                <RotateCcw size={13} /> New Search
+              </button>
+            )}
+          </div>
+
+          {showSettings && (
+            <div className="settings-dropdown">
+              <label htmlFor="provider-select">Engine</label>
+              <select
+                id="provider-select"
+                value={provider}
+                onChange={(e) => setProvider(e.target.value)}
+              >
+                <option value="gemini">Gemini</option>
+                <option value="auto">Auto</option>
+                <option value="openai">OpenAI</option>
+              </select>
+            </div>
+          )}
+
+          {step < 3 && (
+            <div className="input-row">
+              <input
+                type="text"
+                value={currentInput}
+                onChange={currentOnChange}
+                onKeyDown={(e) => e.key === "Enter" && !loading && currentOnSubmit()}
+                placeholder={currentPlaceholder}
+                disabled={loading}
+              />
+              <button
+                className="btn-send"
+                type="button"
+                onClick={currentOnSubmit}
+                disabled={loading || !currentInput.trim()}
+                aria-label={step === 1 ? "Submit book title" : "Find my books"}
+              >
+                {loading ? (
+                  <div className="typing-dots typing-dots--btn">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                ) : (
+                  <SendHorizontal size={18} />
+                )}
+              </button>
+            </div>
+          )}
+
+          {step === 3 && !loading && (
+            <p className="step-prompt">
+              Your recommendations are below. Hit <strong>New Search</strong> to explore again.
+            </p>
+          )}
+        </div>
 
         {books && (
-          <div style={styles.suggestionsContainer}>
-            {[
-              { label: "Suggestion populaire", data: books.popular },
-              { label: "Suggestion profonde", data: books.deep },
-              { label: "Suggestion de personnage", data: books.character }
-            ].map((suggestion, idx) => (
-              <div key={idx} style={styles.suggestionBlock}>
-                <h3 style={{ ...styles.suggestionTitle, color: idx % 2 === 0 ? "#1d4ed8" : "#d97706" }}>
-                  {suggestion.label}
-                </h3>
-                <BookCard book={suggestion.data} />
-                {idx < 2 && <hr style={styles.divider} />}
+          <section className="results-section" ref={resultsRef}>
+            <div className="results-intro">
+              <Sparkles size={18} />
+              <div>
+                <h2>Picked for you</h2>
+                <p>
+                  Three books chosen from different angles — a crowd favorite, a deeper literary
+                  pick, and one with a character you'll recognize.
+                </p>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+            </div>
 
-      <div style={styles.inputGroup}>
-        <input
-          type="text"
-          value={input}
-          placeholder="Écris ta réponse..."
-          onChange={e => setInput(e.target.value)}
-          onKeyDown={e => e.key === "Enter" && handleSend()}
-          style={styles.input}
-        />
-        <button onClick={handleSend} style={styles.button}>
-          Envoyer
-        </button>
-      </div>
+            <div className="book-shelf">
+              {suggestions.map((suggestion, i) => (
+                <BookCard
+                  key={suggestion.key}
+                  book={books[suggestion.key]}
+                  label={suggestion.label}
+                  tone={suggestion.tone}
+                  insight={insights?.[suggestion.key]}
+                  index={i}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+
+      <footer className="app-footer">
+        <p>BookBot finds books through conversation, not algorithms.</p>
+      </footer>
     </div>
   );
 }
-
-const styles = {
-  container: {
-    maxWidth: 700,
-    margin: "40px auto",
-    padding: "20px",
-    fontFamily: "Roboto, Arial, sans-serif",
-    backgroundColor: "#ffffff",
-    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-    borderRadius: "12px"
-  },
-  title: {
-    textAlign: "center",
-    marginBottom: "20px"
-  },
-  chatBox: {
-    minHeight: "300px",
-    display: "flex",
-    flexDirection: "column",
-    padding: "15px",
-    backgroundColor: "#f9fafb",
-    borderRadius: "10px",
-    overflowY: "auto"
-  },
-  message: {
-    padding: "10px 15px",
-    margin: "5px 0",
-    borderRadius: "12px",
-    maxWidth: "80%",
-    lineHeight: "1.5"
-  },
-  inputGroup: {
-    display: "flex",
-    marginTop: "15px"
-  },
-  input: {
-    flex: 1,
-    padding: "12px",
-    borderRadius: "6px",
-    border: "1px solid #ddd",
-    fontSize: "16px"
-  },
-  button: {
-    padding: "12px 18px",
-    marginLeft: "10px",
-    borderRadius: "6px",
-    border: "none",
-    backgroundColor: "#1d4ed8",
-    color: "#ffffff",
-    cursor: "pointer",
-    fontSize: "16px"
-  },
-  suggestionsContainer: {
-    marginTop: "20px",
-    display: "grid",
-    gridTemplateColumns: "1fr",
-    gap: "15px"
-  },
-  suggestionBlock: {
-    backgroundColor: "#fff",
-    borderRadius: "10px",
-    padding: "15px",
-    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)"
-  },
-  suggestionTitle: {
-    marginBottom: "10px",
-    fontSize: "18px",
-    fontWeight: "bold",
-    textDecoration: "underline"
-  },
-  divider: {
-    margin: "15px 0",
-    border: "none",
-    borderTop: "1px solid #ddd"
-  }
-};
 
 export default App;
