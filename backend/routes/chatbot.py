@@ -1,3 +1,4 @@
+import asyncio
 from typing import Literal
 import logging
 
@@ -13,6 +14,8 @@ from services.gpt import (
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
+
+CATEGORIES = ("popular", "deep", "character")
 
 
 class RecommendationRequest(BaseModel):
@@ -33,17 +36,32 @@ class ImageRecommendationRequest(BaseModel):
 async def _build_books_payload(recommendation_result: dict) -> dict:
     suggested_titles = recommendation_result.get("books_titles", {})
     llm_books = recommendation_result.get("books_data", {})
+
+    # Fetch all 3 Open Library lookups in parallel
+    async def _lookup(cat: str):
+        title = suggested_titles.get(cat)
+        return await get_book_info(title) if title else None
+
+    ol_results = await asyncio.gather(
+        *[_lookup(cat) for cat in CATEGORIES],
+        return_exceptions=True,
+    )
+
     books_data = {}
-    for category in ["popular", "deep", "character"]:
-        book_title = suggested_titles.get(category)
+    for i, category in enumerate(CATEGORIES):
+        result = ol_results[i]
         llm_book = llm_books.get(category) or {}
 
-        ol_info = await get_book_info(book_title) if book_title else None
+        if isinstance(result, Exception):
+            logger.warning("Open Library lookup failed for %s: %s", category, result)
+            ol_info = None
+        else:
+            ol_info = result
 
         if ol_info:
-            if ol_info.get("description") in (None, "", "Pas de description disponible."):
+            if ol_info.get("description") in (None, "", "No description available."):
                 ol_info["description"] = llm_book.get("description") or ol_info.get("description")
-            if ol_info.get("author") in (None, "", "Auteur inconnu"):
+            if ol_info.get("author") in (None, "", "Unknown author"):
                 ol_info["author"] = llm_book.get("author") or ol_info.get("author")
             books_data[category] = ol_info
         elif llm_book and llm_book.get("title"):
@@ -107,7 +125,7 @@ async def chatbot_from_image(body: ImageRecommendationRequest):
         if not title:
             raise HTTPException(
                 status_code=422,
-                detail="Impossible d'identifier clairement le titre depuis l'image.",
+                detail="Could not clearly identify the book title from the image.",
             )
 
         recommendation_result = await generate_recommendation(

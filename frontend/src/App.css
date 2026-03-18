@@ -235,6 +235,14 @@ body {
   padding: 10px 18px;
 }
 
+.loading-message {
+  margin: 0 0 6px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  animation: fade-in 300ms ease;
+}
+
 .typing-dots {
   display: flex;
   gap: 4px;
@@ -276,6 +284,42 @@ body {
   border-radius: 0 0 var(--radius) var(--radius);
   box-shadow: var(--shadow-sm);
   padding: 14px 20px 18px;
+}
+
+/* ── Step Indicator ── */
+
+.step-indicator {
+  text-align: center;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* ── Character Count ── */
+
+.char-count {
+  text-align: right;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 4px;
+  padding-right: 2px;
+  transition: color var(--transition);
+}
+
+.char-count--warning {
+  color: var(--accent);
+}
+
+.char-count--error {
+  color: #c0392b;
+  font-weight: 600;
 }
 
 /* ── Settings Row ── */
@@ -331,6 +375,26 @@ body {
 .pill--subtle:hover {
   background: var(--bg);
   border-color: var(--line);
+}
+
+.pill--back {
+  border-color: var(--muted);
+  color: var(--muted);
+}
+
+.pill--back:hover {
+  background: var(--bg);
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+.pill--retry {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pill--retry:hover {
+  background: var(--accent-soft);
 }
 
 .pill--reset {

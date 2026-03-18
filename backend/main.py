@@ -4,7 +4,6 @@ from routes.chatbot import router as chatbot_router
 
 app = FastAPI()
 
-# 🌍 Autoriser les domaines front (Vercel + environnements locaux)
 origins = [
     "https://recommendation-livre.vercel.app",
     "http://localhost:5173",
@@ -20,10 +19,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 🚀 Route de test racine
 @app.get("/")
 def read_root():
-    return {"message": "API BookBot en ligne 🧠"}
+    return {"message": "BookBot API is online"}
 
-# 📚 Routes principales
 app.include_router(chatbot_router, prefix="/chatbot")

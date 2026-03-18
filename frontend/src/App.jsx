@@ -3,9 +3,11 @@ import axios from "axios";
 import BookCard from "./components/BookCard";
 import "./App.css";
 import {
+  ArrowLeft,
   Bot,
   BookOpen,
   Layers3,
+  RefreshCw,
   RotateCcw,
   SendHorizontal,
   Settings,
@@ -14,6 +16,40 @@ import {
   Zap,
 } from "lucide-react";
 
+const FEELING_MAX_LENGTH = 500;
+
+const LOADING_MESSAGES = [
+  "Searching the shelves...",
+  "Reading between the lines...",
+  "Finding your perfect match...",
+  "Almost there...",
+];
+
+function getErrorMessage(error) {
+  if (!error.response) {
+    return "Can't reach the server right now. Check your connection and try again.";
+  }
+  const status = error.response.status;
+  if (status === 503) {
+    return "The recommendation service is temporarily unavailable. Please try again in a moment.";
+  }
+  if (status === 502) {
+    return "I received an unexpected response. Please try again — results may vary.";
+  }
+  if (status === 422) {
+    return error.response.data?.detail || "The input didn't look right. Please adjust and try again.";
+  }
+  if (status === 400) {
+    return error.response.data?.detail || "Something was off with the request. Please try again.";
+  }
+  return "Something went wrong on my end. Give it another try in a moment.";
+}
+
+const WELCOME_MESSAGE = {
+  from: "bot",
+  text: "Welcome! Tell me about a book that stayed with you \u2014 I'll find your next favorite.",
+};
+
 function App() {
   const apiUrl =
     import.meta.env.VITE_API_URL ||
@@ -21,12 +57,11 @@ function App() {
       ? "http://127.0.0.1:8000"
       : "https://recommendation-livre.onrender.com");
 
-  const [messages, setMessages] = useState([
-    { from: "bot", text: "Welcome! Tell me about a book that stayed with you \u2014 I'll find your next favorite." },
-  ]);
+  const [messages, setMessages] = useState([WELCOME_MESSAGE]);
   const [books, setBooks] = useState(null);
   const [insights, setInsights] = useState({});
   const [loading, setLoading] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState(LOADING_MESSAGES[0]);
   const [step, setStep] = useState(1);
   const [bookTitle, setBookTitle] = useState("");
   const [feeling, setFeeling] = useState("");
@@ -60,14 +95,26 @@ function App() {
     }
   }, [books]);
 
+  // Rotate loading messages every 4 seconds
+  useEffect(() => {
+    if (!loading) {
+      setLoadingMessage(LOADING_MESSAGES[0]);
+      return;
+    }
+    let index = 0;
+    const interval = setInterval(() => {
+      index = Math.min(index + 1, LOADING_MESSAGES.length - 1);
+      setLoadingMessage(LOADING_MESSAGES[index]);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [loading]);
+
   const appendMessage = (from, text) => {
     setMessages((prev) => [...prev, { from, text }]);
   };
 
   const resetConversation = () => {
-    setMessages([
-      { from: "bot", text: "Welcome! Tell me about a book that stayed with you \u2014 I'll find your next favorite." },
-    ]);
+    setMessages([WELCOME_MESSAGE]);
     setBooks(null);
     setInsights({});
     setStep(1);
@@ -76,6 +123,30 @@ function App() {
     setTitleInput("");
     setLoading(false);
     setShowSettings(false);
+  };
+
+  const goBackToStep1 = () => {
+    // Remove the last 2 messages (user title + bot acknowledgment)
+    setMessages((prev) => (prev.length >= 3 ? prev.slice(0, -2) : [WELCOME_MESSAGE]));
+    setStep(1);
+    setBookTitle("");
+    setFeeling("");
+    setTitleInput("");
+  };
+
+  const tryDifferentBooks = () => {
+    // Remove the user's feeling message and bot's reply (last 2 messages)
+    setMessages((prev) => {
+      const trimmed = prev.length >= 3 ? prev.slice(0, -2) : prev;
+      return [
+        ...trimmed,
+        { from: "bot", text: `Let's try a different angle. What else about "${bookTitle}" resonated with you?` },
+      ];
+    });
+    setBooks(null);
+    setInsights({});
+    setFeeling("");
+    setStep(2);
   };
 
   const askRecommendations = async () => {
@@ -99,7 +170,7 @@ function App() {
       setStep(3);
       appendMessage("bot", response.data.reply || "Here are some books I think you'll love.");
     } catch (error) {
-      appendMessage("bot", "Something went wrong on my end. Give it another try in a moment.");
+      appendMessage("bot", getErrorMessage(error));
       console.error(error);
     } finally {
       setLoading(false);
@@ -112,7 +183,7 @@ function App() {
 
     setBookTitle(clean);
     appendMessage("user", clean);
-    appendMessage("bot", `${clean} \u2014 great taste! What is it about that book that stuck with you?`);
+    appendMessage("bot", `"${clean}" \u2014 great taste! What is it about that book that stuck with you?`);
     setTitleInput("");
     setStep(2);
   };
@@ -126,11 +197,13 @@ function App() {
   const currentInput = step === 1 ? titleInput : feeling;
   const currentOnChange = step === 1
     ? (e) => setTitleInput(e.target.value)
-    : (e) => setFeeling(e.target.value);
+    : (e) => setFeeling(e.target.value.slice(0, FEELING_MAX_LENGTH));
   const currentOnSubmit = step === 1 ? handleTitleSubmit : handleFeelingSubmit;
   const currentPlaceholder = step === 1
     ? "Name a book that stayed with you..."
-    : "What about it moved you...";
+    : "e.g. The loneliness of the protagonist, the bittersweet ending...";
+
+  const stepLabels = ["Choose a book", "Describe your feeling"];
 
   return (
     <div className="app-shell">
@@ -149,7 +222,7 @@ function App() {
       </header>
 
       <main className="reading-nook">
-        <div className="conversation">
+        <div className="conversation" role="log" aria-live="polite">
           {messages.map((msg, index) => (
             <div
               key={`${msg.from}-${index}`}
@@ -168,13 +241,14 @@ function App() {
           ))}
 
           {loading && (
-            <div className="bubble bubble--bot bubble--typing">
+            <div className="bubble bubble--bot bubble--typing" aria-live="assertive">
               <div className="bubble__avatar">
                 <Bot size={15} />
               </div>
               <div className="bubble__content">
                 <span className="bubble__name">BookBot</span>
-                <div className="typing-dots">
+                <p className="loading-message">{loadingMessage}</p>
+                <div className="typing-dots" aria-label="BookBot is thinking">
                   <span />
                   <span />
                   <span />
@@ -187,7 +261,23 @@ function App() {
         </div>
 
         <div className="input-area">
+          {step < 3 && (
+            <div className="step-indicator">
+              Step {step} of 2 &mdash; {stepLabels[step - 1]}
+            </div>
+          )}
+
           <div className="settings-row">
+            {step === 2 && !loading && (
+              <button
+                className="pill pill--back"
+                onClick={goBackToStep1}
+                type="button"
+              >
+                <ArrowLeft size={13} /> Change book
+              </button>
+            )}
+
             <button
               className={`pill ${mode === "flash" ? "pill--active" : ""}`}
               onClick={() => setMode("flash")}
@@ -215,13 +305,22 @@ function App() {
             </button>
 
             {step === 3 && (
-              <button
-                className="pill pill--reset"
-                onClick={resetConversation}
-                type="button"
-              >
-                <RotateCcw size={13} /> New Search
-              </button>
+              <>
+                <button
+                  className="pill pill--retry"
+                  onClick={tryDifferentBooks}
+                  type="button"
+                >
+                  <RefreshCw size={13} /> Try Different
+                </button>
+                <button
+                  className="pill pill--reset"
+                  onClick={resetConversation}
+                  type="button"
+                >
+                  <RotateCcw size={13} /> New Search
+                </button>
+              </>
             )}
           </div>
 
@@ -241,38 +340,46 @@ function App() {
           )}
 
           {step < 3 && (
-            <div className="input-row">
-              <input
-                type="text"
-                value={currentInput}
-                onChange={currentOnChange}
-                onKeyDown={(e) => e.key === "Enter" && !loading && currentOnSubmit()}
-                placeholder={currentPlaceholder}
-                disabled={loading}
-              />
-              <button
-                className="btn-send"
-                type="button"
-                onClick={currentOnSubmit}
-                disabled={loading || !currentInput.trim()}
-                aria-label={step === 1 ? "Submit book title" : "Find my books"}
-              >
-                {loading ? (
-                  <div className="typing-dots typing-dots--btn">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                ) : (
-                  <SendHorizontal size={18} />
-                )}
-              </button>
-            </div>
+            <>
+              <div className="input-row">
+                <input
+                  type="text"
+                  value={currentInput}
+                  onChange={currentOnChange}
+                  onKeyDown={(e) => e.key === "Enter" && !loading && currentOnSubmit()}
+                  placeholder={currentPlaceholder}
+                  disabled={loading}
+                  maxLength={step === 2 ? FEELING_MAX_LENGTH : undefined}
+                />
+                <button
+                  className="btn-send"
+                  type="button"
+                  onClick={currentOnSubmit}
+                  disabled={loading || !currentInput.trim()}
+                  aria-label={step === 1 ? "Submit book title" : "Find my books"}
+                >
+                  {loading ? (
+                    <div className="typing-dots typing-dots--btn">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  ) : (
+                    <SendHorizontal size={18} />
+                  )}
+                </button>
+              </div>
+              {step === 2 && (
+                <div className={`char-count ${feeling.length > 450 ? (feeling.length >= FEELING_MAX_LENGTH ? "char-count--error" : "char-count--warning") : ""}`}>
+                  {feeling.length}/{FEELING_MAX_LENGTH}
+                </div>
+              )}
+            </>
           )}
 
           {step === 3 && !loading && (
             <p className="step-prompt">
-              Your recommendations are below. Hit <strong>New Search</strong> to explore again.
+              Your recommendations are below. Try a <strong>different angle</strong> or start a <strong>new search</strong>.
             </p>
           )}
         </div>
