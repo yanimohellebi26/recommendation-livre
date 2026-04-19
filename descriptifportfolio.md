@@ -1,0 +1,42 @@
+# BookBot — AI Book Recommendation Chatbot
+
+## Tagline
+Chat-based AI that recommends books based on your emotional response to your last read.
+
+## Description
+A conversational book recommendation engine where you share the title of a book you loved and how it made you feel, then receive 3 curated suggestions: one popular pick, one deep cut, and one character-driven gem. Powered by OpenAI with metadata enrichment from the Open Library API. Deployed with React on Vercel and FastAPI on Render.
+
+## Motivation
+Generic genre-based recommendations miss what makes a book resonate. This approach matches emotional and thematic dimensions — not just categories.
+
+## Tech Stack
+- **Frontend**: React 19, Vite 6, Axios, Lucide React
+- **Backend**: Python 3, FastAPI, OpenAI GPT
+- **APIs**: Open Library API (covers, metadata)
+- **DevOps**: Vercel (frontend), Render (backend)
+
+## Key Features
+- 2-step conversational flow: title → feeling → 3 personalized recommendations
+- Regex-based extraction of structured LLM responses
+- Open Library API for real cover images and author metadata
+- CORS-configured FastAPI with async OpenAI calls
+- Fully deployed and accessible online
+
+## Skills Demonstrated
+- Full-stack development (React + FastAPI)
+- LLM prompt engineering for structured output
+- Third-party API integration
+- Cloud deployment (Vercel + Render)
+- Conversational UI/UX design
+
+## Category
+`Web App` · `AI` · `Full-Stack`
+
+## Status
+Complete
+
+## Complexity
+⭐⭐⭐ Intermediate
+
+## Links
+- GitHub: https://github.com/yanimohellebi26/books
