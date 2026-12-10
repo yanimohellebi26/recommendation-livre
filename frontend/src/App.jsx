@@ -18,6 +18,15 @@ import {
 
 const FEELING_MAX_LENGTH = 500;
 
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://127.0.0.1:8000"
+    : "https://recommendation-livre.onrender.com");
+
+// The API runs on a free tier that sleeps when idle; a cold start can take about a minute.
+const SLOW_HINT_DELAY_MS = 12000;
+
 const LOADING_MESSAGES = [
   "Searching the shelves...",
   "Reading between the lines...",
@@ -30,6 +39,9 @@ function getErrorMessage(error) {
     return "Can't reach the server right now. Check your connection and try again.";
   }
   const status = error.response.status;
+  if (status === 429) {
+    return "That's a lot of requests in a short time. Please wait a minute, then try again.";
+  }
   if (status === 503) {
     return "The recommendation service is temporarily unavailable. Please try again in a moment.";
   }
@@ -51,17 +63,12 @@ const WELCOME_MESSAGE = {
 };
 
 function App() {
-  const apiUrl =
-    import.meta.env.VITE_API_URL ||
-    (import.meta.env.DEV
-      ? "http://127.0.0.1:8000"
-      : "https://recommendation-livre.onrender.com");
-
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
   const [books, setBooks] = useState(null);
   const [insights, setInsights] = useState({});
   const [loading, setLoading] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState(LOADING_MESSAGES[0]);
+  const [showSlowHint, setShowSlowHint] = useState(false);
   const [step, setStep] = useState(1);
   const [bookTitle, setBookTitle] = useState("");
   const [feeling, setFeeling] = useState("");
@@ -82,6 +89,11 @@ function App() {
     []
   );
 
+  // Wake the API up while the visitor is still typing, so the first recommendation is faster.
+  useEffect(() => {
+    axios.get(`${API_URL}/health`, { timeout: 90000 }).catch(() => {});
+  }, []);
+
   useEffect(() => {
     conversationEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
@@ -99,6 +111,7 @@ function App() {
   useEffect(() => {
     if (!loading) {
       setLoadingMessage(LOADING_MESSAGES[0]);
+      setShowSlowHint(false);
       return;
     }
     let index = 0;
@@ -106,7 +119,11 @@ function App() {
       index = Math.min(index + 1, LOADING_MESSAGES.length - 1);
       setLoadingMessage(LOADING_MESSAGES[index]);
     }, 4000);
-    return () => clearInterval(interval);
+    const slowTimer = setTimeout(() => setShowSlowHint(true), SLOW_HINT_DELAY_MS);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(slowTimer);
+    };
   }, [loading]);
 
   const appendMessage = (from, text) => {
@@ -158,7 +175,7 @@ function App() {
     setLoading(true);
 
     try {
-      const response = await axios.post(`${apiUrl}/chatbot/`, {
+      const response = await axios.post(`${API_URL}/chatbot/`, {
         title: bookTitle,
         feeling: feeling.trim(),
         mode,
@@ -248,6 +265,11 @@ function App() {
               <div className="bubble__content">
                 <span className="bubble__name">BookBot</span>
                 <p className="loading-message">{loadingMessage}</p>
+                {showSlowHint && (
+                  <p className="loading-hint">
+                    The server may be waking up from sleep — the first request can take up to a minute.
+                  </p>
+                )}
                 <div className="typing-dots" aria-label="BookBot is thinking">
                   <span />
                   <span />

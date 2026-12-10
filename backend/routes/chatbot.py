@@ -2,7 +2,7 @@ import asyncio
 from typing import Literal
 import logging
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from services.openlibrary import get_book_info
 from services.gpt import (
@@ -11,11 +11,31 @@ from services.gpt import (
     extract_title_from_image,
     generate_recommendation,
 )
+from services.rate_limit import RateLimiter, client_key, env_int
 
-router = APIRouter()
 logger = logging.getLogger(__name__)
 
 CATEGORIES = ("popular", "deep", "character")
+
+# Each recommendation triggers a paid LLM call: cap requests per client (0 disables).
+recommendation_limiter = RateLimiter(max_requests=env_int("RATE_LIMIT_PER_MINUTE", 10), window_seconds=60)
+
+
+async def enforce_rate_limit(request: Request) -> None:
+    key = client_key(
+        request.headers.get("x-forwarded-for"),
+        request.client.host if request.client else None,
+    )
+    retry_after = recommendation_limiter.hit(key)
+    if retry_after is not None:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many requests. Please wait a moment and try again.",
+            headers={"Retry-After": str(int(retry_after) + 1)},
+        )
+
+
+router = APIRouter(dependencies=[Depends(enforce_rate_limit)])
 
 
 class RecommendationRequest(BaseModel):

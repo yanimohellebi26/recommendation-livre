@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routes.chatbot import router as chatbot_router
+from services.gpt import provider_status
 
-app = FastAPI()
+app = FastAPI(title="BookBot API")
 
 origins = [
     "https://recommendation-livre.vercel.app",
@@ -22,5 +23,12 @@ app.add_middleware(
 @app.get("/")
 def read_root():
     return {"message": "BookBot API is online"}
+
+
+@app.get("/health")
+def health():
+    """Liveness probe; also used by the frontend to wake the server up."""
+    return {"status": "ok", "providers": provider_status()}
+
 
 app.include_router(chatbot_router, prefix="/chatbot")

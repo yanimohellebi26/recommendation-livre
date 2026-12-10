@@ -36,6 +36,14 @@ class LLMResponseError(RuntimeError):
     """Raised when an LLM returns an invalid response payload."""
 
 
+def provider_status() -> dict[str, bool]:
+    """Report which LLM providers are configured, without exposing any key."""
+    return {
+        "gemini": genai is not None and bool(os.getenv("GEMINI_API_KEY")),
+        "openai": bool(os.getenv("OPENAI_API_KEY")),
+    }
+
+
 def _create_openai_client() -> Any:
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
@@ -271,6 +279,12 @@ def _normalize_payload(
     def _normalize_confidence(value: Any) -> int:
         if isinstance(value, bool):
             return 0
+        if isinstance(value, str):
+            # The schema shows the score as "<integer 0-100>", so models sometimes return "85" or "85%".
+            match = re.search(r"\d+(?:\.\d+)?", value)
+            if not match:
+                return 72
+            value = float(match.group())
         if isinstance(value, (int, float)):
             return max(0, min(100, int(value)))
         return 72
@@ -316,7 +330,7 @@ async def _generate_with_openai(title: str, feeling: str, mode: str) -> dict[str
     if web_context:
         user_prompt = (
             f"{user_prompt}\n\n"
-            f"Reference metadata from Open Library (use to verify titles, authors, and years — do not limit recommendations to these books):\n"
+            "Reference metadata from Open Library (use to verify titles, authors, and years — do not limit recommendations to these books):\n"
             f"{json.dumps(web_context, ensure_ascii=False)}"
         )
 
@@ -354,7 +368,7 @@ async def _generate_with_gemini(title: str, feeling: str, mode: str) -> dict[str
     if web_context:
         prompt = (
             f"{prompt}\n\n"
-            f"Reference metadata from Open Library (use to verify titles, authors, and years — do not limit recommendations to these books):\n"
+            "Reference metadata from Open Library (use to verify titles, authors, and years — do not limit recommendations to these books):\n"
             f"{json.dumps(web_context, ensure_ascii=False)}"
         )
 
