@@ -1,0 +1,49 @@
+# Secrets et variables d'environnement (garder les modèles .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Déploiement
+.vercel/
+.render/
+
+# Journaux, bases locales, fichiers temporaires
+*.log
+*.db
+*.sqlite3
+*.tmp
+
+# Éditeurs et système
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
