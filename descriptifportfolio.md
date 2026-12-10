@@ -11,15 +11,15 @@ Generic genre-based recommendations miss what makes a book resonate. This approa
 
 ## Tech Stack
 - **Frontend**: React 19, Vite 6, Axios, Lucide React
-- **Backend**: Python 3, FastAPI, OpenAI GPT
+- **Backend**: Python 3, FastAPI, Google Gemini, OpenAI
 - **APIs**: Open Library API (covers, metadata)
 - **DevOps**: Vercel (frontend), Render (backend)
 
 ## Key Features
 - 2-step conversational flow: title → feeling → 3 personalized recommendations
-- Regex-based extraction of structured LLM responses
+- Structured JSON output from Gemini 2.5 (OpenAI gpt-4o-mini as fallback), normalised in code
 - Open Library API for real cover images and author metadata
-- CORS-configured FastAPI with async OpenAI calls
+- CORS-configured FastAPI with async LLM calls, per-client rate limiting
 - Fully deployed and accessible online
 
 ## Skills Demonstrated
@@ -39,4 +39,5 @@ Complete
 ⭐⭐⭐ Intermediate
 
 ## Links
-- GitHub: https://github.com/yanimohellebi26/books
+- GitHub: https://github.com/yanimohellebi26/recommendation-livre
+- Demo: https://recommendation-livre.vercel.app
