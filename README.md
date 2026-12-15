@@ -48,9 +48,12 @@ flowchart LR
    and its editions are removed (accent- and case-insensitive title comparison), duplicates
    across categories are dropped, empty slots are filled from the Open Library results, and
    malformed fields get safe defaults.
-4. **Enrichment.** The three titles are looked up on Open Library in parallel for the cover,
-   author, first publication year and description. If a lookup fails, the card falls back to
-   the model's metadata, without a cover.
+4. **Enrichment.** The three picks are looked up on Open Library in parallel, by title and by
+   the author the model gave, for the cover, author, first publication year and description.
+   Among exact title matches, the record with a cover and the most editions wins, so a
+   graphic novel or a study guide does not stand in for the book itself. If a lookup fails or
+   only finds books by other authors, the card falls back to the model's metadata, without a
+   cover.
 
 Other choices worth noting:
 
@@ -149,9 +152,9 @@ frontend/
 
 - Recommendations come from a language model. The prompt forbids invented titles and Open
   Library is used to check them, but a pick can still be a loose match.
-- Metadata is taken from the first Open Library result for the title, so a book with the same
-  title, or an unusual first-edition date, can show up (in the screenshot above, the year shown
-  for *The Nightingale* is Open Library's, not the 2015 novel's).
+- Years come from Open Library's record and can be wrong, especially for translations that
+  Open Library files under their original title (in the screenshot above, the year shown for
+  *The Nightingale* is Open Library's, not the 2015 novel's).
 - The "% match" is the model's own estimate, not a measured accuracy.
 - The rate limit lives in process memory: it resets on restart and is not shared between
   instances.
