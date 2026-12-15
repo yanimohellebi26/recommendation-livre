@@ -1,16 +1,17 @@
 import asyncio
-from typing import Literal
 import logging
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
-from services.openlibrary import get_book_info
+
 from services.gpt import (
     LLMResponseError,
     ProviderUnavailableError,
     extract_title_from_image,
     generate_recommendation,
 )
+from services.openlibrary import get_book_info
 from services.rate_limit import RateLimiter, client_key, env_int
 
 logger = logging.getLogger(__name__)

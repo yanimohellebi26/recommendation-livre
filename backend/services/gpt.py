@@ -1,14 +1,13 @@
+import asyncio
+import base64
 import json
 import os
-import asyncio
-from typing import Any
-import base64
 import re
 import unicodedata
 from pathlib import Path
+from typing import Any
 
 import httpx
-
 from dotenv import load_dotenv
 
 try:
