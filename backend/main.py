@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
 from routes.chatbot import router as chatbot_router
 from services.gpt import provider_status
 
