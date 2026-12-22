@@ -63,6 +63,7 @@ def llm(monkeypatch):
         ("1984", "1984: The Graphic Novel"),
         ("night circus", "The Night Circus"),
         ("Dune", "Dune: Deluxe Edition"),
+        ("雪国", "雪国"),
     ],
 )
 def test_editions_adaptations_and_guides_are_the_source_book(source, candidate):
@@ -74,6 +75,7 @@ def test_editions_adaptations_and_guides_are_the_source_book(source, candidate):
     ("source", "candidate"),
     [
         ("1984", "Brave New World"),
+        ("雪国", "Ἰλιάς"),
         ("Dune", "Dune Messiah"),
         ("It", "It Ends with Us"),
         ("Emma", "Emma Brown"),

@@ -1,0 +1,5144 @@
+{
+ "date": "2026-12-22",
+ "mode": "flash",
+ "models": {
+  "gemini-3.5-flash": 250
+ },
+ "rows": [
+  {
+   "title": "1984",
+   "feelings": [
+    "the suffocating dread of being watched all the time",
+    "the fragile tenderness of a forbidden love"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Handmaid's Tale",
+      "author": "Margaret Atwood"
+     },
+     {
+      "title": "We",
+      "author": "Yevgeny Zamyatin"
+     },
+     {
+      "title": "The Circle",
+      "author": "Dave Eggers"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Handmaid's Tale",
+      "author": "Margaret Atwood"
+     },
+     {
+      "title": "We",
+      "author": "Yevgeny Zamyatin"
+     },
+     {
+      "title": "The Trial",
+      "author": "Franz Kafka"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "Doctor Zhivago",
+      "author": "Boris Pasternak"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "The End of the Affair",
+      "author": "Graham Greene"
+     },
+     {
+      "title": "Doctor Zhivago",
+      "author": "Boris Pasternak"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Handmaid's Tale",
+      "author": "Margaret Atwood"
+     },
+     {
+      "title": "We",
+      "author": "Yevgeny Zamyatin"
+     },
+     {
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Novels (Animal Farm / Burmese Days / Clergyman's Daughter / Coming Up for Air / Keep the Aspidistra Flying / Nineteen Eighty-Four)",
+     "author": "George Orwell"
+    },
+    {
+     "title": "'1984' i esse raznykh let roman i khudozhestvennaya publitsistika",
+     "author": "George Orwell"
+    },
+    {
+     "title": "Orwell's Nineteen Eighty-Four",
+     "author": "Irving Howe"
+    }
+   ]
+  },
+  {
+   "title": "The Night Circus",
+   "feelings": [
+    "the dreamy, magical atmosphere",
+    "the cruelty of being raised as a pawn in someone else's game"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Strange the Dreamer",
+      "author": "Laini Taylor"
+     },
+     {
+      "title": "Invisible Cities",
+      "author": "Italo Calvino"
+     },
+     {
+      "title": "The Golem and the Jinni",
+      "author": "Helene Wecker"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Piranesi",
+      "author": "Susanna Clarke"
+     },
+     {
+      "title": "The Golem and the Jinni",
+      "author": "Helene Wecker"
+     },
+     {
+      "title": "The Ten Thousand Doors of January",
+      "author": "Alix E. Harrow"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Ender's Game",
+      "author": "Orson Scott Card"
+     },
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "Assassin's Apprentice",
+      "author": "Robin Hobb"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "Middlegame",
+      "author": "Seanan McGuire"
+     },
+     {
+      "title": "Vita Nostra",
+      "author": "Marina and Sergey Dyachenko"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Invisible Life of Addie LaRue",
+      "author": "V.E. Schwab"
+     },
+     {
+      "title": "Jonathan Strange & Mr Norrell",
+      "author": "Susanna Clarke"
+     },
+     {
+      "title": "The Prestige",
+      "author": "Christopher Priest"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The Name of the Wind",
+     "author": "Patrick Rothfuss"
+    },
+    {
+     "title": "Howl's Moving Castle",
+     "author": "Diana Wynne Jones"
+    },
+    {
+     "title": "The Magician's Nephew",
+     "author": "C. S. Lewis"
+    }
+   ]
+  },
+  {
+   "title": "Norwegian Wood",
+   "feelings": [
+    "the quiet grief that never leaves",
+    "the warmth and humour of an unexpected friendship"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "The Sense of an Ending",
+      "author": "Julian Barnes"
+     },
+     {
+      "title": "The Solitude of Prime Numbers",
+      "author": "Paolo Giordano"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "Kitchen",
+      "author": "Banana Yoshimoto"
+     },
+     {
+      "title": "The Perks of Being a Wallflower",
+      "author": "Stephen Chbosky"
+     }
+    ],
+    "b1": [
+     {
+      "title": "A Man Called Ove",
+      "author": "Fredrik Backman"
+     },
+     {
+      "title": "The Elegance of the Hedgehog",
+      "author": "Muriel Barbery"
+     },
+     {
+      "title": "Eleanor Oliphant Is Completely Fine",
+      "author": "Gail Honeyman"
+     }
+    ],
+    "b2": [
+     {
+      "title": "A Man Called Ove",
+      "author": "Fredrik Backman"
+     },
+     {
+      "title": "The Housekeeper and the Professor",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "Eleanor Oliphant Is Completely Fine",
+      "author": "Gail Honeyman"
+     }
+    ],
+    "none": [
+     {
+      "title": "Normal People",
+      "author": "Sally Rooney"
+     },
+     {
+      "title": "No Longer Human",
+      "author": "Osamu Dazai"
+     },
+     {
+      "title": "The Perks of Being a Wallflower",
+      "author": "Stephen Chbosky"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "It",
+     "author": "Stephen King"
+    },
+    {
+     "title": "Icebreaker",
+     "author": "Hannah Grace"
+    },
+    {
+     "title": "Pride and Prejudice",
+     "author": "Jane Austen"
+    }
+   ]
+  },
+  {
+   "title": "Dune",
+   "feelings": [
+    "the awe of a vast, strange world",
+    "the horror of watching a hero become a tyrant"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Hyperion",
+      "author": "Dan Simmons"
+     },
+     {
+      "title": "The Left Hand of Darkness",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "The Fifth Season",
+      "author": "N.K. Jemisin"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Hyperion",
+      "author": "Dan Simmons"
+     },
+     {
+      "title": "The Left Hand of Darkness",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "The Way of Kings",
+      "author": "Brandon Sanderson"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Poppy War",
+      "author": "R.F. Kuang"
+     },
+     {
+      "title": "The Traitor Baru Cormorant",
+      "author": "Seth Dickinson"
+     },
+     {
+      "title": "The Godfather",
+      "author": "Mario Puzo"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Poppy War",
+      "author": "R.F. Kuang"
+     },
+     {
+      "title": "The Traitor Baru Cormorant",
+      "author": "Seth Dickinson"
+     },
+     {
+      "title": "Star Wars: Episode III - Revenge of the Sith",
+      "author": "Matthew Stover"
+     }
+    ],
+    "none": [
+     {
+      "title": "Foundation",
+      "author": "Isaac Asimov"
+     },
+     {
+      "title": "The Left Hand of Darkness",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "Ender's Game",
+      "author": "Orson Scott Card"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Dune Messiah",
+     "author": "Frank Herbert"
+    },
+    {
+     "title": "Children of Dune",
+     "author": "Frank Herbert"
+    },
+    {
+     "title": "God Emperor of Dune",
+     "author": "Frank Herbert"
+    }
+   ]
+  },
+  {
+   "title": "Beloved",
+   "feelings": [
+    "the haunting weight of the past",
+    "the strength of a community that heals together"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Sing, Unburied, Sing",
+      "author": "Jesmyn Ward"
+     },
+     {
+      "title": "The Book of Night Women",
+      "author": "Marlon James"
+     },
+     {
+      "title": "Kindred",
+      "author": "Octavia Butler"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Sing, Unburied, Sing",
+      "author": "Jesmyn Ward"
+     },
+     {
+      "title": "Pedro Páramo",
+      "author": "Juan Rulfo"
+     },
+     {
+      "title": "The English Patient",
+      "author": "Michael Ondaatje"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Color Purple",
+      "author": "Alice Walker"
+     },
+     {
+      "title": "The Salt Eaters",
+      "author": "Toni Cade Bambara"
+     },
+     {
+      "title": "The Women of Brewster Place",
+      "author": "Gloria Naylor"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Color Purple",
+      "author": "Alice Walker"
+     },
+     {
+      "title": "The Women of Brewster Place",
+      "author": "Gloria Naylor"
+     },
+     {
+      "title": "Sing, Unburied, Sing",
+      "author": "Jesmyn Ward"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Underground Railroad",
+      "author": "Colson Whitehead"
+     },
+     {
+      "title": "Homegoing",
+      "author": "Yaa Gyasi"
+     },
+     {
+      "title": "Salvage the Bones",
+      "author": "Jesmyn Ward"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Ἰλιάς",
+     "author": "Ὅμηρος"
+    },
+    {
+     "title": "The Bluest Eye",
+     "author": "Toni Morrison"
+    },
+    {
+     "title": "Sula",
+     "author": "Toni Morrison"
+    }
+   ]
+  },
+  {
+   "title": "The Great Gatsby",
+   "feelings": [
+    "the glamour and the parties",
+    "the emptiness behind the dream"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Seven Husbands of Evelyn Hugo",
+      "author": "Taylor Jenkins Reid"
+     },
+     {
+      "title": "Vile Bodies",
+      "author": "Evelyn Waugh"
+     },
+     {
+      "title": "Rules of Civility",
+      "author": "Amor Towles"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Rules of Civility",
+      "author": "Amor Towles"
+     },
+     {
+      "title": "The House of Mirth",
+      "author": "Edith Wharton"
+     },
+     {
+      "title": "The Line of Beauty",
+      "author": "Alan Hollinghurst"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Revolutionary Road",
+      "author": "Richard Yates"
+     },
+     {
+      "title": "The Day of the Locust",
+      "author": "Nathanael West"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Revolutionary Road",
+      "author": "Richard Yates"
+     },
+     {
+      "title": "Play It as It Lays",
+      "author": "Joan Didion"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ],
+    "none": [
+     {
+      "title": "Rules of Civility",
+      "author": "Amor Towles"
+     },
+     {
+      "title": "The House of Mirth",
+      "author": "Edith Wharton"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Romeo and Juliet",
+     "author": "William Shakespeare"
+    },
+    {
+     "title": "This Thing Called Love",
+     "author": "Deblina Bhattacharyya"
+    },
+    {
+     "title": "Jane Eyre",
+     "author": "Charlotte Brontë"
+    }
+   ]
+  },
+  {
+   "title": "Pride and Prejudice",
+   "feelings": [
+    "the sparkling wit and banter",
+    "the anxiety of having no money and no choice"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Importance of Being Earnest",
+      "author": "Oscar Wilde"
+     },
+     {
+      "title": "Cold Comfort Farm",
+      "author": "Stella Gibbons"
+     },
+     {
+      "title": "The Grand Sophy",
+      "author": "Georgette Heyer"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Book Lovers",
+      "author": "Emily Henry"
+     },
+     {
+      "title": "Cold Comfort Farm",
+      "author": "Stella Gibbons"
+     },
+     {
+      "title": "The Grand Sophy",
+      "author": "Georgette Heyer"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë"
+     },
+     {
+      "title": "The House of Mirth",
+      "author": "Edith Wharton"
+     },
+     {
+      "title": "The Blue Castle",
+      "author": "L.M. Montgomery"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë"
+     },
+     {
+      "title": "The House of Mirth",
+      "author": "Edith Wharton"
+     },
+     {
+      "title": "The Blue Castle",
+      "author": "L.M. Montgomery"
+     }
+    ],
+    "none": [
+     {
+      "title": "North and South",
+      "author": "Elizabeth Gaskell"
+     },
+     {
+      "title": "Middlemarch",
+      "author": "George Eliot"
+     },
+     {
+      "title": "I Capture the Castle",
+      "author": "Dodie Smith"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Romancing Mister Bridgerton",
+     "author": "Julia Quinn"
+    },
+    {
+     "title": "Sense and Sensibility",
+     "author": "Jane Austen"
+    },
+    {
+     "title": "The Viscount Who Loved Me",
+     "author": "Julia Quinn"
+    }
+   ]
+  },
+  {
+   "title": "Jane Eyre",
+   "feelings": [
+    "the gothic mystery of the house",
+    "the pride of a woman who refuses to give herself up"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     },
+     {
+      "title": "The Thirteenth Tale",
+      "author": "Diane Setterfield"
+     },
+     {
+      "title": "Mexican Gothic",
+      "author": "Silvia Moreno-Garcia"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     },
+     {
+      "title": "The Little Stranger",
+      "author": "Sarah Waters"
+     },
+     {
+      "title": "The Thirteenth Tale",
+      "author": "Diane Setterfield"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Lessons in Chemistry",
+      "author": "Bonnie Garmus"
+     },
+     {
+      "title": "The Awakening",
+      "author": "Kate Chopin"
+     },
+     {
+      "title": "My Brilliant Career",
+      "author": "Miles Franklin"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen"
+     },
+     {
+      "title": "The Awakening",
+      "author": "Kate Chopin"
+     },
+     {
+      "title": "My Brilliant Career",
+      "author": "Miles Franklin"
+     }
+    ],
+    "none": [
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     },
+     {
+      "title": "The French Lieutenant's Woman",
+      "author": "John Fowles"
+     },
+     {
+      "title": "My Brilliant Career",
+      "author": "Miles Franklin"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "It Ends With Us",
+     "author": "Colleen Hoover"
+    },
+    {
+     "title": "Um casamento arranjado",
+     "author": "Zana Kheiron"
+    },
+    {
+     "title": "It Starts with Us",
+     "author": "Colleen Hoover"
+    }
+   ]
+  },
+  {
+   "title": "Wuthering Heights",
+   "feelings": [
+    "the violence of an obsessive love",
+    "the wild beauty of the moors"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     },
+     {
+      "title": "The Sea, The Sea",
+      "author": "Iris Murdoch"
+     },
+     {
+      "title": "The Collector",
+      "author": "John Fowles"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     },
+     {
+      "title": "The Sea, The Sea",
+      "author": "Iris Murdoch"
+     },
+     {
+      "title": "The Collector",
+      "author": "John Fowles"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     },
+     {
+      "title": "The Return of the Native",
+      "author": "Thomas Hardy"
+     },
+     {
+      "title": "The Secret Garden",
+      "author": "Frances Hodgson Burnett"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Secret Garden",
+      "author": "Frances Hodgson Burnett"
+     },
+     {
+      "title": "The Return of the Native",
+      "author": "Thomas Hardy"
+     },
+     {
+      "title": "Jamaica Inn",
+      "author": "Daphne du Maurier"
+     }
+    ],
+    "none": [
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     },
+     {
+      "title": "Wide Sargasso Sea",
+      "author": "Jean Rhys"
+     },
+     {
+      "title": "Great Expectations",
+      "author": "Charles Dickens"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Harry Potter and the Philosopher's Stone",
+     "author": "J. K. Rowling"
+    },
+    {
+     "title": "A Court of Mist and Fury",
+     "author": "Sarah J. Maas"
+    },
+    {
+     "title": "Shatter Me",
+     "author": "Tahereh Mafi"
+    }
+   ]
+  },
+  {
+   "title": "The Hobbit",
+   "feelings": [
+    "the cosy comfort of home and good food",
+    "the thrill of facing a deadly danger"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Legends & Lattes",
+      "author": "Travis Baldree"
+     },
+     {
+      "title": "The Wind in the Willows",
+      "author": "Kenneth Grahame"
+     },
+     {
+      "title": "A Psalm for the Wild-Built",
+      "author": "Becky Chambers"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The House in the Cerulean Sea",
+      "author": "TJ Klune"
+     },
+     {
+      "title": "The Wind in the Willows",
+      "author": "Kenneth Grahame"
+     },
+     {
+      "title": "Legends & Lattes",
+      "author": "Travis Baldree"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Golden Compass",
+      "author": "Philip Pullman"
+     },
+     {
+      "title": "A Wizard of Earthsea",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "Watership Down",
+      "author": "Richard Adams"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Golden Compass",
+      "author": "Philip Pullman"
+     },
+     {
+      "title": "The Buried Giant",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "The Thief",
+      "author": "Megan Whalen Turner"
+     }
+    ],
+    "none": [
+     {
+      "title": "A Wizard of Earthsea",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "The Last Unicorn",
+      "author": "Peter S. Beagle"
+     },
+     {
+      "title": "Stardust",
+      "author": "Neil Gaiman"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Harry Potter and the Philosopher's Stone",
+     "author": "J. K. Rowling"
+    },
+    {
+     "title": "A Game of Thrones",
+     "author": "George R. R. Martin"
+    },
+    {
+     "title": "Haunting Adeline",
+     "author": "H. D. Carlton"
+    }
+   ]
+  },
+  {
+   "title": "Frankenstein",
+   "feelings": [
+    "the pity I felt for the lonely creature",
+    "the terror of a science that went too far"
+   ],
+   "source_record": false,
+   "lists": {
+    "a1": [
+     {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes"
+     },
+     {
+      "title": "Grendel",
+      "author": "John Gardner"
+     },
+     {
+      "title": "Klara and the Sun",
+      "author": "Kazuo Ishiguro"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Golem and the Jinni",
+      "author": "Helene Wecker"
+     },
+     {
+      "title": "Grendel",
+      "author": "John Gardner"
+     },
+     {
+      "title": "Klara and the Sun",
+      "author": "Kazuo Ishiguro"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Jurassic Park",
+      "author": "Michael Crichton"
+     },
+     {
+      "title": "The Island of Doctor Moreau",
+      "author": "H.G. Wells"
+     },
+     {
+      "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+      "author": "Robert Louis Stevenson"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Jurassic Park",
+      "author": "Michael Crichton"
+     },
+     {
+      "title": "The Island of Doctor Moreau",
+      "author": "H.G. Wells"
+     },
+     {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde"
+     },
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes"
+     }
+    ]
+   },
+   "popular": []
+  },
+  {
+   "title": "Dracula",
+   "feelings": [
+    "the slow, creeping terror",
+    "the loyalty of friends who fight together"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Haunting of Hill House",
+      "author": "Shirley Jackson"
+     },
+     {
+      "title": "The Turn of the Screw",
+      "author": "Henry James"
+     },
+     {
+      "title": "Mexican Gothic",
+      "author": "Silvia Moreno-Garcia"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Haunting of Hill House",
+      "author": "Shirley Jackson"
+     },
+     {
+      "title": "The Turn of the Screw",
+      "author": "Henry James"
+     },
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Fellowship of the Ring",
+      "author": "J.R.R. Tolkien"
+     },
+     {
+      "title": "The Historian",
+      "author": "Elizabeth Kostova"
+     },
+     {
+      "title": "The Three Musketeers",
+      "author": "Alexandre Dumas"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Salem's Lot",
+      "author": "Stephen King"
+     },
+     {
+      "title": "The Historian",
+      "author": "Elizabeth Kostova"
+     },
+     {
+      "title": "The Fellowship of the Ring",
+      "author": "J.R.R. Tolkien"
+     }
+    ],
+    "none": [
+     {
+      "title": "Salem's Lot",
+      "author": "Stephen King"
+     },
+     {
+      "title": "The Historian",
+      "author": "Elizabeth Kostova"
+     },
+     {
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Haunting Adeline",
+     "author": "H. D. Carlton"
+    },
+    {
+     "title": "It",
+     "author": "Stephen King"
+    },
+    {
+     "title": "The Lightning Thief",
+     "author": "Rick Riordan"
+    }
+   ]
+  },
+  {
+   "title": "The Catcher in the Rye",
+   "feelings": [
+    "the funny, sarcastic voice",
+    "the deep loneliness of a teenager who is falling apart"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Secret Diary of Adrian Mole, Aged 13¾",
+      "author": "Sue Townsend"
+     },
+     {
+      "title": "Vernon God Little",
+      "author": "DBC Pierre"
+     },
+     {
+      "title": "Submarine",
+      "author": "Joe Dunthorne"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Absolutely True Diary of a Part-Time Indian",
+      "author": "Sherman Alexie"
+     },
+     {
+      "title": "The Bell Jar",
+      "author": "Sylvia Plath"
+     },
+     {
+      "title": "Vernon God Little",
+      "author": "DBC Pierre"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Perks of Being a Wallflower",
+      "author": "Stephen Chbosky"
+     },
+     {
+      "title": "The Bell Jar",
+      "author": "Sylvia Plath"
+     },
+     {
+      "title": "Ordinary People",
+      "author": "Judith Guest"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Perks of Being a Wallflower",
+      "author": "Stephen Chbosky"
+     },
+     {
+      "title": "The Bell Jar",
+      "author": "Sylvia Plath"
+     },
+     {
+      "title": "Ordinary People",
+      "author": "Judith Guest"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Perks of Being a Wallflower",
+      "author": "Stephen Chbosky"
+     },
+     {
+      "title": "The Bell Jar",
+      "author": "Sylvia Plath"
+     },
+     {
+      "title": "Submarine",
+      "author": "Joe Dunthorne"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Harry Potter and the Philosopher's Stone",
+     "author": "J. K. Rowling"
+    },
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    },
+    {
+     "title": "The Hunger Games",
+     "author": "Suzanne Collins"
+    }
+   ]
+  },
+  {
+   "title": "To Kill a Mockingbird",
+   "feelings": [
+    "the anger at injustice",
+    "the sweetness of childhood summers"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "A Time to Kill",
+      "author": "John Grisham"
+     },
+     {
+      "title": "Native Son",
+      "author": "Richard Wright"
+     },
+     {
+      "title": "The Nickel Boys",
+      "author": "Colson Whitehead"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Nickel Boys",
+      "author": "Colson Whitehead"
+     },
+     {
+      "title": "Native Son",
+      "author": "Richard Wright"
+     },
+     {
+      "title": "A Lesson Before Dying",
+      "author": "Ernest J. Gaines"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Dandelion Wine",
+      "author": "Ray Bradbury"
+     },
+     {
+      "title": "The Member of the Wedding",
+      "author": "Carson McCullers"
+     },
+     {
+      "title": "The Secret Life of Bees",
+      "author": "Sue Monk Kidd"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Dandelion Wine",
+      "author": "Ray Bradbury"
+     },
+     {
+      "title": "The Member of the Wedding",
+      "author": "Carson McCullers"
+     },
+     {
+      "title": "The Secret Life of Bees",
+      "author": "Sue Monk Kidd"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Secret Life of Bees",
+      "author": "Sue Monk Kidd"
+     },
+     {
+      "title": "The Heart Is a Lonely Hunter",
+      "author": "Carson McCullers"
+     },
+     {
+      "title": "A Tree Grows in Brooklyn",
+      "author": "Betty Smith"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    },
+    {
+     "title": "Pride and Prejudice",
+     "author": "Jane Austen"
+    },
+    {
+     "title": "The Art of War",
+     "author": "孙武 (Sun Tzu)"
+    }
+   ]
+  },
+  {
+   "title": "Brave New World",
+   "feelings": [
+    "the dark humour of a perfect society",
+    "the despair of a man who does not belong"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Player Piano",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "We",
+      "author": "Yevgeny Zamyatin"
+     },
+     {
+      "title": "The Circle",
+      "author": "Dave Eggers"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Stepford Wives",
+      "author": "Ira Levin"
+     },
+     {
+      "title": "The Futurological Congress",
+      "author": "Stanislaw Lem"
+     },
+     {
+      "title": "Shades of Grey",
+      "author": "Jasper Fforde"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury"
+     },
+     {
+      "title": "Steppenwolf",
+      "author": "Hermann Hesse"
+     },
+     {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury"
+     },
+     {
+      "title": "The Stranger",
+      "author": "Albert Camus"
+     },
+     {
+      "title": "No Longer Human",
+      "author": "Osamu Dazai"
+     }
+    ],
+    "none": [
+     {
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury"
+     },
+     {
+      "title": "We",
+      "author": "Yevgeny Zamyatin"
+     },
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The Prince",
+     "author": "Niccolò Machiavelli"
+    },
+    {
+     "title": "Ready Player One",
+     "author": "Ernest Cline"
+    },
+    {
+     "title": "Белые ночи",
+     "author": "Фёдор Достоевский"
+    }
+   ]
+  },
+  {
+   "title": "Fahrenheit 451",
+   "feelings": [
+    "the love of books and memory",
+    "the fear of a numb, distracted society"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "The Storied Life of A.J. Fikry",
+      "author": "Gabrielle Zevin"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Book Thief",
+      "author": "Markus Zusak"
+     },
+     {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón"
+     },
+     {
+      "title": "The Storied Life of A.J. Fikry",
+      "author": "Gabrielle Zevin"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Brave New World",
+      "author": "Aldous Huxley"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "Feed",
+      "author": "M.T. Anderson"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Brave New World",
+      "author": "Aldous Huxley"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "The Giver",
+      "author": "Lois Lowry"
+     }
+    ],
+    "none": [
+     {
+      "title": "Nineteen Eighty-Four",
+      "author": "George Orwell"
+     },
+     {
+      "title": "Brave New World",
+      "author": "Aldous Huxley"
+     },
+     {
+      "title": "The Book Thief",
+      "author": "Markus Zusak"
+     }
+    ]
+   },
+   "popular": []
+  },
+  {
+   "title": "The Handmaid's Tale",
+   "feelings": [
+    "the claustrophobia of losing every right",
+    "the small acts of defiance that keep hope alive"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Vox",
+      "author": "Christina Dalcher"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "When She Woke",
+      "author": "Hillary Jordan"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Vox",
+      "author": "Christina Dalcher"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "The Natural Way of Things",
+      "author": "Charlotte Wood"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Book Thief",
+      "author": "Markus Zusak"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "Parable of the Sower",
+      "author": "Octavia E. Butler"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Book Thief",
+      "author": "Markus Zusak"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "Parable of the Sower",
+      "author": "Octavia E. Butler"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Power",
+      "author": "Naomi Alderman"
+     },
+     {
+      "title": "The Children of Men",
+      "author": "P.D. James"
+     },
+     {
+      "title": "The Natural Way of Things",
+      "author": "Charlotte Wood"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Sold",
+     "author": "Patricia McCormick"
+    },
+    {
+     "title": "Simply Insatiable",
+     "author": "Kate Pearce"
+    },
+    {
+     "title": "Le Balcon",
+     "author": "Jean Genet"
+    }
+   ]
+  },
+  {
+   "title": "Never Let Me Go",
+   "feelings": [
+    "the gentle nostalgia for school friendships",
+    "the chilling acceptance of a terrible fate"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "A Separate Peace",
+      "author": "John Knowles"
+     },
+     {
+      "title": "Old School",
+      "author": "Tobias Wolff"
+     },
+     {
+      "title": "Prep",
+      "author": "Curtis Sittenfeld"
+     }
+    ],
+    "a2": [
+     {
+      "title": "A Separate Peace",
+      "author": "John Knowles"
+     },
+     {
+      "title": "The Sense of an Ending",
+      "author": "Julian Barnes"
+     },
+     {
+      "title": "The Perks of Being a Wallflower",
+      "author": "Stephen Chbosky"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Road",
+      "author": "Cormac McCarthy"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "On the Beach",
+      "author": "Nevil Shute"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Handmaid's Tale",
+      "author": "Margaret Atwood"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "On the Beach",
+      "author": "Nevil Shute"
+     }
+    ],
+    "none": [
+     {
+      "title": "Station Eleven",
+      "author": "Emily St. John Mandel"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Jurassic Park",
+     "author": "Michael Crichton"
+    },
+    {
+     "title": "The Lost World",
+     "author": "Michael Crichton"
+    },
+    {
+     "title": "Point Blanc",
+     "author": "Anthony Horowitz"
+    }
+   ]
+  },
+  {
+   "title": "The Road",
+   "feelings": [
+    "the bleakness of a dead world",
+    "the love between a father and his son"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Dog Stars",
+      "author": "Peter Heller"
+     },
+     {
+      "title": "The Wall",
+      "author": "Marlen Haushofer"
+     },
+     {
+      "title": "The Children of Men",
+      "author": "P.D. James"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Children of Men",
+      "author": "P. D. James"
+     },
+     {
+      "title": "Ice",
+      "author": "Anna Kavan"
+     },
+     {
+      "title": "The Wall",
+      "author": "Marlen Haushofer"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Gilead",
+      "author": "Marilynne Robinson"
+     },
+     {
+      "title": "Fathers and Sons",
+      "author": "Ivan Turgenev"
+     },
+     {
+      "title": "Peace Like a River",
+      "author": "Leif Enger"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Gilead",
+      "author": "Marilynne Robinson"
+     },
+     {
+      "title": "Tinkers",
+      "author": "Paul Harding"
+     },
+     {
+      "title": "Peace Like a River",
+      "author": "Leif Enger"
+     }
+    ],
+    "none": [
+     {
+      "title": "Station Eleven",
+      "author": "Emily St. John Mandel"
+     },
+     {
+      "title": "The Wall",
+      "author": "Marlen Haushofer"
+     },
+     {
+      "title": "The Dog Stars",
+      "author": "Peter Heller"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    },
+    {
+     "title": "The Hunger Games",
+     "author": "Suzanne Collins"
+    },
+    {
+     "title": "Brave New World",
+     "author": "Aldous Huxley"
+    }
+   ]
+  },
+  {
+   "title": "Life of Pi",
+   "feelings": [
+    "the wonder of the ocean and its animals",
+    "the doubt about which story is true"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Soul of an Octopus",
+      "author": "Sy Montgomery"
+     },
+     {
+      "title": "The Sea Around Us",
+      "author": "Rachel Carson"
+     },
+     {
+      "title": "Island of the Blue Dolphins",
+      "author": "Scott O'Dell"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Soul of an Octopus",
+      "author": "Sy Montgomery"
+     },
+     {
+      "title": "The Hungry Tide",
+      "author": "Amitav Ghosh"
+     },
+     {
+      "title": "The Old Man and the Sea",
+      "author": "Ernest Hemingway"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Big Fish: A Novel of Mythic Proportions",
+      "author": "Daniel Wallace"
+     },
+     {
+      "title": "The Sense of an Ending",
+      "author": "Julian Barnes"
+     },
+     {
+      "title": "The Things They Carried",
+      "author": "Tim O'Brien"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Thirteenth Tale",
+      "author": "Diane Setterfield"
+     },
+     {
+      "title": "Pale Fire",
+      "author": "Vladimir Nabokov"
+     },
+     {
+      "title": "In the Lake of the Woods",
+      "author": "Tim O'Brien"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Old Man and the Sea",
+      "author": "Ernest Hemingway"
+     },
+     {
+      "title": "The Tiger's Wife",
+      "author": "Téa Obreht"
+     },
+     {
+      "title": "The Wall",
+      "author": "Marlen Haushofer"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Wuthering Heights",
+     "author": "Emily Brontë"
+    },
+    {
+     "title": "Lord of the Flies",
+     "author": "William Golding"
+    },
+    {
+     "title": "Moby Dick",
+     "author": "Herman Melville"
+    }
+   ]
+  },
+  {
+   "title": "The Book Thief",
+   "feelings": [
+    "the comfort found in stolen books",
+    "the devastation of war on ordinary people"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón"
+     },
+     {
+      "title": "The Reader on the 6.27",
+      "author": "Jean-Paul Didierlaurent"
+     },
+     {
+      "title": "The Guernsey Literary and Potato Peel Pie Society",
+      "author": "Mary Ann Shaffer"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón"
+     },
+     {
+      "title": "Balzac and the Little Chinese Seamstress",
+      "author": "Dai Sijie"
+     },
+     {
+      "title": "The Guernsey Literary and Potato Peel Pie Society",
+      "author": "Mary Ann Shaffer"
+     }
+    ],
+    "b1": [
+     {
+      "title": "All the Light We Cannot See",
+      "author": "Anthony Doerr"
+     },
+     {
+      "title": "The Book of Aron",
+      "author": "Jim Shepard"
+     },
+     {
+      "title": "The Nightingale",
+      "author": "Kristin Hannah"
+     }
+    ],
+    "b2": [
+     {
+      "title": "All the Light We Cannot See",
+      "author": "Anthony Doerr"
+     },
+     {
+      "title": "A Constellation of Vital Phenomena",
+      "author": "Anthony Marra"
+     },
+     {
+      "title": "City of Thieves",
+      "author": "David Benioff"
+     }
+    ],
+    "none": [
+     {
+      "title": "All the Light We Cannot See",
+      "author": "Anthony Doerr"
+     },
+     {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón"
+     },
+     {
+      "title": "The Guernsey Literary and Potato Peel Pie Society",
+      "author": "Mary Ann Shaffer"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "O Alquimista",
+     "author": "Paulo Coelho"
+    },
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    },
+    {
+     "title": "The Hunger Games",
+     "author": "Suzanne Collins"
+    }
+   ]
+  },
+  {
+   "title": "The Kite Runner",
+   "feelings": [
+    "the guilt of betraying a friend",
+    "the hope of making things right"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "A Separate Peace",
+      "author": "John Knowles"
+     },
+     {
+      "title": "The Sense of an Ending",
+      "author": "Julian Barnes"
+     },
+     {
+      "title": "Atonement",
+      "author": "Ian McEwan"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Atonement",
+      "author": "Ian McEwan"
+     },
+     {
+      "title": "The Sense of an Ending",
+      "author": "Julian Barnes"
+     },
+     {
+      "title": "A Separate Peace",
+      "author": "John Knowles"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Atonement",
+      "author": "Ian McEwan"
+     },
+     {
+      "title": "The English Patient",
+      "author": "Michael Ondaatje"
+     },
+     {
+      "title": "Lord Jim",
+      "author": "Joseph Conrad"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Atonement",
+      "author": "Ian McEwan"
+     },
+     {
+      "title": "The Reader",
+      "author": "Bernhard Schlink"
+     },
+     {
+      "title": "The Secret Life of Bees",
+      "author": "Sue Monk Kidd"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Book Thief",
+      "author": "Markus Zusak"
+     },
+     {
+      "title": "Cutting for Stone",
+      "author": "Abraham Verghese"
+     },
+     {
+      "title": "A Separate Peace",
+      "author": "John Knowles"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "A Little Life",
+     "author": "Hanya Yanagihara"
+    },
+    {
+     "title": "The Song of Achilles",
+     "author": "Madeline Miller"
+    },
+    {
+     "title": "The Old Man and the Sea",
+     "author": "Ernest Hemingway"
+    }
+   ]
+  },
+  {
+   "title": "A Thousand Splendid Suns",
+   "feelings": [
+    "the rage at the violence women endure",
+    "the tenderness between two women who become family"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Color Purple",
+      "author": "Alice Walker"
+     },
+     {
+      "title": "Woman at Point Zero",
+      "author": "Nawal El Saadawi"
+     },
+     {
+      "title": "A Woman Is No Man",
+      "author": "Etaf Rum"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Color Purple",
+      "author": "Alice Walker"
+     },
+     {
+      "title": "The Shadow King",
+      "author": "Maaza Mengiste"
+     },
+     {
+      "title": "Kim Jiyoung, Born 1982",
+      "author": "Cho Nam-joo"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Snow Flower and the Secret Fan",
+      "author": "Lisa See"
+     },
+     {
+      "title": "My Brilliant Friend",
+      "author": "Elena Ferrante"
+     },
+     {
+      "title": "The Secret Life of Bees",
+      "author": "Sue Monk Kidd"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Secret Life of Bees",
+      "author": "Sue Monk Kidd"
+     },
+     {
+      "title": "The Island of Sea Women",
+      "author": "Lisa See"
+     },
+     {
+      "title": "The Color Purple",
+      "author": "Alice Walker"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Nightingale",
+      "author": "Kristin Hannah"
+     },
+     {
+      "title": "The Pearl That Broke Its Shell",
+      "author": "Nadia Hashimi"
+     },
+     {
+      "title": "The Color Purple",
+      "author": "Alice Walker"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Le petit prince",
+     "author": "Antoine de Saint-Exupéry"
+    },
+    {
+     "title": "Holes",
+     "author": "Louis Sachar"
+    },
+    {
+     "title": "A Farewell to Arms",
+     "author": "Ernest Hemingway"
+    }
+   ]
+  },
+  {
+   "title": "The Goldfinch",
+   "feelings": [
+    "the ache of losing a mother",
+    "the thrill of crime and stolen art"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Secret Life of Bees",
+      "author": "Sue Monk Kidd"
+     },
+     {
+      "title": "Housekeeping",
+      "author": "Marilynne Robinson"
+     },
+     {
+      "title": "Shuggie Bain",
+      "author": "Douglas Stuart"
+     }
+    ],
+    "a2": [
+     {
+      "title": "A Monster Calls",
+      "author": "Patrick Ness"
+     },
+     {
+      "title": "Housekeeping",
+      "author": "Marilynne Robinson"
+     },
+     {
+      "title": "White Oleander",
+      "author": "Janet Fitch"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Art Forger",
+      "author": "B.A. Shapiro"
+     },
+     {
+      "title": "The Last Painting of Sara de Vos",
+      "author": "Dominic Smith"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Art Forger",
+      "author": "B.A. Shapiro"
+     },
+     {
+      "title": "The Last Painting of Sara de Vos",
+      "author": "Dominic Smith"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Shadow of the Wind",
+      "author": "Carlos Ruiz Zafón"
+     },
+     {
+      "title": "What I Loved",
+      "author": "Siri Hustvedt"
+     },
+     {
+      "title": "Great Expectations",
+      "author": "Charles Dickens"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The symbolic goldfinch",
+     "author": "Friedmann, Herbert"
+    },
+    {
+     "title": "About Los Angeles",
+     "author": "Frances L. Alderman"
+    },
+    {
+     "title": "Goldfinches",
+     "author": "Lisa J. Amstutz"
+    }
+   ]
+  },
+  {
+   "title": "The Secret History",
+   "feelings": [
+    "the seduction of an elite circle of students",
+    "the paranoia after the murder"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "If We Were Villains",
+      "author": "M.L. Rio"
+     },
+     {
+      "title": "The Likeness",
+      "author": "Tana French"
+     },
+     {
+      "title": "Special Topics in Calamity Physics",
+      "author": "Marisha Pessl"
+     }
+    ],
+    "a2": [
+     {
+      "title": "If We Were Villains",
+      "author": "M. L. Rio"
+     },
+     {
+      "title": "The Lake of Dead Languages",
+      "author": "Carol Goodman"
+     },
+     {
+      "title": "The Girls",
+      "author": "Emma Cline"
+     }
+    ],
+    "b1": [
+     {
+      "title": "If We Were Villains",
+      "author": "M. L. Rio"
+     },
+     {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky"
+     },
+     {
+      "title": "A Simple Plan",
+      "author": "Scott Smith"
+     }
+    ],
+    "b2": [
+     {
+      "title": "If We Were Villains",
+      "author": "M. L. Rio"
+     },
+     {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ],
+    "none": [
+     {
+      "title": "If We Were Villains",
+      "author": "M. L. Rio"
+     },
+     {
+      "title": "The Likeness",
+      "author": "Tana French"
+     },
+     {
+      "title": "Bunny",
+      "author": "Mona Awad"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Fifty Shades of Grey",
+     "author": "E. L. James"
+    },
+    {
+     "title": "The Bell Jar",
+     "author": "Sylvia Plath"
+    },
+    {
+     "title": "Tuesdays with Morrie",
+     "author": "Mitch Albom"
+    }
+   ]
+  },
+  {
+   "title": "Gone Girl",
+   "feelings": [
+    "the shock of the twists",
+    "the bitter portrait of a marriage"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Silent Patient",
+      "author": "Alex Michaelides"
+     },
+     {
+      "title": "Fingersmith",
+      "author": "Sarah Waters"
+     },
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Silent Patient",
+      "author": "Alex Michaelides"
+     },
+     {
+      "title": "Fingersmith",
+      "author": "Sarah Waters"
+     },
+     {
+      "title": "The Wife Between Us",
+      "author": "Greer Hendricks"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Fates and Furies",
+      "author": "Lauren Groff"
+     },
+     {
+      "title": "Revolutionary Road",
+      "author": "Richard Yates"
+     },
+     {
+      "title": "The Silent Wife",
+      "author": "A.S.A. Harrison"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Fates and Furies",
+      "author": "Lauren Groff"
+     },
+     {
+      "title": "Revolutionary Road",
+      "author": "Richard Yates"
+     },
+     {
+      "title": "My Lovely Wife",
+      "author": "Samantha Downing"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Girl on the Train",
+      "author": "Paula Hawkins"
+     },
+     {
+      "title": "Fates and Furies",
+      "author": "Lauren Groff"
+     },
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The Great Gatsby",
+     "author": "F. Scott Fitzgerald"
+    },
+    {
+     "title": "Romeo and Juliet",
+     "author": "William Shakespeare"
+    },
+    {
+     "title": "This Thing Called Love",
+     "author": "Deblina Bhattacharyya"
+    }
+   ]
+  },
+  {
+   "title": "The Girl with the Dragon Tattoo",
+   "feelings": [
+    "the puzzle of an old disappearance",
+    "the fury of a woman who strikes back"
+   ],
+   "source_record": false,
+   "lists": {
+    "a1": [
+     {
+      "title": "In the Woods",
+      "author": "Tana French"
+     },
+     {
+      "title": "Case Histories",
+      "author": "Kate Atkinson"
+     },
+     {
+      "title": "The Dry",
+      "author": "Jane Harper"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Dry",
+      "author": "Jane Harper"
+     },
+     {
+      "title": "In the Woods",
+      "author": "Tana French"
+     },
+     {
+      "title": "The Keeper of Lost Causes",
+      "author": "Jussi Adler-Olsen"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Gone Girl",
+      "author": "Gillian Flynn"
+     },
+     {
+      "title": "The Vegetarian",
+      "author": "Han Kang"
+     },
+     {
+      "title": "Iron Widow",
+      "author": "Xiran Jay Zhao"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Gone Girl",
+      "author": "Gillian Flynn"
+     },
+     {
+      "title": "Drive Your Plow Over the Bones of the Dead",
+      "author": "Olga Tokarczuk"
+     },
+     {
+      "title": "Jane Doe",
+      "author": "Victoria Helen Stone"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Snowman",
+      "author": "Jo Nesbø"
+     },
+     {
+      "title": "Smilla's Sense of Snow",
+      "author": "Peter Høeg"
+     },
+     {
+      "title": "Sharp Objects",
+      "author": "Gillian Flynn"
+     }
+    ]
+   },
+   "popular": []
+  },
+  {
+   "title": "And Then There Were None",
+   "feelings": [
+    "the clever puzzle",
+    "the dread of being next"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The 7½ Deaths of Evelyn Hardcastle",
+      "author": "Stuart Turton"
+     },
+     {
+      "title": "The Name of the Rose",
+      "author": "Umberto Eco"
+     },
+     {
+      "title": "The Devotion of Suspect X",
+      "author": "Keigo Higashino"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Seven Deaths of Evelyn Hardcastle",
+      "author": "Stuart Turton"
+     },
+     {
+      "title": "The Tokyo Zodiac Murders",
+      "author": "Soji Shimada"
+     },
+     {
+      "title": "Magpie Murders",
+      "author": "Anthony Horowitz"
+     }
+    ],
+    "b1": [
+     {
+      "title": "One by One",
+      "author": "Ruth Ware"
+     },
+     {
+      "title": "The Ruins",
+      "author": "Scott Smith"
+     },
+     {
+      "title": "Bird Box",
+      "author": "Josh Malerman"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Guest List",
+      "author": "Lucy Foley"
+     },
+     {
+      "title": "The Ruins",
+      "author": "Scott Smith"
+     },
+     {
+      "title": "Shutter Island",
+      "author": "Dennis Lehane"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Guest List",
+      "author": "Lucy Foley"
+     },
+     {
+      "title": "The 7½ Deaths of Evelyn Hardcastle",
+      "author": "Stuart Turton"
+     },
+     {
+      "title": "Shutter Island",
+      "author": "Dennis Lehane"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The Secret History",
+     "author": "Donna Tartt"
+    },
+    {
+     "title": "Angels & Demons",
+     "author": "Dan Brown"
+    },
+    {
+     "title": "The Scarlet Letter",
+     "author": "Nathaniel Hawthorne"
+    }
+   ]
+  },
+  {
+   "title": "Rebecca",
+   "feelings": [
+    "the jealousy of a dead woman",
+    "the lush atmosphere of the great house"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Wife Upstairs",
+      "author": "Rachel Hawkins"
+     },
+     {
+      "title": "Wide Sargasso Sea",
+      "author": "Jean Rhys"
+     },
+     {
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Verity",
+      "author": "Colleen Hoover"
+     },
+     {
+      "title": "Wide Sargasso Sea",
+      "author": "Jean Rhys"
+     },
+     {
+      "title": "The Wife Upstairs",
+      "author": "Rachel Hawkins"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Thirteenth Tale",
+      "author": "Diane Setterfield"
+     },
+     {
+      "title": "The Little Stranger",
+      "author": "Sarah Waters"
+     },
+     {
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Thirteenth Tale",
+      "author": "Diane Setterfield"
+     },
+     {
+      "title": "The Little Stranger",
+      "author": "Sarah Waters"
+     },
+     {
+      "title": "Mexican Gothic",
+      "author": "Silvia Moreno-Garcia"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Thirteenth Tale",
+      "author": "Diane Setterfield"
+     },
+     {
+      "title": "The Little Stranger",
+      "author": "Sarah Waters"
+     },
+     {
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The Great Gatsby",
+     "author": "F. Scott Fitzgerald"
+    },
+    {
+     "title": "Little Women",
+     "author": "Louisa May Alcott"
+    },
+    {
+     "title": "Jane Eyre",
+     "author": "Charlotte Brontë"
+    }
+   ]
+  },
+  {
+   "title": "The Name of the Wind",
+   "feelings": [
+    "the beauty of music and storytelling",
+    "the hunger and hardship of a poor orphan"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Starless Sea",
+      "author": "Erin Morgenstern"
+     },
+     {
+      "title": "Tigana",
+      "author": "Guy Gavriel Kay"
+     },
+     {
+      "title": "The Bear and the Nightingale",
+      "author": "Katherine Arden"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Starless Sea",
+      "author": "Erin Morgenstern"
+     },
+     {
+      "title": "The Chimes",
+      "author": "Anna Smaill"
+     },
+     {
+      "title": "Tigana",
+      "author": "Guy Gavriel Kay"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Assassin's Apprentice",
+      "author": "Robin Hobb"
+     },
+     {
+      "title": "Perfume: The Story of a Murderer",
+      "author": "Patrick Süskind"
+     },
+     {
+      "title": "The Lies of Locke Lamora",
+      "author": "Scott Lynch"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Lies of Locke Lamora",
+      "author": "Scott Lynch"
+     },
+     {
+      "title": "Hunger",
+      "author": "Knut Hamsun"
+     },
+     {
+      "title": "Assassin's Apprentice",
+      "author": "Robin Hobb"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Lies of Locke Lamora",
+      "author": "Scott Lynch"
+     },
+     {
+      "title": "A Wizard of Earthsea",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "Assassin's Apprentice",
+      "author": "Robin Hobb"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The Hunger Games",
+     "author": "Suzanne Collins"
+    },
+    {
+     "title": "The Fault in Our Stars",
+     "author": "John Green"
+    },
+    {
+     "title": "Wuthering Heights",
+     "author": "Emily Brontë"
+    }
+   ]
+  },
+  {
+   "title": "American Gods",
+   "feelings": [
+    "the melancholy of forgotten gods",
+    "the fun of an odd road trip"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Golem and the Jinni",
+      "author": "Helene Wecker"
+     },
+     {
+      "title": "Small Gods",
+      "author": "Terry Pratchett"
+     },
+     {
+      "title": "Circe",
+      "author": "Madeline Miller"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Golem and the Jinni",
+      "author": "Helene Wecker"
+     },
+     {
+      "title": "Small Gods",
+      "author": "Terry Pratchett"
+     },
+     {
+      "title": "Circe",
+      "author": "Madeline Miller"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams"
+     },
+     {
+      "title": "Even Cowgirls Get the Blues",
+      "author": "Tom Robbins"
+     },
+     {
+      "title": "The Hundred-Year-Old Man Who Climbed Out of the Window and Disappeared",
+      "author": "Jonas Jonasson"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams"
+     },
+     {
+      "title": "The Hike",
+      "author": "Drew Magary"
+     },
+     {
+      "title": "The Long Way to a Small, Angry Planet",
+      "author": "Becky Chambers"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Library at Mount Char",
+      "author": "Scott Hawkins"
+     },
+     {
+      "title": "The Master and Margarita",
+      "author": "Mikhail Bulgakov"
+     },
+     {
+      "title": "The Golem and the Jinni",
+      "author": "Helene Wecker"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Harry Potter and the Philosopher's Stone",
+     "author": "J. K. Rowling"
+    },
+    {
+     "title": "A Game of Thrones",
+     "author": "George R. R. Martin"
+    },
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    }
+   ]
+  },
+  {
+   "title": "Good Omens",
+   "feelings": [
+    "the absurd humour",
+    "the touching friendship between two opposites"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams"
+     },
+     {
+      "title": "The Eyre Affair",
+      "author": "Jasper Fforde"
+     },
+     {
+      "title": "The Hundred-Year-Old Man Who Climbed Out of the Window and Disappeared",
+      "author": "Jonas Jonasson"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams"
+     },
+     {
+      "title": "The Sirens of Titan",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "Lamb: The Gospel According to Biff, Christ's Childhood Pal",
+      "author": "Christopher Moore"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Golem and the Jinni",
+      "author": "Helene Wecker"
+     },
+     {
+      "title": "This Is How You Lose the Time War",
+      "author": "Amal El-Mohtar and Max Gladstone"
+     },
+     {
+      "title": "A Psalm for the Wild-Built",
+      "author": "Becky Chambers"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The House in the Cerulean Sea",
+      "author": "TJ Klune"
+     },
+     {
+      "title": "Jonathan Strange & Mr Norrell",
+      "author": "Susanna Clarke"
+     },
+     {
+      "title": "A Psalm for the Wild-Built",
+      "author": "Becky Chambers"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams"
+     },
+     {
+      "title": "The Master and Margarita",
+      "author": "Mikhail Bulgakov"
+     },
+     {
+      "title": "The House in the Cerulean Sea",
+      "author": "TJ Klune"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Ender's Game",
+     "author": "Orson Scott Card"
+    },
+    {
+     "title": "Project Hail Mary",
+     "author": "Andy Weir"
+    },
+    {
+     "title": "The Stand",
+     "author": "Stephen King"
+    }
+   ]
+  },
+  {
+   "title": "The Hitchhiker's Guide to the Galaxy",
+   "feelings": [
+    "the silly jokes about everything",
+    "the vertigo of a meaningless universe"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Good Omens",
+      "author": "Terry Pratchett and Neil Gaiman"
+     },
+     {
+      "title": "The Sirens of Titan",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "Space Opera",
+      "author": "Catherynne M. Valente"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Good Omens",
+      "author": "Terry Pratchett and Neil Gaiman"
+     },
+     {
+      "title": "The Sirens of Titan",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "Redshirts",
+      "author": "John Scalzi"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Sirens of Titan",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "The Third Policeman",
+      "author": "Flann O'Brien"
+     },
+     {
+      "title": "Rosencrantz and Guildenstern Are Dead",
+      "author": "Tom Stoppard"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Sirens of Titan",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "Cosmicomics",
+      "author": "Italo Calvino"
+     },
+     {
+      "title": "Rosencrantz and Guildenstern Are Dead",
+      "author": "Tom Stoppard"
+     }
+    ],
+    "none": [
+     {
+      "title": "Good Omens",
+      "author": "Terry Pratchett and Neil Gaiman"
+     },
+     {
+      "title": "The Sirens of Titan",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "Redshirts",
+      "author": "John Scalzi"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    },
+    {
+     "title": "The Lightning Thief",
+     "author": "Rick Riordan"
+    },
+    {
+     "title": "The Art of War",
+     "author": "孙武 (Sun Tzu)"
+    }
+   ]
+  },
+  {
+   "title": "Slaughterhouse-Five",
+   "feelings": [
+    "the absurd laughter in the face of death",
+    "the trauma a soldier cannot leave behind"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Catch-22",
+      "author": "Joseph Heller"
+     },
+     {
+      "title": "White Noise",
+      "author": "Don DeLillo"
+     },
+     {
+      "title": "The Sisters Brothers",
+      "author": "Patrick deWitt"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Catch-22",
+      "author": "Joseph Heller"
+     },
+     {
+      "title": "The Third Policeman",
+      "author": "Flann O'Brien"
+     },
+     {
+      "title": "The Sisters Brothers",
+      "author": "Patrick deWitt"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Things They Carried",
+      "author": "Tim O'Brien"
+     },
+     {
+      "title": "Regeneration",
+      "author": "Pat Barker"
+     },
+     {
+      "title": "Mrs. Dalloway",
+      "author": "Virginia Woolf"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Things They Carried",
+      "author": "Tim O'Brien"
+     },
+     {
+      "title": "Mrs. Dalloway",
+      "author": "Virginia Woolf"
+     },
+     {
+      "title": "The Yellow Birds",
+      "author": "Kevin Powers"
+     }
+    ],
+    "none": [
+     {
+      "title": "Catch-22",
+      "author": "Joseph Heller"
+     },
+     {
+      "title": "Time's Arrow",
+      "author": "Martin Amis"
+     },
+     {
+      "title": "Life After Life",
+      "author": "Kate Atkinson"
+     }
+    ]
+   },
+   "popular": []
+  },
+  {
+   "title": "Catch-22",
+   "feelings": [
+    "the hilarious madness of bureaucracy",
+    "the terror of dying for nothing"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams"
+     },
+     {
+      "title": "The Castle",
+      "author": "Franz Kafka"
+     },
+     {
+      "title": "A Confederacy of Dunces",
+      "author": "John Kennedy Toole"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams"
+     },
+     {
+      "title": "The Castle",
+      "author": "Franz Kafka"
+     },
+     {
+      "title": "A Confederacy of Dunces",
+      "author": "John Kennedy Toole"
+     }
+    ],
+    "b1": [
+     {
+      "title": "All Quiet on the Western Front",
+      "author": "Erich Maria Remarque"
+     },
+     {
+      "title": "The Death of Ivan Ilyich",
+      "author": "Leo Tolstoy"
+     },
+     {
+      "title": "Johnny Got His Gun",
+      "author": "Dalton Trumbo"
+     }
+    ],
+    "b2": [
+     {
+      "title": "All Quiet on the Western Front",
+      "author": "Erich Maria Remarque"
+     },
+     {
+      "title": "The Things They Carried",
+      "author": "Tim O'Brien"
+     },
+     {
+      "title": "The Red Badge of Courage",
+      "author": "Stephen Crane"
+     }
+    ],
+    "none": [
+     {
+      "title": "Slaughterhouse-Five",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "The Good Soldier Švejk",
+      "author": "Jaroslav Hašek"
+     },
+     {
+      "title": "One Flew Over the Cuckoo's Nest",
+      "author": "Ken Kesey"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    },
+    {
+     "title": "Animal Farm",
+     "author": "George Orwell"
+    },
+    {
+     "title": "Fahrenheit 451",
+     "author": "Ray Bradbury"
+    }
+   ]
+  },
+  {
+   "title": "One Hundred Years of Solitude",
+   "feelings": [
+    "the marvel of everyday magic",
+    "the sadness of a family that repeats its mistakes"
+   ],
+   "source_record": false,
+   "lists": {
+    "a1": [
+     {
+      "title": "The House of the Spirits",
+      "author": "Isabel Allende"
+     },
+     {
+      "title": "The Tiger's Wife",
+      "author": "Téa Obreht"
+     },
+     {
+      "title": "Chocolat",
+      "author": "Joanne Harris"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Like Water for Chocolate",
+      "author": "Laura Esquivel"
+     },
+     {
+      "title": "The Snow Child",
+      "author": "Eowyn Ivey"
+     },
+     {
+      "title": "The Particular Sadness of Lemon Cake",
+      "author": "Aimee Bender"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The House of the Spirits",
+      "author": "Isabel Allende"
+     },
+     {
+      "title": "The Sound and the Fury",
+      "author": "William Faulkner"
+     },
+     {
+      "title": "East of Eden",
+      "author": "John Steinbeck"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The House of the Spirits",
+      "author": "Isabel Allende"
+     },
+     {
+      "title": "East of Eden",
+      "author": "John Steinbeck"
+     },
+     {
+      "title": "Homegoing",
+      "author": "Yaa Gyasi"
+     }
+    ],
+    "none": [
+     {
+      "title": "The House of the Spirits",
+      "author": "Isabel Allende"
+     },
+     {
+      "title": "Pedro Páramo",
+      "author": "Juan Rulfo"
+     },
+     {
+      "title": "The History of Love",
+      "author": "Nicole Krauss"
+     }
+    ]
+   },
+   "popular": []
+  },
+  {
+   "title": "Love in the Time of Cholera",
+   "feelings": [
+    "the patience of a love that waits a lifetime",
+    "the unease about an obsession called love"
+   ],
+   "source_record": false,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Time Traveler's Wife",
+      "author": "Audrey Niffenegger"
+     },
+     {
+      "title": "The Remains of the Day",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "Persuasion",
+      "author": "Jane Austen"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Time Traveler's Wife",
+      "author": "Audrey Niffenegger"
+     },
+     {
+      "title": "The Remains of the Day",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Rebecca",
+      "author": "Daphne du Maurier"
+     },
+     {
+      "title": "Enduring Love",
+      "author": "Ian McEwan"
+     },
+     {
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Enduring Love",
+      "author": "Ian McEwan"
+     },
+     {
+      "title": "The Sea, The Sea",
+      "author": "Iris Murdoch"
+     },
+     {
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë"
+     }
+    ],
+    "none": [
+     {
+      "title": "The House of the Spirits",
+      "author": "Isabel Allende"
+     },
+     {
+      "title": "The English Patient",
+      "author": "Michael Ondaatje"
+     },
+     {
+      "title": "The Remains of the Day",
+      "author": "Kazuo Ishiguro"
+     }
+    ]
+   },
+   "popular": []
+  },
+  {
+   "title": "Crime and Punishment",
+   "feelings": [
+    "the fever of a guilty mind",
+    "the grace of being forgiven"
+   ],
+   "source_record": false,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Secret History",
+      "author": "Donna Tartt"
+     },
+     {
+      "title": "The Fall",
+      "author": "Albert Camus"
+     },
+     {
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Secret History",
+      "author": "Donna Tartt"
+     },
+     {
+      "title": "The Fall",
+      "author": "Albert Camus"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Les Misérables",
+      "author": "Victor Hugo"
+     },
+     {
+      "title": "The Power and the Glory",
+      "author": "Graham Greene"
+     },
+     {
+      "title": "Gilead",
+      "author": "Marilynne Robinson"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Les Misérables",
+      "author": "Victor Hugo"
+     },
+     {
+      "title": "The Power and the Glory",
+      "author": "Graham Greene"
+     },
+     {
+      "title": "The Kite Runner",
+      "author": "Khaled Hosseini"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Secret History",
+      "author": "Donna Tartt"
+     },
+     {
+      "title": "The Trial",
+      "author": "Franz Kafka"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ]
+   },
+   "popular": []
+  },
+  {
+   "title": "Anna Karenina",
+   "feelings": [
+    "the passion that destroys everything",
+    "the peace of country life and honest work"
+   ],
+   "source_record": false,
+   "lists": {
+    "a1": [
+     {
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë"
+     },
+     {
+      "title": "The End of the Affair",
+      "author": "Graham Greene"
+     },
+     {
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë"
+     },
+     {
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert"
+     },
+     {
+      "title": "Damage",
+      "author": "Josephine Hart"
+     }
+    ],
+    "b1": [
+     {
+      "title": "My Ántonia",
+      "author": "Willa Cather"
+     },
+     {
+      "title": "Growth of the Soil",
+      "author": "Knut Hamsun"
+     },
+     {
+      "title": "Far from the Madding Crowd",
+      "author": "Thomas Hardy"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Far from the Madding Crowd",
+      "author": "Thomas Hardy"
+     },
+     {
+      "title": "Growth of the Soil",
+      "author": "Knut Hamsun"
+     },
+     {
+      "title": "Hannah Coulter",
+      "author": "Wendell Berry"
+     }
+    ],
+    "none": [
+     {
+      "title": "Doctor Zhivago",
+      "author": "Boris Pasternak"
+     },
+     {
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert"
+     },
+     {
+      "title": "The House of Mirth",
+      "author": "Edith Wharton"
+     }
+    ]
+   },
+   "popular": []
+  },
+  {
+   "title": "The Picture of Dorian Gray",
+   "feelings": [
+    "the pleasure of its wit and beauty",
+    "the horror of a soul that rots"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Secret History",
+      "author": "Donna Tartt"
+     },
+     {
+      "title": "Against Nature",
+      "author": "Joris-Karl Huysmans"
+     },
+     {
+      "title": "Brideshead Revisited",
+      "author": "Evelyn Waugh"
+     }
+    ],
+    "a2": [
+     {
+      "title": "A Gentleman in Moscow",
+      "author": "Amor Towles"
+     },
+     {
+      "title": "Against Nature",
+      "author": "Joris-Karl Huysmans"
+     },
+     {
+      "title": "The Line of Beauty",
+      "author": "Alan Hollinghurst"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Secret History",
+      "author": "Donna Tartt"
+     },
+     {
+      "title": "The Private Memoirs and Confessions of a Justified Sinner",
+      "author": "James Hogg"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+      "author": "Robert Louis Stevenson"
+     },
+     {
+      "title": "Perfume: The Story of a Murderer",
+      "author": "Patrick Süskind"
+     },
+     {
+      "title": "The Talented Mr. Ripley",
+      "author": "Patricia Highsmith"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Secret History",
+      "author": "Donna Tartt"
+     },
+     {
+      "title": "Against Nature",
+      "author": "Joris-Karl Huysmans"
+     },
+     {
+      "title": "Perfume: The Story of a Murderer",
+      "author": "Patrick Süskind"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Le petit prince",
+     "author": "Antoine de Saint-Exupéry"
+    },
+    {
+     "title": "Harry Potter and the Order of the Phoenix",
+     "author": "J. K. Rowling"
+    },
+    {
+     "title": "The Fault in Our Stars",
+     "author": "John Green"
+    }
+   ]
+  },
+  {
+   "title": "The Old Man and the Sea",
+   "feelings": [
+    "the dignity of never giving up",
+    "the sorrow of losing it all"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Life of Pi",
+      "author": "Yann Martel"
+     },
+     {
+      "title": "The Baron in the Trees",
+      "author": "Italo Calvino"
+     },
+     {
+      "title": "True Grit",
+      "author": "Charles Portis"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Life of Pi",
+      "author": "Yann Martel"
+     },
+     {
+      "title": "The Stone Angel",
+      "author": "Margaret Laurence"
+     },
+     {
+      "title": "The Unlikely Pilgrimage of Harold Fry",
+      "author": "Rachel Joyce"
+     }
+    ],
+    "b1": [
+     {
+      "title": "House of Sand and Fog",
+      "author": "Andre Dubus III"
+     },
+     {
+      "title": "The Remains of the Day",
+      "author": "Kazuo Ishiguro"
+     },
+     {
+      "title": "The Mayor of Casterbridge",
+      "author": "Thomas Hardy"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Pearl",
+      "author": "John Steinbeck"
+     },
+     {
+      "title": "The Death of Ivan Ilyich",
+      "author": "Leo Tolstoy"
+     },
+     {
+      "title": "The Remains of the Day",
+      "author": "Kazuo Ishiguro"
+     }
+    ],
+    "none": [
+     {
+      "title": "Life of Pi",
+      "author": "Yann Martel"
+     },
+     {
+      "title": "The Snow Leopard",
+      "author": "Peter Matthiessen"
+     },
+     {
+      "title": "The Unlikely Pilgrimage of Harold Fry",
+      "author": "Rachel Joyce"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "A Little Life",
+     "author": "Hanya Yanagihara"
+    },
+    {
+     "title": "The Song of Achilles",
+     "author": "Madeline Miller"
+    },
+    {
+     "title": "The Kite Runner",
+     "author": "Khaled Hosseini"
+    }
+   ]
+  },
+  {
+   "title": "Of Mice and Men",
+   "feelings": [
+    "the warmth of a friendship and a shared dream",
+    "the cruelty of the ending"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "A Prayer for Owen Meany",
+      "author": "John Irving"
+     },
+     {
+      "title": "Plainsong",
+      "author": "Kent Haruf"
+     },
+     {
+      "title": "The Chosen",
+      "author": "Chaim Potok"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Chosen",
+      "author": "Chaim Potok"
+     },
+     {
+      "title": "The Heart Is a Lonely Hunter",
+      "author": "Carson McCullers"
+     },
+     {
+      "title": "A River Runs Through It",
+      "author": "Norman Maclean"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes"
+     },
+     {
+      "title": "The Heart Is a Lonely Hunter",
+      "author": "Carson McCullers"
+     },
+     {
+      "title": "Never Let Me Go",
+      "author": "Kazuo Ishiguro"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes"
+     },
+     {
+      "title": "The Heart Is a Lonely Hunter",
+      "author": "Carson McCullers"
+     },
+     {
+      "title": "The Green Mile",
+      "author": "Stephen King"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Green Mile",
+      "author": "Stephen King"
+     },
+     {
+      "title": "The Heart Is a Lonely Hunter",
+      "author": "Carson McCullers"
+     },
+     {
+      "title": "Flowers for Algernon",
+      "author": "Daniel Keyes"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The Steinbeck Pocket Book",
+     "author": "John Steinbeck"
+    },
+    {
+     "title": "Steinbeck",
+     "author": "John Steinbeck"
+    }
+   ]
+  },
+  {
+   "title": "The Grapes of Wrath",
+   "feelings": [
+    "the anger at the greed of the powerful",
+    "the generosity of people who have nothing"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Jungle",
+      "author": "Upton Sinclair"
+     },
+     {
+      "title": "The Iron Heel",
+      "author": "Jack London"
+     },
+     {
+      "title": "Germinal",
+      "author": "Émile Zola"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Jungle",
+      "author": "Upton Sinclair"
+     },
+     {
+      "title": "Germinal",
+      "author": "Émile Zola"
+     },
+     {
+      "title": "The Dollmaker",
+      "author": "Harriette Arnow"
+     }
+    ],
+    "b1": [
+     {
+      "title": "A Tree Grows in Brooklyn",
+      "author": "Betty Smith"
+     },
+     {
+      "title": "The Dollmaker",
+      "author": "Harriette Arnow"
+     },
+     {
+      "title": "Les Misérables",
+      "author": "Victor Hugo"
+     }
+    ],
+    "b2": [
+     {
+      "title": "A Fine Balance",
+      "author": "Rohinton Mistry"
+     },
+     {
+      "title": "The Greek Passion",
+      "author": "Nikos Kazantzakis"
+     },
+     {
+      "title": "The Color Purple",
+      "author": "Alice Walker"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Four Winds",
+      "author": "Kristin Hannah"
+     },
+     {
+      "title": "The Dollmaker",
+      "author": "Harriette Arnow"
+     },
+     {
+      "title": "The Street",
+      "author": "Ann Petry"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "The Five People You Meet in Heaven",
+     "author": "Mitch Albom"
+    },
+    {
+     "title": "Between Shades of Gray",
+     "author": "Ruta Sepetys"
+    },
+    {
+     "title": "Gulag",
+     "author": "Anne Applebaum"
+    }
+   ]
+  },
+  {
+   "title": "Little Women",
+   "feelings": [
+    "the cosy warmth of sisters at home",
+    "the frustration of an ambitious girl held back"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "I Capture the Castle",
+      "author": "Dodie Smith"
+     },
+     {
+      "title": "The Makioka Sisters",
+      "author": "Jun'ichirō Tanizaki"
+     },
+     {
+      "title": "The Penderwicks",
+      "author": "Jeanne Birdsall"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen"
+     },
+     {
+      "title": "I Capture the Castle",
+      "author": "Dodie Smith"
+     },
+     {
+      "title": "The Penderwicks",
+      "author": "Jeanne Birdsall"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Lessons in Chemistry",
+      "author": "Bonnie Garmus"
+     },
+     {
+      "title": "My Brilliant Career",
+      "author": "Miles Franklin"
+     },
+     {
+      "title": "A Tree Grows in Brooklyn",
+      "author": "Betty Smith"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Lessons in Chemistry",
+      "author": "Bonnie Garmus"
+     },
+     {
+      "title": "My Brilliant Career",
+      "author": "Miles Franklin"
+     },
+     {
+      "title": "A Tree Grows in Brooklyn",
+      "author": "Betty Smith"
+     }
+    ],
+    "none": [
+     {
+      "title": "Anne of Green Gables",
+      "author": "L. M. Montgomery"
+     },
+     {
+      "title": "I Capture the Castle",
+      "author": "Dodie Smith"
+     },
+     {
+      "title": "A Tree Grows in Brooklyn",
+      "author": "Betty Smith"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Emma",
+     "author": "Jane Austen"
+    },
+    {
+     "title": "Middlemarch",
+     "author": "George Eliot"
+    },
+    {
+     "title": "Good wives",
+     "author": "Louisa May Alcott"
+    }
+   ]
+  },
+  {
+   "title": "Circe",
+   "feelings": [
+    "the loneliness of exile on an island",
+    "the joy of discovering her own power"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Light Between Oceans",
+      "author": "M. L. Stedman"
+     },
+     {
+      "title": "Foe",
+      "author": "J. M. Coetzee"
+     },
+     {
+      "title": "The Wall",
+      "author": "Marlen Haushofer"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Light Between Oceans",
+      "author": "M. L. Stedman"
+     },
+     {
+      "title": "Foe",
+      "author": "J. M. Coetzee"
+     },
+     {
+      "title": "The Forgotten Beasts of Eld",
+      "author": "Patricia A. McKillip"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Witch's Heart",
+      "author": "Genevieve Gornichec"
+     },
+     {
+      "title": "The Red Tent",
+      "author": "Anita Diamant"
+     },
+     {
+      "title": "The Bear and the Nightingale",
+      "author": "Katherine Arden"
+     }
+    ],
+    "b2": [
+     {
+      "title": "The Once and Future Witches",
+      "author": "Alix E. Harrow"
+     },
+     {
+      "title": "Lavinia",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "Kaikeyi",
+      "author": "Vaishnavi Patel"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Witch's Heart",
+      "author": "Genevieve Gornichec"
+     },
+     {
+      "title": "The Penelopiad",
+      "author": "Margaret Atwood"
+     },
+     {
+      "title": "Kaikeyi",
+      "author": "Vaishnavi Patel"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Harry Potter and the Philosopher's Stone",
+     "author": "J. K. Rowling"
+    },
+    {
+     "title": "A Game of Thrones",
+     "author": "George R. R. Martin"
+    },
+    {
+     "title": "Haunting Adeline",
+     "author": "H. D. Carlton"
+    }
+   ]
+  },
+  {
+   "title": "The Song of Achilles",
+   "feelings": [
+    "the tenderness of first love",
+    "the doom of a war everyone knows is lost"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Call Me by Your Name",
+      "author": "André Aciman"
+     },
+     {
+      "title": "Lie with Me",
+      "author": "Philippe Besson"
+     },
+     {
+      "title": "Aristotle and Dante Discover the Secrets of the Universe",
+      "author": "Benjamin Alire Sáenz"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Call Me by Your Name",
+      "author": "André Aciman"
+     },
+     {
+      "title": "Lie with Me",
+      "author": "Philippe Besson"
+     },
+     {
+      "title": "Maurice",
+      "author": "E.M. Forster"
+     }
+    ],
+    "b1": [
+     {
+      "title": "The Silence of the Girls",
+      "author": "Pat Barker"
+     },
+     {
+      "title": "All Quiet on the Western Front",
+      "author": "Erich Maria Remarque"
+     },
+     {
+      "title": "A Farewell to Arms",
+      "author": "Ernest Hemingway"
+     }
+    ],
+    "b2": [
+     {
+      "title": "All Quiet on the Western Front",
+      "author": "Erich Maria Remarque"
+     },
+     {
+      "title": "The Sorrow of War",
+      "author": "Bao Ninh"
+     },
+     {
+      "title": "The English Patient",
+      "author": "Michael Ondaatje"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Silence of the Girls",
+      "author": "Pat Barker"
+     },
+     {
+      "title": "The King Must Die",
+      "author": "Mary Renault"
+     },
+     {
+      "title": "Maurice",
+      "author": "E.M. Forster"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Ὀδύσσεια",
+     "author": "Ὅμηρος"
+    },
+    {
+     "title": "Ἰλιάς",
+     "author": "Ὅμηρος"
+    },
+    {
+     "title": "Mythology",
+     "author": "Edith Hamilton"
+    }
+   ]
+  },
+  {
+   "title": "Normal People",
+   "feelings": [
+    "the intensity of being truly understood by someone",
+    "the pain of feeling unworthy of love"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "Call Me by Your Name",
+      "author": "André Aciman"
+     },
+     {
+      "title": "The Solitude of Prime Numbers",
+      "author": "Paolo Giordano"
+     },
+     {
+      "title": "Open Water",
+      "author": "Caleb Azumah Nelson"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Tomorrow, and Tomorrow, and Tomorrow",
+      "author": "Gabrielle Zevin"
+     },
+     {
+      "title": "Open Water",
+      "author": "Caleb Azumah Nelson"
+     },
+     {
+      "title": "Norwegian Wood",
+      "author": "Haruki Murakami"
+     }
+    ],
+    "b1": [
+     {
+      "title": "One Day",
+      "author": "David Nicholls"
+     },
+     {
+      "title": "Norwegian Wood",
+      "author": "Haruki Murakami"
+     },
+     {
+      "title": "Eleanor Oliphant Is Completely Fine",
+      "author": "Gail Honeyman"
+     }
+    ],
+    "b2": [
+     {
+      "title": "One Day",
+      "author": "David Nicholls"
+     },
+     {
+      "title": "Open Water",
+      "author": "Caleb Azumah Nelson"
+     },
+     {
+      "title": "Norwegian Wood",
+      "author": "Haruki Murakami"
+     }
+    ],
+    "none": [
+     {
+      "title": "One Day",
+      "author": "David Nicholls"
+     },
+     {
+      "title": "Exciting Times",
+      "author": "Naoise Dolan"
+     },
+     {
+      "title": "The Idiot",
+      "author": "Elif Batuman"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "It Ends With Us",
+     "author": "Colleen Hoover"
+    },
+    {
+     "title": "Um casamento arranjado",
+     "author": "Zana Kheiron"
+    },
+    {
+     "title": "It Starts with Us",
+     "author": "Colleen Hoover"
+    }
+   ]
+  },
+  {
+   "title": "Station Eleven",
+   "feelings": [
+    "the beauty of art that survives the end of the world",
+    "the fear of how quickly everything collapses"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "A Canticle for Leibowitz",
+      "author": "Walter M. Miller Jr."
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "Severance",
+      "author": "Ling Ma"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Cloud Cuckoo Land",
+      "author": "Anthony Doerr"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "A Canticle for Leibowitz",
+      "author": "Walter M. Miller Jr."
+     }
+    ],
+    "b1": [
+     {
+      "title": "Severance",
+      "author": "Ling Ma"
+     },
+     {
+      "title": "The Wall",
+      "author": "Marlen Haushofer"
+     },
+     {
+      "title": "Leave the World Behind",
+      "author": "Rumaan Alam"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Severance",
+      "author": "Ling Ma"
+     },
+     {
+      "title": "Blindness",
+      "author": "José Saramago"
+     },
+     {
+      "title": "The Dog Stars",
+      "author": "Peter Heller"
+     }
+    ],
+    "none": [
+     {
+      "title": "The Dog Stars",
+      "author": "Peter Heller"
+     },
+     {
+      "title": "The Memory Police",
+      "author": "Yoko Ogawa"
+     },
+     {
+      "title": "A Psalm for the Wild-Built",
+      "author": "Becky Chambers"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Harry Potter and the Philosopher's Stone",
+     "author": "J. K. Rowling"
+    },
+    {
+     "title": "A Game of Thrones",
+     "author": "George R. R. Martin"
+    },
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    }
+   ]
+  },
+  {
+   "title": "The Martian",
+   "feelings": [
+    "the jokes in the middle of disaster",
+    "the crushing isolation of being alone on a planet"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "author": "Douglas Adams"
+     },
+     {
+      "title": "Slaughterhouse-Five",
+      "author": "Kurt Vonnegut"
+     },
+     {
+      "title": "We Are Legion (We Are Bob)",
+      "author": "Dennis E. Taylor"
+     }
+    ],
+    "a2": [
+     {
+      "title": "Redshirts",
+      "author": "John Scalzi"
+     },
+     {
+      "title": "Catch-22",
+      "author": "Joseph Heller"
+     },
+     {
+      "title": "All Systems Red",
+      "author": "Martha Wells"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Beacon 23",
+      "author": "Hugh Howey"
+     },
+     {
+      "title": "The Wall",
+      "author": "Marlen Haushofer"
+     },
+     {
+      "title": "The Book of Strange New Things",
+      "author": "Michel Faber"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Beacon 23",
+      "author": "Hugh Howey"
+     },
+     {
+      "title": "Solaris",
+      "author": "Stanisław Lem"
+     },
+     {
+      "title": "The Book of Strange New Things",
+      "author": "Michel Faber"
+     }
+    ],
+    "none": [
+     {
+      "title": "Seveneves",
+      "author": "Neal Stephenson"
+     },
+     {
+      "title": "Solaris",
+      "author": "Stanisław Lem"
+     },
+     {
+      "title": "We Are Legion (We Are Bob)",
+      "author": "Dennis E. Taylor"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Harry Potter and the Philosopher's Stone",
+     "author": "J. K. Rowling"
+    },
+    {
+     "title": "A Game of Thrones",
+     "author": "George R. R. Martin"
+    },
+    {
+     "title": "1984",
+     "author": "George Orwell"
+    }
+   ]
+  },
+  {
+   "title": "Project Hail Mary",
+   "feelings": [
+    "the joy of an unlikely friendship",
+    "the weight of a sacrifice made for everyone"
+   ],
+   "source_record": true,
+   "lists": {
+    "a1": [
+     {
+      "title": "The House in the Cerulean Sea",
+      "author": "TJ Klune"
+     },
+     {
+      "title": "The Left Hand of Darkness",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "A Man Called Ove",
+      "author": "Fredrik Backman"
+     }
+    ],
+    "a2": [
+     {
+      "title": "The Long Way to a Small, Angry Planet",
+      "author": "Becky Chambers"
+     },
+     {
+      "title": "The Left Hand of Darkness",
+      "author": "Ursula K. Le Guin"
+     },
+     {
+      "title": "The House in the Cerulean Sea",
+      "author": "TJ Klune"
+     }
+    ],
+    "b1": [
+     {
+      "title": "Seveneves",
+      "author": "Neal Stephenson"
+     },
+     {
+      "title": "The Sparrow",
+      "author": "Mary Doria Russell"
+     },
+     {
+      "title": "The Giver",
+      "author": "Lois Lowry"
+     }
+    ],
+    "b2": [
+     {
+      "title": "Seveneves",
+      "author": "Neal Stephenson"
+     },
+     {
+      "title": "The Sparrow",
+      "author": "Mary Doria Russell"
+     },
+     {
+      "title": "The Giver",
+      "author": "Lois Lowry"
+     }
+    ],
+    "none": [
+     {
+      "title": "Children of Time",
+      "author": "Adrian Tchaikovsky"
+     },
+     {
+      "title": "Solaris",
+      "author": "Stanisław Lem"
+     },
+     {
+      "title": "All Systems Red",
+      "author": "Martha Wells"
+     }
+    ]
+   },
+   "popular": [
+    {
+     "title": "Frankenstein; or, The Modern Prometheus",
+     "author": "Mary Shelley"
+    },
+    {
+     "title": "I, Robot",
+     "author": "Isaac Asimov"
+    },
+    {
+     "title": "Ender's Game",
+     "author": "Orson Scott Card"
+    }
+   ]
+  }
+ ],
+ "found": {
+  "A Canticle for Leibowitz — Walter M. Miller Jr.": true,
+  "A Confederacy of Dunces — John Kennedy Toole": true,
+  "A Constellation of Vital Phenomena — Anthony Marra": true,
+  "A Farewell to Arms — Ernest Hemingway": true,
+  "A Fine Balance — Rohinton Mistry": true,
+  "A Gentleman in Moscow — Amor Towles": true,
+  "A Lesson Before Dying — Ernest J. Gaines": true,
+  "A Man Called Ove — Fredrik Backman": true,
+  "A Monster Calls — Patrick Ness": true,
+  "A Prayer for Owen Meany — John Irving": true,
+  "A Psalm for the Wild-Built — Becky Chambers": true,
+  "A River Runs Through It — Norman Maclean": true,
+  "A Separate Peace — John Knowles": true,
+  "A Simple Plan — Scott Smith": true,
+  "A Time to Kill — John Grisham": true,
+  "A Tree Grows in Brooklyn — Betty Smith": true,
+  "A Wizard of Earthsea — Ursula K. Le Guin": true,
+  "A Woman Is No Man — Etaf Rum": true,
+  "Against Nature — Joris-Karl Huysmans": true,
+  "All Quiet on the Western Front — Erich Maria Remarque": true,
+  "All Systems Red — Martha Wells": true,
+  "All the Light We Cannot See — Anthony Doerr": true,
+  "Anne of Green Gables — L. M. Montgomery": true,
+  "Aristotle and Dante Discover the Secrets of the Universe — Benjamin Alire Sáenz": true,
+  "Assassin's Apprentice — Robin Hobb": true,
+  "Atonement — Ian McEwan": true,
+  "Balzac and the Little Chinese Seamstress — Dai Sijie": true,
+  "Beacon 23 — Hugh Howey": true,
+  "Big Fish: A Novel of Mythic Proportions — Daniel Wallace": false,
+  "Bird Box — Josh Malerman": true,
+  "Blindness — José Saramago": true,
+  "Book Lovers — Emily Henry": true,
+  "Brave New World — Aldous Huxley": true,
+  "Brideshead Revisited — Evelyn Waugh": true,
+  "Bunny — Mona Awad": true,
+  "Call Me by Your Name — André Aciman": true,
+  "Case Histories — Kate Atkinson": true,
+  "Catch-22 — Joseph Heller": true,
+  "Children of Time — Adrian Tchaikovsky": true,
+  "Chocolat — Joanne Harris": true,
+  "Circe — Madeline Miller": true,
+  "City of Thieves — David Benioff": true,
+  "Cloud Cuckoo Land — Anthony Doerr": true,
+  "Cold Comfort Farm — Stella Gibbons": true,
+  "Cosmicomics — Italo Calvino": true,
+  "Crime and Punishment — Fyodor Dostoevsky": true,
+  "Cutting for Stone — Abraham Verghese": true,
+  "Damage — Josephine Hart": true,
+  "Dandelion Wine — Ray Bradbury": true,
+  "Doctor Zhivago — Boris Pasternak": true,
+  "Drive Your Plow Over the Bones of the Dead — Olga Tokarczuk": false,
+  "East of Eden — John Steinbeck": true,
+  "Eleanor Oliphant Is Completely Fine — Gail Honeyman": true,
+  "Ender's Game — Orson Scott Card": true,
+  "Enduring Love — Ian McEwan": true,
+  "Even Cowgirls Get the Blues — Tom Robbins": true,
+  "Exciting Times — Naoise Dolan": true,
+  "Fahrenheit 451 — Ray Bradbury": true,
+  "Far from the Madding Crowd — Thomas Hardy": true,
+  "Fates and Furies — Lauren Groff": true,
+  "Fathers and Sons — Ivan Turgenev": true,
+  "Feed — M.T. Anderson": true,
+  "Fingersmith — Sarah Waters": true,
+  "Flowers for Algernon — Daniel Keyes": true,
+  "Foe — J. M. Coetzee": true,
+  "Foundation — Isaac Asimov": true,
+  "Germinal — Émile Zola": true,
+  "Gilead — Marilynne Robinson": true,
+  "Gone Girl — Gillian Flynn": true,
+  "Good Omens — Terry Pratchett and Neil Gaiman": true,
+  "Great Expectations — Charles Dickens": true,
+  "Grendel — John Gardner": true,
+  "Growth of the Soil — Knut Hamsun": true,
+  "Hannah Coulter — Wendell Berry": true,
+  "Homegoing — Yaa Gyasi": true,
+  "House of Sand and Fog — Andre Dubus III": true,
+  "Housekeeping — Marilynne Robinson": true,
+  "Hunger — Knut Hamsun": true,
+  "Hyperion — Dan Simmons": true,
+  "I Capture the Castle — Dodie Smith": true,
+  "Ice — Anna Kavan": true,
+  "If We Were Villains — M. L. Rio": true,
+  "If We Were Villains — M.L. Rio": true,
+  "In the Lake of the Woods — Tim O'Brien": true,
+  "In the Woods — Tana French": true,
+  "Invisible Cities — Italo Calvino": true,
+  "Iron Widow — Xiran Jay Zhao": true,
+  "Island of the Blue Dolphins — Scott O'Dell": true,
+  "Jamaica Inn — Daphne du Maurier": true,
+  "Jane Doe — Victoria Helen Stone": true,
+  "Jane Eyre — Charlotte Brontë": true,
+  "Johnny Got His Gun — Dalton Trumbo": true,
+  "Jonathan Strange & Mr Norrell — Susanna Clarke": true,
+  "Jurassic Park — Michael Crichton": true,
+  "Kaikeyi — Vaishnavi Patel": true,
+  "Kim Jiyoung, Born 1982 — Cho Nam-joo": true,
+  "Kindred — Octavia Butler": true,
+  "Kitchen — Banana Yoshimoto": true,
+  "Klara and the Sun — Kazuo Ishiguro": true,
+  "Lamb: The Gospel According to Biff, Christ's Childhood Pal — Christopher Moore": true,
+  "Lavinia — Ursula K. Le Guin": true,
+  "Leave the World Behind — Rumaan Alam": true,
+  "Legends & Lattes — Travis Baldree": true,
+  "Les Misérables — Victor Hugo": true,
+  "Lessons in Chemistry — Bonnie Garmus": true,
+  "Lie with Me — Philippe Besson": false,
+  "Life After Life — Kate Atkinson": true,
+  "Life of Pi — Yann Martel": true,
+  "Like Water for Chocolate — Laura Esquivel": true,
+  "Lord Jim — Joseph Conrad": true,
+  "Madame Bovary — Gustave Flaubert": true,
+  "Magpie Murders — Anthony Horowitz": true,
+  "Maurice — E.M. Forster": true,
+  "Mexican Gothic — Silvia Moreno-Garcia": true,
+  "Middlegame — Seanan McGuire": true,
+  "Middlemarch — George Eliot": true,
+  "Mrs. Dalloway — Virginia Woolf": true,
+  "My Brilliant Career — Miles Franklin": true,
+  "My Brilliant Friend — Elena Ferrante": true,
+  "My Lovely Wife — Samantha Downing": true,
+  "My Ántonia — Willa Cather": true,
+  "Native Son — Richard Wright": true,
+  "Never Let Me Go — Kazuo Ishiguro": true,
+  "Nineteen Eighty-Four — George Orwell": true,
+  "No Longer Human — Osamu Dazai": true,
+  "Normal People — Sally Rooney": true,
+  "North and South — Elizabeth Gaskell": true,
+  "Norwegian Wood — Haruki Murakami": true,
+  "Old School — Tobias Wolff": true,
+  "On the Beach — Nevil Shute": true,
+  "One Day — David Nicholls": true,
+  "One Flew Over the Cuckoo's Nest — Ken Kesey": true,
+  "One by One — Ruth Ware": true,
+  "Open Water — Caleb Azumah Nelson": true,
+  "Ordinary People — Judith Guest": true,
+  "Pale Fire — Vladimir Nabokov": true,
+  "Parable of the Sower — Octavia E. Butler": true,
+  "Peace Like a River — Leif Enger": true,
+  "Pedro Páramo — Juan Rulfo": true,
+  "Perfume: The Story of a Murderer — Patrick Süskind": true,
+  "Persuasion — Jane Austen": true,
+  "Piranesi — Susanna Clarke": true,
+  "Plainsong — Kent Haruf": true,
+  "Play It as It Lays — Joan Didion": true,
+  "Player Piano — Kurt Vonnegut": true,
+  "Prep — Curtis Sittenfeld": true,
+  "Pride and Prejudice — Jane Austen": true,
+  "Rebecca — Daphne du Maurier": true,
+  "Redshirts — John Scalzi": true,
+  "Regeneration — Pat Barker": true,
+  "Revolutionary Road — Richard Yates": true,
+  "Rosencrantz and Guildenstern Are Dead — Tom Stoppard": true,
+  "Rules of Civility — Amor Towles": true,
+  "Salem's Lot — Stephen King": true,
+  "Salvage the Bones — Jesmyn Ward": true,
+  "Seveneves — Neal Stephenson": true,
+  "Severance — Ling Ma": true,
+  "Shades of Grey — Jasper Fforde": true,
+  "Sharp Objects — Gillian Flynn": true,
+  "Shuggie Bain — Douglas Stuart": true,
+  "Shutter Island — Dennis Lehane": true,
+  "Sing, Unburied, Sing — Jesmyn Ward": true,
+  "Slaughterhouse-Five — Kurt Vonnegut": true,
+  "Small Gods — Terry Pratchett": true,
+  "Smilla's Sense of Snow — Peter Høeg": true,
+  "Snow Flower and the Secret Fan — Lisa See": true,
+  "Solaris — Stanisław Lem": true,
+  "Space Opera — Catherynne M. Valente": true,
+  "Special Topics in Calamity Physics — Marisha Pessl": true,
+  "Star Wars: Episode III - Revenge of the Sith — Matthew Stover": true,
+  "Stardust — Neil Gaiman": true,
+  "Station Eleven — Emily St. John Mandel": true,
+  "Steppenwolf — Hermann Hesse": true,
+  "Strange the Dreamer — Laini Taylor": true,
+  "Submarine — Joe Dunthorne": true,
+  "The 7½ Deaths of Evelyn Hardcastle — Stuart Turton": false,
+  "The Absolutely True Diary of a Part-Time Indian — Sherman Alexie": true,
+  "The Art Forger — B.A. Shapiro": true,
+  "The Awakening — Kate Chopin": true,
+  "The Baron in the Trees — Italo Calvino": true,
+  "The Bear and the Nightingale — Katherine Arden": true,
+  "The Bell Jar — Sylvia Plath": true,
+  "The Blue Castle — L.M. Montgomery": true,
+  "The Book Thief — Markus Zusak": true,
+  "The Book of Aron — Jim Shepard": true,
+  "The Book of Night Women — Marlon James": true,
+  "The Book of Strange New Things — Michel Faber": true,
+  "The Buried Giant — Kazuo Ishiguro": true,
+  "The Castle — Franz Kafka": true,
+  "The Children of Men — P. D. James": true,
+  "The Children of Men — P.D. James": true,
+  "The Chimes — Anna Smaill": true,
+  "The Chosen — Chaim Potok": true,
+  "The Circle — Dave Eggers": true,
+  "The Collector — John Fowles": true,
+  "The Color Purple — Alice Walker": true,
+  "The Day of the Locust — Nathanael West": true,
+  "The Death of Ivan Ilyich — Leo Tolstoy": true,
+  "The Devotion of Suspect X — Keigo Higashino": true,
+  "The Dog Stars — Peter Heller": true,
+  "The Dollmaker — Harriette Arnow": true,
+  "The Dry — Jane Harper": true,
+  "The Elegance of the Hedgehog — Muriel Barbery": true,
+  "The End of the Affair — Graham Greene": true,
+  "The English Patient — Michael Ondaatje": true,
+  "The Eyre Affair — Jasper Fforde": true,
+  "The Fall — Albert Camus": true,
+  "The Fellowship of the Ring — J.R.R. Tolkien": true,
+  "The Fifth Season — N.K. Jemisin": true,
+  "The Forgotten Beasts of Eld — Patricia A. McKillip": true,
+  "The Four Winds — Kristin Hannah": true,
+  "The French Lieutenant's Woman — John Fowles": true,
+  "The Futurological Congress — Stanislaw Lem": true,
+  "The Girl on the Train — Paula Hawkins": true,
+  "The Girls — Emma Cline": true,
+  "The Giver — Lois Lowry": true,
+  "The Godfather — Mario Puzo": true,
+  "The Golden Compass — Philip Pullman": true,
+  "The Golem and the Jinni — Helene Wecker": true,
+  "The Good Soldier Švejk — Jaroslav Hašek": false,
+  "The Grand Sophy — Georgette Heyer": true,
+  "The Great Gatsby — F. Scott Fitzgerald": true,
+  "The Greek Passion — Nikos Kazantzakis": true,
+  "The Green Mile — Stephen King": true,
+  "The Guernsey Literary and Potato Peel Pie Society — Mary Ann Shaffer": true,
+  "The Guest List — Lucy Foley": true,
+  "The Handmaid's Tale — Margaret Atwood": true,
+  "The Haunting of Hill House — Shirley Jackson": true,
+  "The Heart Is a Lonely Hunter — Carson McCullers": true,
+  "The Hike — Drew Magary": true,
+  "The Historian — Elizabeth Kostova": true,
+  "The History of Love — Nicole Krauss": true,
+  "The Hitchhiker's Guide to the Galaxy — Douglas Adams": true,
+  "The House in the Cerulean Sea — TJ Klune": true,
+  "The House of Mirth — Edith Wharton": true,
+  "The House of the Spirits — Isabel Allende": false,
+  "The Housekeeper and the Professor — Yoko Ogawa": true,
+  "The Hundred-Year-Old Man Who Climbed Out of the Window and Disappeared — Jonas Jonasson": true,
+  "The Hungry Tide — Amitav Ghosh": true,
+  "The Idiot — Elif Batuman": true,
+  "The Importance of Being Earnest — Oscar Wilde": true,
+  "The Invisible Life of Addie LaRue — V.E. Schwab": true,
+  "The Iron Heel — Jack London": true,
+  "The Island of Doctor Moreau — H.G. Wells": true,
+  "The Island of Sea Women — Lisa See": true,
+  "The Jungle — Upton Sinclair": true,
+  "The Keeper of Lost Causes — Jussi Adler-Olsen": true,
+  "The King Must Die — Mary Renault": true,
+  "The Kite Runner — Khaled Hosseini": true,
+  "The Lake of Dead Languages — Carol Goodman": true,
+  "The Last Painting of Sara de Vos — Dominic Smith": true,
+  "The Last Unicorn — Peter S. Beagle": true,
+  "The Left Hand of Darkness — Ursula K. Le Guin": true,
+  "The Library at Mount Char — Scott Hawkins": true,
+  "The Lies of Locke Lamora — Scott Lynch": true,
+  "The Light Between Oceans — M. L. Stedman": true,
+  "The Likeness — Tana French": true,
+  "The Line of Beauty — Alan Hollinghurst": true,
+  "The Little Stranger — Sarah Waters": true,
+  "The Long Way to a Small, Angry Planet — Becky Chambers": true,
+  "The Makioka Sisters — Jun'ichirō Tanizaki": false,
+  "The Master and Margarita — Mikhail Bulgakov": true,
+  "The Mayor of Casterbridge — Thomas Hardy": true,
+  "The Member of the Wedding — Carson McCullers": true,
+  "The Memory Police — Yoko Ogawa": true,
+  "The Name of the Rose — Umberto Eco": true,
+  "The Natural Way of Things — Charlotte Wood": true,
+  "The Nickel Boys — Colson Whitehead": true,
+  "The Nightingale — Kristin Hannah": true,
+  "The Old Man and the Sea — Ernest Hemingway": true,
+  "The Once and Future Witches — Alix E. Harrow": true,
+  "The Particular Sadness of Lemon Cake — Aimee Bender": true,
+  "The Pearl That Broke Its Shell — Nadia Hashimi": true,
+  "The Pearl — John Steinbeck": true,
+  "The Penderwicks — Jeanne Birdsall": true,
+  "The Penelopiad — Margaret Atwood": true,
+  "The Perks of Being a Wallflower — Stephen Chbosky": true,
+  "The Picture of Dorian Gray — Oscar Wilde": true,
+  "The Poppy War — R.F. Kuang": true,
+  "The Power and the Glory — Graham Greene": true,
+  "The Power — Naomi Alderman": true,
+  "The Prestige — Christopher Priest": true,
+  "The Private Memoirs and Confessions of a Justified Sinner — James Hogg": true,
+  "The Reader on the 6.27 — Jean-Paul Didierlaurent": true,
+  "The Reader — Bernhard Schlink": false,
+  "The Red Badge of Courage — Stephen Crane": true,
+  "The Red Tent — Anita Diamant": true,
+  "The Remains of the Day — Kazuo Ishiguro": true,
+  "The Return of the Native — Thomas Hardy": true,
+  "The Road — Cormac McCarthy": true,
+  "The Ruins — Scott Smith": true,
+  "The Salt Eaters — Toni Cade Bambara": true,
+  "The Sea Around Us — Rachel Carson": true,
+  "The Sea, The Sea — Iris Murdoch": true,
+  "The Secret Diary of Adrian Mole, Aged 13¾ — Sue Townsend": true,
+  "The Secret Garden — Frances Hodgson Burnett": true,
+  "The Secret History — Donna Tartt": true,
+  "The Secret Life of Bees — Sue Monk Kidd": true,
+  "The Sense of an Ending — Julian Barnes": true,
+  "The Seven Deaths of Evelyn Hardcastle — Stuart Turton": true,
+  "The Seven Husbands of Evelyn Hugo — Taylor Jenkins Reid": true,
+  "The Shadow King — Maaza Mengiste": true,
+  "The Shadow of the Wind — Carlos Ruiz Zafón": true,
+  "The Silence of the Girls — Pat Barker": true,
+  "The Silent Patient — Alex Michaelides": true,
+  "The Silent Wife — A.S.A. Harrison": true,
+  "The Sirens of Titan — Kurt Vonnegut": true,
+  "The Sisters Brothers — Patrick deWitt": true,
+  "The Snow Child — Eowyn Ivey": true,
+  "The Snow Leopard — Peter Matthiessen": true,
+  "The Snowman — Jo Nesbø": true,
+  "The Solitude of Prime Numbers — Paolo Giordano": false,
+  "The Sorrow of War — Bao Ninh": false,
+  "The Soul of an Octopus — Sy Montgomery": true,
+  "The Sound and the Fury — William Faulkner": true,
+  "The Sparrow — Mary Doria Russell": true,
+  "The Starless Sea — Erin Morgenstern": true,
+  "The Stepford Wives — Ira Levin": true,
+  "The Stone Angel — Margaret Laurence": true,
+  "The Storied Life of A.J. Fikry — Gabrielle Zevin": true,
+  "The Strange Case of Dr. Jekyll and Mr. Hyde — Robert Louis Stevenson": true,
+  "The Stranger — Albert Camus": true,
+  "The Street — Ann Petry": true,
+  "The Talented Mr. Ripley — Patricia Highsmith": true,
+  "The Ten Thousand Doors of January — Alix E. Harrow": true,
+  "The Thief — Megan Whalen Turner": true,
+  "The Things They Carried — Tim O'Brien": true,
+  "The Third Policeman — Flann O'Brien": true,
+  "The Thirteenth Tale — Diane Setterfield": true,
+  "The Three Musketeers — Alexandre Dumas": true,
+  "The Tiger's Wife — Téa Obreht": true,
+  "The Time Traveler's Wife — Audrey Niffenegger": true,
+  "The Tokyo Zodiac Murders — Soji Shimada": true,
+  "The Traitor Baru Cormorant — Seth Dickinson": true,
+  "The Trial — Franz Kafka": true,
+  "The Turn of the Screw — Henry James": true,
+  "The Underground Railroad — Colson Whitehead": true,
+  "The Unlikely Pilgrimage of Harold Fry — Rachel Joyce": true,
+  "The Vegetarian — Han Kang": false,
+  "The Wall — Marlen Haushofer": false,
+  "The Way of Kings — Brandon Sanderson": true,
+  "The Wife Between Us — Greer Hendricks": true,
+  "The Wife Upstairs — Rachel Hawkins": true,
+  "The Wind in the Willows — Kenneth Grahame": true,
+  "The Witch's Heart — Genevieve Gornichec": true,
+  "The Women of Brewster Place — Gloria Naylor": true,
+  "The Yellow Birds — Kevin Powers": true,
+  "This Is How You Lose the Time War — Amal El-Mohtar and Max Gladstone": true,
+  "Tigana — Guy Gavriel Kay": true,
+  "Time's Arrow — Martin Amis": true,
+  "Tinkers — Paul Harding": true,
+  "Tomorrow, and Tomorrow, and Tomorrow — Gabrielle Zevin": true,
+  "True Grit — Charles Portis": true,
+  "Verity — Colleen Hoover": true,
+  "Vernon God Little — DBC Pierre": true,
+  "Vile Bodies — Evelyn Waugh": true,
+  "Vita Nostra — Marina and Sergey Dyachenko": true,
+  "Vox — Christina Dalcher": true,
+  "Watership Down — Richard Adams": true,
+  "We Are Legion (We Are Bob) — Dennis E. Taylor": false,
+  "We — Yevgeny Zamyatin": true,
+  "What I Loved — Siri Hustvedt": true,
+  "When She Woke — Hillary Jordan": true,
+  "White Noise — Don DeLillo": true,
+  "White Oleander — Janet Fitch": true,
+  "Wide Sargasso Sea — Jean Rhys": true,
+  "Woman at Point Zero — Nawal El Saadawi": true,
+  "Wuthering Heights — Emily Brontë": true
+ },
+ "metrics": {
+  "books": 50,
+  "overlap": {
+   "same_feeling_two_draws": {
+    "mean": 0.557,
+    "ci95": [
+     0.507,
+     0.607
+    ]
+   },
+   "opposite_feelings": {
+    "mean": 0.067,
+    "ci95": [
+     0.038,
+     0.098
+    ]
+   },
+   "difference": {
+    "mean": 0.49,
+    "ci95": [
+     0.433,
+     0.545
+    ]
+   },
+   "with_feeling_vs_without": {
+    "mean": 0.222,
+    "ci95": [
+     0.182,
+     0.263
+    ]
+   },
+   "with_feeling_vs_popular_same_subject": {
+    "mean": 0.004,
+    "ci95": [
+     0.0,
+     0.012
+    ]
+   }
+  },
+  "empty_slots": 0,
+  "found_on_open_library": {
+   "picks": 750,
+   "share_of_picks": 0.964,
+   "distinct_books": 368,
+   "share_of_distinct_books": 0.965,
+   "not_found": [
+    "Big Fish: A Novel of Mythic Proportions — Daniel Wallace",
+    "Drive Your Plow Over the Bones of the Dead — Olga Tokarczuk",
+    "Lie with Me — Philippe Besson",
+    "The 7½ Deaths of Evelyn Hardcastle — Stuart Turton",
+    "The Good Soldier Švejk — Jaroslav Hašek",
+    "The House of the Spirits — Isabel Allende",
+    "The Makioka Sisters — Jun'ichirō Tanizaki",
+    "The Reader — Bernhard Schlink",
+    "The Solitude of Prime Numbers — Paolo Giordano",
+    "The Sorrow of War — Bao Ninh",
+    "The Vegetarian — Han Kang",
+    "The Wall — Marlen Haushofer",
+    "We Are Legion (We Are Bob) — Dennis E. Taylor"
+   ]
+  },
+  "concentration_per_50_lists": {
+   "with_feeling_a": {
+    "picks": 150,
+    "distinct": 132,
+    "top10_share": 0.153,
+    "most_frequent": [
+     [
+      "rebecca",
+      3
+     ],
+     [
+      "memory police",
+      3
+     ],
+     [
+      "hitchhiker s guide to the galaxy",
+      3
+     ],
+     [
+      "we",
+      2
+     ],
+     [
+      "circle",
+      2
+     ]
+    ]
+   },
+   "with_feeling_b": {
+    "picks": 150,
+    "distinct": 128,
+    "top10_share": 0.16,
+    "most_frequent": [
+     [
+      "memory police",
+      4
+     ],
+     [
+      "never let me go",
+      3
+     ],
+     [
+      "talented mr ripley",
+      3
+     ],
+     [
+      "assassin s apprentice",
+      2
+     ],
+     [
+      "eleanor oliphant is completely fine",
+      2
+     ]
+    ]
+   },
+   "without_feeling": {
+    "picks": 150,
+    "distinct": 124,
+    "top10_share": 0.147,
+    "most_frequent": [
+     [
+      "rebecca",
+      3
+     ],
+     [
+      "flowers for algernon",
+      3
+     ],
+     [
+      "we",
+      2
+     ],
+     [
+      "fahrenheit 451",
+      2
+     ],
+     [
+      "perks of being a wallflower",
+      2
+     ]
+    ]
+   },
+   "popular_same_subject": {
+    "lists": 41,
+    "picks": 123,
+    "distinct": 82,
+    "top10_share": 0.309,
+    "most_frequent": [
+     [
+      "1984",
+      9
+     ],
+     [
+      "harry potter and the philosopher s stone",
+      7
+     ],
+     [
+      "game of thrones",
+      5
+     ],
+     [
+      "hunger games",
+      4
+     ],
+     [
+      "haunting adeline",
+      3
+     ]
+    ]
+   }
+  }
+ }
+}

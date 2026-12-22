@@ -80,6 +80,39 @@ Other choices worth noting:
   cover (Gemini or OpenAI vision) and then runs the same pipeline. The current UI does not
   expose it yet.
 
+## Does the feeling really matter?
+
+Measured on 22 December 2026 with `gemini-3.5-flash` in *Quick* mode (**not** the
+`gpt-4o-mini` the public demo currently uses): 50 well-known books, two opposite feelings each,
+every request sent twice, plus one request per book without any feeling. That is 250 answers
+and 750 recommended books.
+
+| Share of books two lists have in common | Mean | 95 % interval |
+|---|---|---|
+| Same book, same feeling, two draws (noise floor) | 56 % | 51–61 % |
+| Same book, **opposite feelings** | **7 %** | 4–10 % |
+| Same book, with a feeling vs without | 22 % | 18–26 % |
+
+**The feeling does change the recommendations**, far beyond the model's own randomness: opposite
+feelings about the same book lead to almost entirely different lists.
+
+- **Do the books exist?** Open Library finds 96 % of the picks by title and author. The 13
+  distinct books it misses (out of 368) look real on a manual read; they include translations
+  filed under their original title, such as *The House of the Spirits*.
+- **Always the same famous titles?** No: in 50 lists, the ten most frequent books take 15–16 %
+  of the places, with or without a feeling. The model-free baseline, the most-read Open Library
+  books on the source's first subject, repeats itself more (about a third of the places, 41
+  books with a usable subject) and shares almost nothing with the model's lists (0.4 %).
+
+What this does not show: that the books are *good* matches. No reader judged them. The feelings
+were written for the test, by an AI assistant, and are more clear-cut than what visitors type;
+the 50 books are famous ones, mostly in English. The subject baseline is crude (for *1984*, it
+returns other Orwell editions).
+
+Inputs, all lists and metrics are in [`backend/evaluation`](backend/evaluation). From `backend/`,
+`python -m evaluation.run --recompute` recalculates the figures from the saved lists without any
+network call.
+
 ## API
 
 | Method | Path | Body | Returns |
@@ -170,6 +203,8 @@ frontend/
 
 - Recommendations come from a language model. Open Library tells whether a book exists, not
   whether it is a good match.
+- "Not verified" does not mean invented: some translated books are only filed under their
+  original title and are not found by their English one.
 - Years come from Open Library's record and can be wrong, especially for translations that
   Open Library files under their original title (in the screenshot above, the year shown for
   *The Nightingale* is Open Library's, not the 2015 novel's).

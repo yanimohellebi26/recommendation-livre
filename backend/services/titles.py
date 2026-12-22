@@ -19,9 +19,12 @@ def normalize(text: object) -> str:
 
 
 def title_core(title: object) -> str:
-    """Normalized title without its bracketed notes ("(adaptation)") and leading article."""
+    """Normalized title without its bracketed notes ("(adaptation)") and leading article.
+
+    A title in another script ("雪国") has no ASCII form and is compared as written.
+    """
     text = str(title or "")
-    words = (normalize(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text)) or normalize(text)).split()
+    words = (normalize(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text)) or normalize(text) or text.casefold()).split()
     if len(words) > 1 and words[0] in _ARTICLES:
         words = words[1:]
     return " ".join(words)
