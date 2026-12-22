@@ -9,13 +9,13 @@ testclient = pytest.importorskip("fastapi.testclient")
 
 LLM_RESULT = {
     "reply": "Three books for that feeling.",
-    "books_titles": {"popular": "The Martian", "deep": "Solaris", "character": "Stoner"},
     "books_data": {
         "popular": {"title": "The Martian", "author": "Andy Weir", "year": "2011", "description": "Stranded on Mars."},
         "deep": {"title": "Solaris", "author": "Stanisław Lem", "year": "1961", "description": "A sentient ocean."},
         "character": {"title": "Stoner", "author": "John Williams", "year": "1965", "description": "A quiet life."},
     },
     "insights": {"popular": {"hook": "h", "why_match": "w", "reading_mood": "m", "confidence": 80}},
+    "model": "some-model",
 }
 
 
@@ -85,10 +85,20 @@ def test_recommendation_merges_open_library_and_llm_data(api):
     # Open Library hit: its cover is kept, its empty description is replaced by the LLM one.
     assert popular["cover_url"].endswith("/1-L.jpg")
     assert popular["description"] == "Stranded on Mars."
-    # Open Library miss or failure: the LLM metadata is used, without a cover.
-    assert deep == {"title": "Solaris", "author": "Stanisław Lem", "year": "1961", "description": "A sentient ocean.", "cover_url": None}
-    assert character["title"] == "Stoner" and character["cover_url"] is None
+    assert popular["verified"] is True
+    # Open Library miss or failure: the LLM metadata is used, without a cover, and flagged.
+    assert deep == {
+        "title": "Solaris",
+        "author": "Stanisław Lem",
+        "year": "1961",
+        "description": "A sentient ocean.",
+        "cover_url": None,
+        "verified": False,
+    }
+    assert character["title"] == "Stoner" and character["verified"] is False
     assert body["insights"]["popular"]["confidence"] == 80
+    # The answer names the model that wrote it, so a fallback is never silent.
+    assert body["model"] == "some-model"
 
 
 def test_empty_title_is_rejected(api):

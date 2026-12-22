@@ -1,9 +1,11 @@
 import asyncio
 import logging
 import re
-import unicodedata
 
 import httpx
+
+from services.titles import normalize as _normalize
+from services.titles import same_work
 
 logger = logging.getLogger(__name__)
 
@@ -12,13 +14,25 @@ _MAX_RETRIES = 2
 _RETRY_DELAY = 1.0
 _SEARCH_LIMIT = 10
 _SEARCH_FIELDS = "key,title,author_name,first_publish_year,cover_i,edition_count"
+_SOURCE_FIELDS = "title,author_name,first_publish_year,readinglog_count,subject"
+# A title identifies a book when one author has this many readers, and this many times the next one's.
+_MIN_READERS = 100
+_DOMINANCE = 5
 _NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
 
-
-def _normalize(text: object) -> str:
-    """Lowercase ASCII words only, so "Saint-Exupéry" and "saint exupery" compare equal."""
-    ascii_text = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", " ", ascii_text.lower()).strip()
+_MAX_SUBJECTS = 8
+# Open Library subjects mix themes with shelf marks, reading levels, awards and formats.
+_GENERIC_SUBJECTS = {
+    "fiction", "roman", "romans", "novela", "novel", "novels", "literature", "literary", "classics", "drama",
+    "classic literature", "contemporary fiction", "general", "ficcion", "translations", "adaptations",
+}
+_NOISY_SUBJECT = re.compile(
+    r"new york times|bestseller|reviewed|large type|large print|reading level|translat|traduc|accessible|"
+    r"in library|open_|open library|staff pick|long now|donor|textbook|readers|comic books|manuscript|"
+    r"correspondence|facsimile|works by|single author|amerikanisch|general|criticism|literature|award|"
+    r"authors|english|american",
+    re.IGNORECASE,
+)
 
 
 def _surname(author: str) -> str | None:
@@ -73,6 +87,77 @@ async def _get_with_retry(
             logger.warning("Timeout fetching %s after %d attempts", url, max_retries + 1)
             return None
     return None
+
+
+def useful_subjects(subjects: list[str], title: str = "", author: str = "") -> list[str]:
+    """Keep the subjects that say what the book is about, in Open Library's order."""
+    seen = {_normalize(title), _normalize(author)}
+    kept = []
+    for subject in subjects:
+        name = _normalize(subject)
+        if (
+            not name
+            or name in seen
+            or name in _GENERIC_SUBJECTS
+            or len(subject) > 40
+            or not subject.isascii()
+            or re.search(r"[:=\d]|--", subject)
+            or _NOISY_SUBJECT.search(subject)
+        ):
+            continue
+        seen.add(name)
+        kept.append(subject)
+        if len(kept) == _MAX_SUBJECTS:
+            break
+    return kept
+
+
+async def get_source_record(title: str) -> dict | None:
+    """Describe the book the reader named: title, author, year and themes.
+
+    Records with that title are grouped by author and ranked by readers. The first group is
+    used only if it clearly dominates: "Norwegian Wood" is Murakami's novel, not the book on
+    firewood, but "The Stranger" could be several novels (Camus's is filed under its French
+    title). ``None`` when in doubt, when nothing matches or on failure: the model then works
+    from the reader's words, which beats describing the wrong book to it.
+    """
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            response = await client.get(
+                f"{OPEN_LIBRARY_BASE}/search.json",
+                params={"title": title, "limit": 2 * _SEARCH_LIMIT, "fields": _SOURCE_FIELDS},
+            )
+            response.raise_for_status()
+            docs = response.json().get("docs", [])
+    except (httpx.HTTPError, ValueError) as exc:
+        logger.warning("Open Library source lookup failed for %s: %s", title, exc)
+        return None
+
+    by_author: dict[str, list[dict]] = {}
+    for doc in docs:
+        if doc.get("title") and doc.get("author_name") and same_work(title, doc["title"]):
+            by_author.setdefault(_clean_author(doc["author_name"][0]), []).append(doc)
+
+    def readers(group: list[dict]) -> int:
+        return sum(doc.get("readinglog_count") or 0 for doc in group)
+
+    ranked = sorted(by_author.items(), key=lambda item: readers(item[1]), reverse=True)
+    if not ranked or readers(ranked[0][1]) < _MIN_READERS:
+        return None
+    if len(ranked) > 1 and readers(ranked[0][1]) < _DOMINANCE * readers(ranked[1][1]):
+        logger.info("Ambiguous title on Open Library, no source record: %s", title)
+        return None
+
+    author, group = ranked[0]
+    group.sort(key=lambda doc: doc.get("readinglog_count") or 0, reverse=True)
+    years = [doc["first_publish_year"] for doc in group if doc.get("first_publish_year")]
+    subjects = [subject for doc in group for subject in doc.get("subject") or []]
+    return {
+        "title": group[0]["title"].strip(),
+        "author": author,
+        "year": min(years, default=None),
+        "subjects": useful_subjects(subjects, group[0]["title"], author),
+    }
 
 
 async def get_book_info(title: str, author: str | None = None) -> dict | None:

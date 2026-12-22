@@ -75,7 +75,10 @@ function App() {
   const [feeling, setFeeling] = useState("");
   const [titleInput, setTitleInput] = useState("");
   const [mode, setMode] = useState("flash");
-  const [provider, setProvider] = useState(import.meta.env.VITE_DEFAULT_PROVIDER || "gemini");
+  const [provider, setProvider] = useState(import.meta.env.VITE_DEFAULT_PROVIDER || "auto");
+  // Engines the API can really use ({ provider: model name }), as reported by /health.
+  const [engines, setEngines] = useState({});
+  const [answeredBy, setAnsweredBy] = useState("");
   const [showSettings, setShowSettings] = useState(false);
 
   const conversationEndRef = useRef(null);
@@ -92,7 +95,10 @@ function App() {
 
   // Wake the API up while the visitor is still typing, so the first recommendation is faster.
   useEffect(() => {
-    axios.get(`${API_URL}/health`, { timeout: 90000 }).catch(() => {});
+    axios
+      .get(`${API_URL}/health`, { timeout: 90000 })
+      .then((response) => setEngines(response.data.models || {}))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -185,6 +191,7 @@ function App() {
 
       setBooks(response.data.books || null);
       setInsights(response.data.insights || {});
+      setAnsweredBy(response.data.model || "");
       setStep(3);
       appendMessage("bot", response.data.reply || "Here are some books I think you'll love.");
     } catch (error) {
@@ -355,9 +362,12 @@ function App() {
                 value={provider}
                 onChange={(e) => setProvider(e.target.value)}
               >
-                <option value="gemini">Gemini</option>
-                <option value="auto">Auto</option>
-                <option value="openai">OpenAI</option>
+                <option value="auto">
+                  Auto{Object.keys(engines).length > 0 && ` (${Object.values(engines)[0]})`}
+                </option>
+                {Object.entries(engines).map(([name, model]) => (
+                  <option key={name} value={name}>{model}</option>
+                ))}
               </select>
             </div>
           )}
@@ -414,8 +424,9 @@ function App() {
               <div>
                 <h2>Picked for you</h2>
                 <p>
-                  Three books chosen from different angles — a crowd favorite, a deeper literary
+                  Books chosen from different angles — a crowd favorite, a deeper literary
                   pick, and one with a character you'll recognize.
+                  {answeredBy && ` Recommended by ${answeredBy}.`}
                 </p>
               </div>
             </div>

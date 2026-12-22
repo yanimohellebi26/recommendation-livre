@@ -53,7 +53,7 @@ class RecommendationRequest(BaseModel):
     title: str = Field(..., min_length=1, max_length=200)
     feeling: str = Field(..., min_length=1, max_length=500)
     mode: Literal["flash", "deep"] = "flash"
-    provider: Literal["auto", "gemini", "openai"] = "gemini"
+    provider: Literal["auto", "gemini", "openai"] = "auto"
 
 
 class ImageRecommendationRequest(BaseModel):
@@ -61,18 +61,21 @@ class ImageRecommendationRequest(BaseModel):
     mime_type: Literal["image/jpeg", "image/png", "image/webp"] = "image/jpeg"
     feeling: str = Field(..., min_length=1, max_length=500)
     mode: Literal["flash", "deep"] = "flash"
-    provider: Literal["auto", "gemini", "openai"] = "gemini"
+    provider: Literal["auto", "gemini", "openai"] = "auto"
 
 
 async def _build_books_payload(recommendation_result: dict) -> dict:
-    suggested_titles = recommendation_result.get("books_titles", {})
-    llm_books = recommendation_result.get("books_data", {})
+    """Add Open Library's cover and metadata to each pick.
+
+    ``verified`` tells the reader whether Open Library knows the book: when it does not
+    (or cannot be reached), everything on the card comes from the model.
+    """
+    llm_books = recommendation_result["books_data"]
 
     # Fetch all 3 Open Library lookups in parallel; the LLM's author disambiguates the title.
     async def _lookup(cat: str):
-        title = suggested_titles.get(cat)
-        author = (llm_books.get(cat) or {}).get("author")
-        return await get_book_info(title, author) if title else None
+        book = llm_books.get(cat)
+        return await get_book_info(book["title"], book.get("author")) if book else None
 
     ol_results = await asyncio.gather(
         *[_lookup(cat) for cat in CATEGORIES],
@@ -95,7 +98,7 @@ async def _build_books_payload(recommendation_result: dict) -> dict:
                 ol_info["description"] = llm_book.get("description") or ol_info.get("description")
             if ol_info.get("author") in (None, "", "Unknown author"):
                 ol_info["author"] = llm_book.get("author") or ol_info.get("author")
-            books_data[category] = ol_info
+            books_data[category] = {**ol_info, "verified": True}
         elif llm_book and llm_book.get("title"):
             books_data[category] = {
                 "title": llm_book.get("title", "Unknown"),
@@ -103,6 +106,7 @@ async def _build_books_payload(recommendation_result: dict) -> dict:
                 "year": llm_book.get("year") or "Unknown year",
                 "description": llm_book.get("description") or "No description available.",
                 "cover_url": None,
+                "verified": False,
             }
         else:
             books_data[category] = None
@@ -142,7 +146,8 @@ async def chatbot_endpoint(body: RecommendationRequest):
     return {
         "reply": recommendation_result["reply"],
         "books": books_data,
-        "insights": recommendation_result.get("insights", {}),
+        "insights": recommendation_result["insights"],
+        "model": recommendation_result["model"],
     }
 
 
@@ -187,5 +192,6 @@ async def chatbot_from_image(body: ImageRecommendationRequest):
         "detected_title": title,
         "reply": recommendation_result["reply"],
         "books": books_data,
-        "insights": recommendation_result.get("insights", {}),
+        "insights": recommendation_result["insights"],
+        "model": recommendation_result["model"],
     }
