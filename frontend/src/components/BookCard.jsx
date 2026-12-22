@@ -22,7 +22,7 @@ function BookCard({ book, label, tone = "warm", insight, index = 0 }) {
     return (
       <article className="book-card book-card--empty">
         <BookOpen size={32} strokeWidth={1.2} />
-        <p>Waiting for this shelf to fill...</p>
+        <p>{label ? `No ${label.toLowerCase()} found this time.` : "No book found this time."}</p>
       </article>
     );
   }
@@ -58,6 +58,11 @@ function BookCard({ book, label, tone = "warm", insight, index = 0 }) {
         <p className="book-card__meta">
           {book.author || "Unknown author"} &middot; {book.year || "Unknown year"}
         </p>
+        {book.verified === false && (
+          <p className="book-card__unverified">
+            Not verified on Open Library: these details come from the model.
+          </p>
+        )}
         <p className={isOverlay ? "book-card__description book-card__description--full" : "book-card__description"}>
           {description}
         </p>

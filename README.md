@@ -8,13 +8,18 @@
 
 **A conversational book recommender that matches how a book made you feel, not just its genre.**
 Name a book that stayed with you, say what moved you about it, and BookBot answers with three
-real books seen from three angles: a popular pick, a deeper literary pick, and one whose
-main character mirrors the one you loved. Each comes with its cover and metadata from
-Open Library and a short explanation of why it matches.
+books seen from three angles: a popular pick, a deeper literary pick, and one whose main
+character mirrors the one you loved. Each comes with a short explanation of why it matches
+and, when Open Library knows it, its cover and metadata; otherwise the card says it is not
+verified.
 
 **Live demo:** <https://recommendation-livre.vercel.app>. Nothing to install. The API runs
 on a free tier that sleeps when idle, so the first request after a pause can take up to a
 minute; the page starts waking it up as soon as it loads.
+
+**Which model answers?** The code tries Gemini 3.5 Flash first, then OpenAI. The public demo has
+no Gemini key yet, so it currently runs on `gpt-4o-mini`. Each answer names its model, and
+[`/health`](https://recommendation-livre.onrender.com/health) lists the engines available.
 
 ![BookBot: a two-step conversation followed by three recommendation cards](docs/screenshot.webp)
 
@@ -30,36 +35,40 @@ flowchart LR
     U([Reader]) -->|title + feeling| FE["React app<br/>Vercel"]
     FE -->|POST /chatbot/| API["FastAPI<br/>Render"]
     API -->|"① search the source title"| OL1[("Open Library")]
-    API -->|"② prompt + reference metadata, JSON output"| LLM{{"Gemini 2.5 Flash / Pro<br/>fallback: OpenAI gpt-4o-mini"}}
-    LLM --> N["③ normalise<br/>drop the source book and duplicates<br/>fill gaps"]
+    API -->|"② prompt + source record, JSON output"| LLM{{"Gemini 3.5 Flash<br/>fallback: OpenAI gpt-4o-mini"}}
+    LLM --> N["③ check<br/>drop the source book and duplicates"]
+    N -.->|"empty slot: ask once more"| LLM
     N -->|"④ three lookups in parallel"| OL2[("Open Library<br/>covers, metadata")]
     OL2 -->|reply + 3 books + insights| FE
 ```
 
-1. **Grounding.** The backend searches Open Library for the book the reader named and passes
-   up to ten matching records (title, author, year, subjects) to the model as reference
-   metadata, so it can check titles and authors instead of recalling them.
+1. **Source record.** The backend looks up the book the reader named on Open Library and gives
+   the model its title, author, year and useful subjects (shelf marks and tags such as
+   `nyt:...` are filtered out). Records are grouped by author and ranked by readers; if no
+   author clearly dominates, nothing is sent, because the wrong namesake misleads the model
+   more than no record. This describes the source book only: it does not check the
+   recommendations, which happens in step 4.
 2. **Structured generation.** The model must answer in JSON (`response_mime_type` for Gemini,
    `json_object` for OpenAI) following a fixed schema: a short reply, one book per category
    (`popular`, `deep`, `character`) and, for each, a hook, why it matches, a reading mood and a
-   confidence score. *Quick* mode uses Gemini 2.5 Flash, *Deep* mode Gemini 2.5 Pro with a
-   prompt asking for a four-axis analysis (themes, style, character arc, emotional impact).
-3. **Normalisation in code.** The answer is cleaned before it reaches the UI: the source book
-   and its editions are removed (accent- and case-insensitive title comparison), duplicates
-   across categories are dropped, empty slots are filled from the Open Library results, and
-   malformed fields get safe defaults.
-4. **Enrichment.** The three picks are looked up on Open Library in parallel, by title and by
+   confidence score. *Quick* and *Deep* use the same Gemini model; *Deep* lets it reason
+   longer and asks for a four-axis analysis (themes, style, character arc, emotional impact).
+3. **Checks in code.** The source book is removed in all its forms (editions, "1984
+   (adaptation)", study guides), and so are duplicates. If a slot is empty, the model is asked
+   once more for that slot; if it fails again, the slot stays empty. Nothing is filled in on
+   the model's behalf: no default score, no stock sentence.
+4. **Verification and enrichment.** The three picks are looked up on Open Library in parallel, by title and by
    the author the model gave, for the cover, author, first publication year and description.
    Among exact title matches, the record with a cover and the most editions wins, so a
    graphic novel or a study guide does not stand in for the book itself. If a lookup fails or
-   only finds books by other authors, the card falls back to the model's metadata, without a
-   cover.
+   only finds books by other authors, the card shows the model's metadata, without a cover,
+   marked "Not verified on Open Library".
 
 Other choices worth noting:
 
 - **Provider fallback.** Gemini is tried first; if it is unavailable (missing key, quota,
-  timeout) the request goes to OpenAI. OpenAI can also be chosen directly from the settings
-  menu.
+  timeout) the request goes to OpenAI, if a key is set. The answer names the model that wrote
+  it, and the settings menu only lists engines the API can use.
 - **Prompt-injection hygiene.** User input is wrapped in tags and the system prompt tells the
   model to ignore instructions found inside it; inputs are length-limited by Pydantic.
 - **Public-demo protection.** Every recommendation is a paid LLM call, so the recommendation
@@ -75,11 +84,11 @@ Other choices worth noting:
 
 | Method | Path | Body | Returns |
 |---|---|---|---|
-| `GET` | `/health` | — | `{"status": "ok", "providers": {"gemini": bool, "openai": bool}}` (configured or not, keys never exposed) |
-| `POST` | `/chatbot/` | `{"title", "feeling", "mode": "flash"\|"deep", "provider": "gemini"\|"auto"\|"openai"}` | `{"reply", "books": {popular, deep, character}, "insights": {...}}` |
+| `GET` | `/health` | — | `{"status", "providers": {"gemini": bool, "openai": bool}, "models": {provider: name}, "client_ip_from"}` (keys never exposed) |
+| `POST` | `/chatbot/` | `{"title", "feeling", "mode": "flash"\|"deep", "provider": "auto"\|"gemini"\|"openai"}` | `{"reply", "books": {popular, deep, character}, "insights": {...}, "model"}`; each book has `verified`, an empty slot is `null` |
 | `POST` | `/chatbot/from-image` | `{"image_base64", "mime_type", "feeling", "mode", "provider"}` | same as above plus `detected_title` |
 
-Errors: `400` invalid image payload, `422` invalid input or unreadable cover, `429` too many requests, `502` the model returned invalid JSON,
+Errors: `400` invalid image payload, `422` invalid input or unreadable cover, `429` too many requests, `502` the model returned invalid JSON or no usable book,
 `503` no LLM provider available.
 
 ## Run it locally
@@ -91,7 +100,7 @@ Requirements: Python 3.10+, Node 18+ (CI uses 22), and a Gemini or OpenAI API ke
 cd backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env        # set GEMINI_API_KEY and/or OPENAI_API_KEY
+cp .env.example .env        # set VERTEX_API_KEY, GEMINI_API_KEY or OPENAI_API_KEY
 uvicorn main:app --reload --port 8000
 ```
 
@@ -109,11 +118,12 @@ Without any API key the backend still starts, but `/chatbot/` answers `503`.
 
 | Variable | Default | Role |
 |---|---|---|
-| `GEMINI_API_KEY` | — | Gemini key (primary provider) |
-| `OPENAI_API_KEY` | — | OpenAI key (fallback provider) |
-| `GEMINI_FLASH_MODEL` / `GEMINI_DEEP_MODEL` | `gemini-2.5-flash` / `gemini-2.5-pro` | models for *Quick* and *Deep* modes |
+| `VERTEX_API_KEY` | — | Gemini through Vertex AI (express-mode key), tried first |
+| `GEMINI_API_KEY` | — | Gemini through Google AI Studio, used when there is no Vertex key |
+| `GEMINI_MODEL` | `gemini-3.5-flash` | Gemini model, for both modes |
+| `OPENAI_API_KEY` | — | OpenAI key (optional fallback) |
 | `OPENAI_MODEL` | `gpt-4o-mini` | OpenAI model |
-| `DEFAULT_LLM_PROVIDER` | `gemini` | provider used when the request does not specify one |
+| `DEFAULT_LLM_PROVIDER` | `auto` | provider used when the request does not specify one |
 | `LLM_TIMEOUT_SECONDS` | `30` | timeout of each LLM call |
 | `RATE_LIMIT_PER_MINUTE` | `10` | recommendation requests per client per minute, `0` disables |
 | `DAILY_LIMIT` | `200` | recommendation requests per 24 hours for all clients together, **per instance**, `0` disables |
@@ -144,9 +154,12 @@ pushes to `main` and on pull requests.
 backend/
   main.py                  FastAPI app, CORS, /health
   routes/chatbot.py        recommendation routes, Open Library enrichment, rate limit
-  services/gpt.py          prompts, Gemini/OpenAI calls, JSON normalisation
-  services/openlibrary.py  Open Library search + work details, with retries
+  services/gpt.py          prompts, Gemini/OpenAI calls, checks and second request
+  services/titles.py       title comparison (editions, adaptations, study guides)
+  services/openlibrary.py  Open Library source record, search and work details
   services/rate_limit.py   in-memory sliding-window limiter
+  api/index.py             the same API as a Vercel Python function
+  evaluation/              50-book evaluation: script, inputs and saved results
   tests/                   pytest suite
 frontend/
   src/App.jsx              conversation flow (title -> feeling -> results)
@@ -155,8 +168,8 @@ frontend/
 
 ## Limitations
 
-- Recommendations come from a language model. The prompt forbids invented titles and Open
-  Library is used to check them, but a pick can still be a loose match.
+- Recommendations come from a language model. Open Library tells whether a book exists, not
+  whether it is a good match.
 - Years come from Open Library's record and can be wrong, especially for translations that
   Open Library files under their original title (in the screenshot above, the year shown for
   *The Nightingale* is Open Library's, not the 2015 novel's).

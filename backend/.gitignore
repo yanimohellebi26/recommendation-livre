@@ -21,3 +21,6 @@ venv/
 
 # Pytest
 .pytest_cache/
+.vercel
+.env*
+!.env.example
