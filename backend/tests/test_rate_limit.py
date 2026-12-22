@@ -41,13 +41,20 @@ def test_zero_disables_the_limit():
 
 
 @pytest.mark.parametrize(
-    ("forwarded_for", "remote_host", "expected"),
+    ("env", "headers", "remote_host", "expected"),
     [
-        ("203.0.113.7, 10.0.0.1", "10.0.0.2", "203.0.113.7"),
-        (" 203.0.113.7 ", None, "203.0.113.7"),
-        (None, "198.51.100.4", "198.51.100.4"),
-        ("", None, "unknown"),
+        ({}, {"x-forwarded-for": "203.0.113.7", "x-real-ip": "203.0.113.8"}, "10.0.0.1", "10.0.0.1"),
+        ({"RENDER": "true"}, {"cf-connecting-ip": "198.51.100.4", "x-forwarded-for": "203.0.113.7"}, "10.0.0.1", "198.51.100.4"),
+        ({"RENDER": "true"}, {"x-forwarded-for": "203.0.113.7"}, "10.0.0.1", "10.0.0.1"),
+        ({"VERCEL": "1"}, {"x-real-ip": "198.51.100.5", "cf-connecting-ip": "203.0.113.7"}, "10.0.0.1", "198.51.100.5"),
+        ({"TRUSTED_IP_HEADER": "Fly-Client-IP"}, {"fly-client-ip": "198.51.100.6"}, "10.0.0.1", "198.51.100.6"),
+        ({}, {}, None, "unknown"),
     ],
 )
-def test_client_key(forwarded_for, remote_host, expected):
-    assert client_key(forwarded_for, remote_host) == expected
+def test_client_key_only_reads_the_header_the_host_guarantees(monkeypatch, env, headers, remote_host, expected):
+    for name in ("RENDER", "VERCEL", "TRUSTED_IP_HEADER"):
+        monkeypatch.delenv(name, raising=False)
+    for name, value in env.items():
+        monkeypatch.setenv(name, value)
+
+    assert client_key(headers, remote_host) == expected

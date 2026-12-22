@@ -1,13 +1,13 @@
-"""Per-client sliding-window rate limiter, kept in process memory.
+"""Sliding-window rate limiter, kept in process memory.
 
 Best-effort protection for the public demo (the LLM calls are paid): the state
-resets when the process restarts and is not shared between workers.
+resets when the process restarts and is not shared between instances.
 """
 
 import os
 import time
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from threading import Lock
 
 _SWEEP_THRESHOLD = 10_000
@@ -65,13 +65,33 @@ class RateLimiter:
             del self._hits[key]
 
 
-def client_key(forwarded_for: str | None, remote_host: str | None) -> str:
-    """Identify the caller: first X-Forwarded-For entry (set by the hosting proxy), else the socket peer."""
-    if forwarded_for:
-        first = forwarded_for.split(",")[0].strip()
-        if first:
-            return first
-    return remote_host or "unknown"
+def trusted_ip_header() -> str | None:
+    """Name of the header in which the current host writes the caller's address, if any.
+
+    X-Forwarded-For is never read: a caller can pre-fill it, and which entry is genuine
+    depends on how many proxies the host puts in front of the app. Both hosts below
+    overwrite (or refuse) the header if the caller sends it:
+
+    - Render (sets ``RENDER``) sits behind Cloudflare, which sets ``CF-Connecting-IP``;
+    - Vercel (sets ``VERCEL``) sets ``X-Real-IP``.
+
+    ``TRUSTED_IP_HEADER`` overrides the detection for another host.
+    """
+    override = os.getenv("TRUSTED_IP_HEADER", "").strip().lower()
+    if override:
+        return override
+    if os.getenv("VERCEL"):
+        return "x-real-ip"
+    if os.getenv("RENDER"):
+        return "cf-connecting-ip"
+    return None
+
+
+def client_key(headers: Mapping[str, str], remote_host: str | None) -> str:
+    """Identify the caller by the host's trusted header, else by the socket peer."""
+    header = trusted_ip_header()
+    address = headers.get(header, "").strip() if header else ""
+    return address or remote_host or "unknown"
 
 
 def env_int(name: str, default: int) -> int:

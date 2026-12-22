@@ -20,18 +20,28 @@ CATEGORIES = ("popular", "deep", "character")
 
 # Each recommendation triggers a paid LLM call: cap requests per client (0 disables).
 recommendation_limiter = RateLimiter(max_requests=env_int("RATE_LIMIT_PER_MINUTE", 10), window_seconds=60)
+# ... and across all clients over 24 hours, so many addresses together cannot run up the bill.
+daily_limiter = RateLimiter(max_requests=env_int("DAILY_LIMIT", 200), window_seconds=24 * 3600)
 
 
 async def enforce_rate_limit(request: Request) -> None:
-    key = client_key(
-        request.headers.get("x-forwarded-for"),
-        request.client.host if request.client else None,
-    )
+    key = client_key(request.headers, request.client.host if request.client else None)
     retry_after = recommendation_limiter.hit(key)
     if retry_after is not None:
         raise HTTPException(
             status_code=429,
             detail="Too many requests. Please wait a moment and try again.",
+            headers={"Retry-After": str(int(retry_after) + 1)},
+        )
+
+
+def spend_daily_budget() -> None:
+    """Count one valid request against the shared daily cap; called just before the LLM."""
+    retry_after = daily_limiter.hit("all")
+    if retry_after is not None:
+        raise HTTPException(
+            status_code=429,
+            detail="This free demo has reached its daily limit of recommendations. Please come back tomorrow.",
             headers={"Retry-After": str(int(retry_after) + 1)},
         )
 
@@ -101,7 +111,7 @@ async def _build_books_payload(recommendation_result: dict) -> dict:
 
 @router.post("/")
 async def chatbot_endpoint(body: RecommendationRequest):
-    # 🧠 Génération de recommandations avec GPT
+    spend_daily_budget()
     try:
         recommendation_result = await generate_recommendation(
             body.title,
@@ -138,6 +148,7 @@ async def chatbot_endpoint(body: RecommendationRequest):
 
 @router.post("/from-image")
 async def chatbot_from_image(body: ImageRecommendationRequest):
+    spend_daily_budget()
     try:
         title = await extract_title_from_image(
             image_base64=body.image_base64,

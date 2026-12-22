@@ -63,7 +63,10 @@ Other choices worth noting:
 - **Prompt-injection hygiene.** User input is wrapped in tags and the system prompt tells the
   model to ignore instructions found inside it; inputs are length-limited by Pydantic.
 - **Public-demo protection.** Every recommendation is a paid LLM call, so the recommendation
-  routes are rate-limited per client (10 requests per minute by default, HTTP 429 beyond).
+  routes are limited to 10 requests per minute per client and 200 per 24 hours for all
+  clients together (HTTP 429 beyond). The client is identified by the address header its
+  host guarantees (`CF-Connecting-IP` on Render, `X-Real-IP` on Vercel), never by
+  `X-Forwarded-For`, which a caller can forge. Both counters are per instance.
 - **Cover-photo entry point.** `POST /chatbot/from-image` reads the title from a photo of a
   cover (Gemini or OpenAI vision) and then runs the same pipeline. The current UI does not
   expose it yet.
@@ -113,6 +116,8 @@ Without any API key the backend still starts, but `/chatbot/` answers `503`.
 | `DEFAULT_LLM_PROVIDER` | `gemini` | provider used when the request does not specify one |
 | `LLM_TIMEOUT_SECONDS` | `30` | timeout of each LLM call |
 | `RATE_LIMIT_PER_MINUTE` | `10` | recommendation requests per client per minute, `0` disables |
+| `DAILY_LIMIT` | `200` | recommendation requests per 24 hours for all clients together, **per instance**, `0` disables |
+| `TRUSTED_IP_HEADER` | detected on Render and Vercel | header holding the caller's address on another host; without it, the socket address is used |
 
 The frontend reads `VITE_API_URL` and `VITE_DEFAULT_PROVIDER` (see `frontend/.env.example`).
 
@@ -156,8 +161,9 @@ frontend/
   Open Library files under their original title (in the screenshot above, the year shown for
   *The Nightingale* is Open Library's, not the 2015 novel's).
 - The "% match" is the model's own estimate, not a measured accuracy.
-- The rate limit lives in process memory: it resets on restart and is not shared between
-  instances.
+- The rate limits, including the daily cap, live in process memory: they reset on restart and
+  each instance counts its own requests, so the real ceiling is the cap times the number of
+  instances. A hard spending limit has to be set with the LLM provider.
 - No accounts or history: each search is independent. The product roadmap (in French) is in
   [`PLAN.md`](PLAN.md).
 

@@ -40,7 +40,8 @@ function getErrorMessage(error) {
   }
   const status = error.response.status;
   if (status === 429) {
-    return "That's a lot of requests in a short time. Please wait a minute, then try again.";
+    // The API says whether it is the per-minute limit or the demo's daily one.
+    return error.response.data?.detail || "Too many requests. Please wait a minute, then try again.";
   }
   if (status === 503) {
     return "The recommendation service is temporarily unavailable. Please try again in a moment.";
