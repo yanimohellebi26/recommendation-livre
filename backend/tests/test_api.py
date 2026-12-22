@@ -44,9 +44,14 @@ def api(monkeypatch):
 
     monkeypatch.setattr(chatbot, "generate_recommendation", fake_generate)
     monkeypatch.setattr(chatbot, "get_book_info", fake_book_info)
-    chatbot.recommendation_limiter.reset()
+    for name in ("RENDER", "VERCEL", "TRUSTED_IP_HEADER"):
+        monkeypatch.delenv(name, raising=False)
+    limiters = (chatbot.recommendation_limiter, chatbot.daily_limiter)
+    for limiter in limiters:
+        limiter.reset()
     yield testclient.TestClient(main.app), chatbot
-    chatbot.recommendation_limiter.reset()
+    for limiter in limiters:
+        limiter.reset()
 
 
 def _ask(client, **headers):
@@ -105,14 +110,30 @@ def test_provider_outage_maps_to_503(api, monkeypatch):
     assert _ask(client).status_code == 503
 
 
-def test_rate_limit_returns_429_per_client(api, monkeypatch):
+def test_forged_forwarded_for_does_not_bypass_the_limit(api, monkeypatch):
     client, chatbot = api
-    monkeypatch.setattr(chatbot.recommendation_limiter, "max_requests", 2)
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.setattr(chatbot.recommendation_limiter, "max_requests", 10)
 
-    assert _ask(client, **{"X-Forwarded-For": "203.0.113.7"}).status_code == 200
-    assert _ask(client, **{"X-Forwarded-For": "203.0.113.7"}).status_code == 200
-    blocked = _ask(client, **{"X-Forwarded-For": "203.0.113.7"})
-    assert blocked.status_code == 429
-    assert int(blocked.headers["Retry-After"]) >= 1
+    def ask(i, address):
+        return _ask(client, **{"X-Forwarded-For": f"203.0.113.{i}", "CF-Connecting-IP": address})
 
-    assert _ask(client, **{"X-Forwarded-For": "198.51.100.4"}).status_code == 200
+    answers = [ask(i, "198.51.100.4") for i in range(11)]
+
+    assert [answer.status_code for answer in answers] == [200] * 10 + [429]
+    assert int(answers[-1].headers["Retry-After"]) >= 1
+    # Another real address has its own quota.
+    assert ask(1, "198.51.100.5").status_code == 200
+
+
+def test_daily_cap_is_shared_by_all_clients(api, monkeypatch):
+    client, chatbot = api
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.setattr(chatbot.daily_limiter, "max_requests", 3)
+
+    # An invalid request never reaches the LLM, so it does not count.
+    assert client.post("/chatbot/", json={}).status_code == 422
+    answers = [_ask(client, **{"CF-Connecting-IP": f"198.51.100.{i}"}) for i in range(4)]
+
+    assert [answer.status_code for answer in answers] == [200, 200, 200, 429]
+    assert "daily limit" in answers[-1].json()["detail"]

@@ -1,8 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes.chatbot import router as chatbot_router
 from services.gpt import provider_status
+from services.rate_limit import trusted_ip_header
 
 app = FastAPI(title="BookBot API")
 
@@ -27,9 +28,15 @@ def read_root():
 
 
 @app.get("/health")
-def health():
+def health(request: Request):
     """Liveness probe; also used by the frontend to wake the server up."""
-    return {"status": "ok", "providers": provider_status()}
+    header = trusted_ip_header()
+    return {
+        "status": "ok",
+        "providers": provider_status(),
+        # What identifies callers for the rate limit, so it can be checked on the real host.
+        "client_ip_from": header if header and request.headers.get(header) else "socket",
+    }
 
 
 app.include_router(chatbot_router, prefix="/chatbot")
