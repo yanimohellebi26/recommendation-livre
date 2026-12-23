@@ -35,6 +35,7 @@ pnpm-debug.log*
 .render/
 
 # Journaux, bases locales, fichiers temporaires
+.travail/
 *.log
 *.db
 *.sqlite3

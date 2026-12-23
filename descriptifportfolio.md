@@ -1,22 +1,22 @@
 # BookBot — AI Book Recommendation Chatbot
 
 ## Tagline
-Chat-based AI that recommends books based on your emotional response to your last read.
+AI that recommends books based on your emotional response to your last read.
 
 ## Description
-A conversational book recommendation engine where you share the title of a book you loved and how it made you feel, then receive 3 curated suggestions: one popular pick, one deep cut, and one character-driven gem. Powered by OpenAI with metadata enrichment from the Open Library API. Deployed with React on Vercel and FastAPI on Render.
+Finish the sentence "I loved ___ because ___" and get three books: a popular one, a more literary one, and one with a similar main character. Gemini 3.5 Flash picks them, Open Library provides covers and dates. React and FastAPI, both on Vercel.
 
 ## Motivation
 Generic genre-based recommendations miss what makes a book resonate. This approach matches emotional and thematic dimensions — not just categories.
 
 ## Tech Stack
-- **Frontend**: React 19, Vite 6, Axios, Lucide React
+- **Frontend**: React 19, Vite 6, Axios
 - **Backend**: Python 3, FastAPI, Google Gemini, OpenAI
 - **APIs**: Open Library API (covers, metadata)
 - **DevOps**: Vercel (frontend), Vercel Python function (backend)
 
 ## Key Features
-- 2-step conversational flow: title → feeling → 3 personalized recommendations
+- One sentence to finish, then three books on a shelf, bound in the colour of their real cover
 - Structured JSON output from Gemini 3.5 Flash (OpenAI gpt-4o-mini as fallback), normalised in code
 - Open Library API for real cover images and author metadata
 - CORS-configured FastAPI with async LLM calls, per-client rate limiting
@@ -27,7 +27,7 @@ Generic genre-based recommendations miss what makes a book resonate. This approa
 - LLM prompt engineering for structured output
 - Third-party API integration
 - Cloud deployment (Vercel)
-- Conversational UI/UX design
+- Interface design
 
 ## Category
 `Web App` · `AI` · `Full-Stack`

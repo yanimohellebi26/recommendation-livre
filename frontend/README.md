@@ -1,12 +1,13 @@
 # BookBot frontend
 
-React 19 + Vite 6 single-page app: the two-step conversation (book title, then feeling) and
-the three recommendation cards. See the [root README](../README.md) for the full project.
+React 19 + Vite 6 single-page app: a loan card to fill in ("I loved ___ because ___") and
+a library shelf where the three books arrive. See the [root README](../README.md) for the full project.
 
 ```bash
 npm ci
 npm run dev      # http://localhost:5173, calls http://127.0.0.1:8000 by default
 npm run lint
+npm test
 npm run build
 ```
 

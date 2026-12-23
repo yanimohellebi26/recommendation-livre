@@ -1,0 +1,167 @@
+[
+  {
+    "title": "The Night Circus",
+    "feeling": "it felt like walking through a dream, and the romance took its time",
+    "recordedAt": "2026-12-23",
+    "answer": {
+      "reply": "If you loved the feeling of stepping into a twilight world where magic is quiet and love takes its time to bloom, these books will capture your imagination in the very same way. Each one offers a gorgeous, dreamlike landscape where the romance is woven slowly into the very fabric of the world.",
+      "books": {
+        "popular": {
+          "title": "Strange the Dreamer",
+          "author": "Laini Taylor",
+          "year": 2016,
+          "description": "The dream chooses the dreamer, not the other way around–and Lazlo Strange, war orphan and junior librarian, has always feared that his dream chose poorly. Since he was five years old, he’s been obsessed with the mythic lost city of Weep, but it would take someone braver than he to cross half the world in search of it. Then a stunning opportunity presents itself, in the form of a hero called the Godslayer and a band of legendary warriors, and he has to seize his chance or lose his dream forever.\r\n\r\nWhat happened in Weep two hundred years ago to cut it off from the rest of the world? And who is the blue-skinned goddess who appears in Lazlo’s dreams?\r\n\r\nIn this sweeping and breathtaking novel by National Book Award finalist Laini Taylor, author of the New York Times bestselling Daughter of Smoke & Bone trilogy, the shadow of the past is as real as the ghosts who haunt the citadel of murdered gods. Fall into a mythical world of dread and wonder, moths and nightmares, love and carnage.\r\n\r\nThe answers await in Weep.\r\n([source][1])\r\n\r\n\r\n  [1]: https://www.lbyr.com/titles/laini-taylor/strange-the-dreamer/9780316341646/",
+          "cover_url": "https://covers.openlibrary.org/b/id/8597976-L.jpg",
+          "verified": true
+        },
+        "deep": {
+          "title": "The Ten Thousand Doors of January",
+          "author": "Alix E. Harrow",
+          "year": 2019,
+          "description": "In a sprawling mansion filled with peculiar treasures, January Scaller is a curiosity herself. As the ward of the wealthy Mr. Locke, she feels little different from the artifacts that decorate the halls: carefully maintained, largely ignored, and utterly out of place.\r\n\r\nThe she finds a strange book. A book that carries the scent of other worlds, and tells a tale of secret doors, of love, adventure, and danger. Each page turn reveals impossible truths about the world, and January discovers a story increasingly entwined with her own.\r\n\r\nThis description comes from the publisher.",
+          "cover_url": "https://covers.openlibrary.org/b/id/8753949-L.jpg",
+          "verified": true
+        },
+        "character": {
+          "title": "The Invisible Life of Addie LaRue",
+          "author": "V. E. Schwab",
+          "year": 2015,
+          "description": "France, 1714: in a moment of desperation, a young woman makes a Faustian bargain to live forever and is cursed to be forgotten by everyone she meets.\r\n\r\nThus begins the extraordinary life of Addie LaRue, and a dazzling adventure that will play out across centuries and continents, across history and art, as a young woman learns how far she will go to leave her mark on the world.\r\n\r\nBut everything changes when, after nearly 300 years, Addie stumbles across a young man in a hidden bookstore and he remembers her name.",
+          "cover_url": "https://covers.openlibrary.org/b/id/10092261-L.jpg",
+          "verified": true
+        }
+      },
+      "insights": {
+        "popular": {
+          "hook": "Step into a mythic city of gold and blue dust, where dreams are a currency and love is the ultimate act of rebellion.",
+          "why_match": "Like 'The Night Circus', it features a lush, poetic prose style and a romance born literally in the realm of dreams.",
+          "reading_mood": "Wrapped in a soft blanket on a windy, star-lit evening.",
+          "confidence": 90
+        },
+        "deep": {
+          "hook": "A beautiful, sprawling love letter to the magic of storytelling and the doors we open to find ourselves.",
+          "why_match": "The romance is patient and poignant, woven through a narrative that feels like a bittersweet, slow-moving dream.",
+          "reading_mood": "A rainy afternoon in a room filled with old books and the scent of paper.",
+          "confidence": 85
+        },
+        "character": {
+          "hook": "A girl cursed to be forgotten, and the boy who finally remembers her.",
+          "why_match": "The romance is the ultimate slow-burn, developing across centuries of solitude, matching the longing and patience found in Celia and Marco's connection.",
+          "reading_mood": "Late at night by the warm, dim glow of a single lamp.",
+          "confidence": 95
+        }
+      },
+      "model": "gemini-3.5-flash"
+    }
+  },
+  {
+    "title": "Never Let Me Go",
+    "feeling": "nobody in it tries to escape, and that quiet sadness stayed with me for weeks",
+    "recordedAt": "2026-12-23",
+    "answer": {
+      "reply": "The haunting power of 'Never Let Me Go' lies in how gently the characters accept their tragic destinies. If that quiet, lingering sadness resonated with you, these three books capture that exact same atmosphere of gentle surrender and profound melancholy.",
+      "books": {
+        "popular": {
+          "title": "On the Beach",
+          "author": "Nevil Shute",
+          "year": 1936,
+          "description": "A novel about the survivors of an atomic war, who face an inevitable end as radiation poisoning moves toward Australia from the North.",
+          "cover_url": "https://covers.openlibrary.org/b/id/997896-L.jpg",
+          "verified": true
+        },
+        "deep": {
+          "title": "The Memory Police",
+          "author": "Yōko Ogawa",
+          "year": 2020,
+          "description": "On an unnamed island off an unnamed coast, objects are disappearing: first hats, then ribbons, birds, roses—until things become much more serious. Most of the island's inhabitants are oblivious to these changes, while those few imbued with the power to recall the lost objects live in fear of the draconian Memory Police, who are committed to ensuring that what has disappeared remains forgotten.\r\n\r\nWhen a young woman who is struggling to maintain her career as a novelist discovers that her editor is in danger from the Memory Police, she concocts a plan to hide him beneath her floorboards. As fear and loss close in around them, they cling to her writing as the last way of preserving the past.\r\n\r\nA surreal, provocative fable about the power of memory and the trauma of loss.",
+          "cover_url": "https://covers.openlibrary.org/b/id/15223719-L.jpg",
+          "verified": true
+        },
+        "character": {
+          "title": "Stoner",
+          "author": "John Williams",
+          "year": 1965,
+          "description": "William Stoner is born at the end of the nineteenth century into a dirt-poor Missouri farming family. Sent to the state university to study agronomy, he instead falls in love with English literature and embraces a scholar’s life, so different from the hardscrabble existence he has known. And yet as the years pass, Stoner encounters a succession of disappointments: marriage into a “proper” family estranges him from his parents; his career is stymied; his wife and daughter turn coldly away from him; a transforming experience of new love ends under threat of scandal. Driven ever deeper within himself, Stoner rediscovers the stoic silence of his forebears and confronts an essential solitude.\r\n\r\nJohn Williams’s luminous and deeply moving novel is a work of quiet perfection. William Stoner emerges from it not only as an archetypal American, but as an unlikely existential hero, standing, like a figure in a painting by Edward Hopper, in stark relief against an unforgiving world.",
+          "cover_url": "https://covers.openlibrary.org/b/id/8310729-L.jpg",
+          "verified": true
+        }
+      },
+      "insights": {
+        "popular": {
+          "hook": "A devastatingly quiet look at how ordinary people choose to spend their final, ordinary days.",
+          "why_match": "Like Ishiguro's clones, Shute's characters face an inescapable end but choose quiet dignity and routine over futile rebellion.",
+          "reading_mood": "A gray, overcast afternoon with a warm cup of tea.",
+          "confidence": 92
+        },
+        "deep": {
+          "hook": "A haunting, Orwellian fable about loss, memory, and the gentle art of letting go.",
+          "why_match": "It perfectly mirrors the passive compliance found in 'Never Let Me Go,' exploring how humans can adapt to having their lives slowly hollowed out.",
+          "reading_mood": "Late night in a quiet room, wrapped in a heavy blanket.",
+          "confidence": 95
+        },
+        "character": {
+          "hook": "The most beautiful, heartbreaking novel you will ever read about an ordinary life.",
+          "why_match": "Stoner's inner life is defined by a melancholy acceptance of his circumstances, capturing that same 'quiet sadness' of a life lived without escape.",
+          "reading_mood": "A rainy Sunday evening in a cozy armchair.",
+          "confidence": 88
+        }
+      },
+      "model": "gemini-3.5-flash"
+    }
+  },
+  {
+    "title": "The Martian",
+    "feeling": "it stays funny under pressure and every problem gets solved step by step",
+    "recordedAt": "2026-12-23",
+    "answer": {
+      "reply": "There is something incredibly satisfying about watching a character face absolute disaster with nothing but their wits, a checklist, and a sense of humor. If you loved Mark Watney's resilient, step-by-step approach to survival on Mars, you will love these three books that balance high stakes with clever, methodical minds.",
+      "books": {
+        "popular": {
+          "title": "All Systems Red",
+          "author": "Martha Wells",
+          "year": 2017,
+          "description": "The series is about an artificial construct designed as a Security Unit, which manages to override its governor unit, thus enabling it to develop independence. It calls itself Murderbot, and likes to watch unrealistic soap operas. As it spends more time with some caring humans, it starts developing feelings that it does not care for.",
+          "cover_url": "https://covers.openlibrary.org/b/id/9157148-L.jpg",
+          "verified": true
+        },
+        "deep": {
+          "title": "The Andromeda Strain",
+          "author": "Michael Crichton",
+          "year": 1969,
+          "description": "The Andromeda Strain is a 1969 techno-thriller novel by Michael Crichton, his first novel under his own name and his sixth novel overall. It is written as a report documenting the efforts of a team of scientists investigating the outbreak of a deadly extraterrestrial microorganism in New Mexico. The Andromeda Strain appeared in the New York Times Best Seller list, establishing Michael Crichton as a genre writer.\r\n\r\n\r\n----------\r\nThis work also contained in:\r\n\r\n - [The Andromeda Strain / Terminal Man](https://openlibrary.org/works/OL46874W)\r\n - [The Great Train Robbery / The Andromeda Strain](https://openlibrary.org/works/OL24159635W)\r\n - [Rising Sun / The Andromeda Strain / Binary](https://openlibrary.org/works/OL23658811W)",
+          "cover_url": "https://covers.openlibrary.org/b/id/9330577-L.jpg",
+          "verified": true
+        },
+        "character": {
+          "title": "We Are Legion (We Are Bob)",
+          "author": "Dennis E. Taylor",
+          "year": "2016",
+          "description": "After dying in a sudden accident, Bob wakes up a century later to find his mind uploaded into a self-replicating space probe. Tasked with finding new habitable planets for humanity, Bob must deal with hostile aliens, unstable AI competitors, and physics-based engineering crises, solving every cosmic problem with geeky humor and trial-and-error logic.",
+          "cover_url": null,
+          "verified": false
+        }
+      },
+      "insights": {
+        "popular": {
+          "hook": "Meet Murderbot: a cynical, soap-opera-loving security unit who just wants to be left alone but keeps having to save stupid humans.",
+          "why_match": "It perfectly captures the 'highly competent but deeply sarcastic' vibe of solving survival problems under extreme pressure.",
+          "reading_mood": "A quick, action-packed evening read on a comfortable couch.",
+          "confidence": 95
+        },
+        "deep": {
+          "hook": "Four scientists, five levels of bio-containment, and a microscopic killer that defies terrestrial biology.",
+          "why_match": "This is the ultimate 'competence porn' novel, where every chapter is a logical step of scientific experimentation and puzzle-solving against a ticking clock.",
+          "reading_mood": "A rainy night with a desk lamp, fully focused on the procedural tension.",
+          "confidence": 85
+        },
+        "character": {
+          "hook": "One ordinary guy gets cloned into a fleet of interstellar probes, proving that the universe's greatest threat can be solved with enough engineering.",
+          "why_match": "Like Mark Watney, Bob is a pragmatic, funny, and deeply relatable nerd who treats massive cosmic crises as series of smaller, manageable math problems.",
+          "reading_mood": "A sunny afternoon with your favorite hot beverage and a notebook for scribbling ideas.",
+          "confidence": 98
+        }
+      },
+      "model": "gemini-3.5-flash"
+    }
+  }
+]
