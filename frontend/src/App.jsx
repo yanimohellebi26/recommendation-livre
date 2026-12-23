@@ -22,9 +22,9 @@ const API_URL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV
     ? "http://127.0.0.1:8000"
-    : "https://recommendation-livre.onrender.com");
+    : "https://bookbot-api.vercel.app");
 
-// The API runs on a free tier that sleeps when idle; a cold start can take about a minute.
+// Most answers take 5 to 15 seconds; past this delay, say that it is still working.
 const SLOW_HINT_DELAY_MS = 12000;
 
 const LOADING_MESSAGES = [
@@ -93,7 +93,7 @@ function App() {
     []
   );
 
-  // Wake the API up while the visitor is still typing, so the first recommendation is faster.
+  // Start the API while the visitor is still typing, and learn which engines it has.
   useEffect(() => {
     axios
       .get(`${API_URL}/health`, { timeout: 90000 })
@@ -275,7 +275,7 @@ function App() {
                 <p className="loading-message">{loadingMessage}</p>
                 {showSlowHint && (
                   <p className="loading-hint">
-                    The server may be waking up from sleep — the first request can take up to a minute.
+                    This one is taking longer than usual. BookBot is still working on it.
                   </p>
                 )}
                 <div className="typing-dots" aria-label="BookBot is thinking">
