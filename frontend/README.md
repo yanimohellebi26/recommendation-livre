@@ -13,5 +13,5 @@ npm run build
 Environment (`.env.local`, see `.env.example`):
 
 - `VITE_API_URL`: backend URL (defaults to `http://127.0.0.1:8000` in development and to the
-  Render deployment in production builds).
+  `bookbot-api` Vercel function in production builds).
 - `VITE_DEFAULT_PROVIDER`: engine selected by default (`gemini`, `auto` or `openai`).

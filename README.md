@@ -13,13 +13,12 @@ character mirrors the one you loved. Each comes with a short explanation of why 
 and, when Open Library knows it, its cover and metadata; otherwise the card says it is not
 verified.
 
-**Live demo:** <https://recommendation-livre.vercel.app>. Nothing to install. The API runs
-on a free tier that sleeps when idle, so the first request after a pause can take up to a
-minute; the page starts waking it up as soon as it loads.
+**Live demo:** <https://recommendation-livre.vercel.app>. Nothing to install. An
+answer usually takes 5 to 15 seconds.
 
-**Which model answers?** The code tries Gemini 3.5 Flash first, then OpenAI. The public demo has
-no Gemini key yet, so it currently runs on `gpt-4o-mini`. Each answer names its model, and
-[`/health`](https://recommendation-livre.onrender.com/health) lists the engines available.
+**Which model answers?** The public demo runs on Gemini 3.5 Flash. The code can fall back to
+OpenAI when a key is set; the demo has none. Each answer names its model, and
+[`/health`](https://bookbot-api.vercel.app/health) lists the engines available.
 
 ![BookBot: a two-step conversation followed by three recommendation cards](docs/screenshot.webp)
 
@@ -33,7 +32,7 @@ model.</sub>
 ```mermaid
 flowchart LR
     U([Reader]) -->|title + feeling| FE["React app<br/>Vercel"]
-    FE -->|POST /chatbot/| API["FastAPI<br/>Render"]
+    FE -->|POST /chatbot/| API["FastAPI<br/>Vercel function"]
     API -->|"① search the source title"| OL1[("Open Library")]
     API -->|"② prompt + source record, JSON output"| LLM{{"Gemini 3.5 Flash<br/>fallback: OpenAI gpt-4o-mini"}}
     LLM --> N["③ check<br/>drop the source book and duplicates"]
@@ -82,8 +81,8 @@ Other choices worth noting:
 
 ## Does the feeling really matter?
 
-Measured on 22 December 2026 with `gemini-3.5-flash` in *Quick* mode (**not** the
-`gpt-4o-mini` the public demo currently uses): 50 well-known books, two opposite feelings each,
+Measured on 22 December 2026 with `gemini-3.5-flash` in *Quick* mode, the
+model of the public demo: 50 well-known books, two opposite feelings each,
 every request sent twice, plus one request per book without any feeling. That is 250 answers
 and 750 recommended books.
 

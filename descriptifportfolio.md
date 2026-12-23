@@ -13,11 +13,11 @@ Generic genre-based recommendations miss what makes a book resonate. This approa
 - **Frontend**: React 19, Vite 6, Axios, Lucide React
 - **Backend**: Python 3, FastAPI, Google Gemini, OpenAI
 - **APIs**: Open Library API (covers, metadata)
-- **DevOps**: Vercel (frontend), Render (backend)
+- **DevOps**: Vercel (frontend), Vercel Python function (backend)
 
 ## Key Features
 - 2-step conversational flow: title → feeling → 3 personalized recommendations
-- Structured JSON output from Gemini 2.5 (OpenAI gpt-4o-mini as fallback), normalised in code
+- Structured JSON output from Gemini 3.5 Flash (OpenAI gpt-4o-mini as fallback), normalised in code
 - Open Library API for real cover images and author metadata
 - CORS-configured FastAPI with async LLM calls, per-client rate limiting
 - Fully deployed and accessible online
@@ -26,7 +26,7 @@ Generic genre-based recommendations miss what makes a book resonate. This approa
 - Full-stack development (React + FastAPI)
 - LLM prompt engineering for structured output
 - Third-party API integration
-- Cloud deployment (Vercel + Render)
+- Cloud deployment (Vercel)
 - Conversational UI/UX design
 
 ## Category
