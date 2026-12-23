@@ -6,8 +6,8 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
 
-**A conversational book recommender that matches how a book made you feel, not just its genre.**
-Name a book that stayed with you, say what moved you about it, and BookBot answers with three
+**A book recommender that starts from how a book made you feel, not just its genre.**
+Finish one sentence, "I loved ___ because ___", and BookBot answers with three
 books seen from three angles: a popular pick, a deeper literary pick, and one whose main
 character mirrors the one you loved. Each comes with a short explanation of why it matches
 and, when Open Library knows it, its cover and metadata; otherwise the card says it is not
@@ -20,10 +20,10 @@ answer usually takes 5 to 15 seconds.
 OpenAI when a key is set; the demo has none. Each answer names its model, and
 [`/health`](https://bookbot-api.vercel.app/health) lists the engines available.
 
-![BookBot: a two-step conversation followed by three recommendation cards](docs/screenshot.webp)
+![BookBot: three recommended books on a library shelf, one turned to show its cover, with the reason for each below](docs/screenshot.webp)
 
-<sub>Real output of the live demo (December 2026) for *The Night Circus* and "the dreamy,
-magical atmosphere and the slow-burning romance". Covers, authors, years and descriptions
+<sub>Real output of Gemini 3.5 Flash (23 December 2026) for "I loved *The Night Circus* because it
+felt like walking through a dream, and the romance took its time". Covers, authors, years and descriptions
 come from Open Library; the reply, the hooks and the match explanations are written by the
 model.</sub>
 
@@ -65,9 +65,15 @@ flowchart LR
 
 Other choices worth noting:
 
+- **The interface is a loan card and a shelf.** Each book arrives spine out, bound in the main
+  colour of its real cover (read in the browser from the Open Library image), and turns to its
+  cover when picked. The three reasons sit side by side under the shelf.
+- **Honest waiting and failing.** While the model works, the page lists what the API does without
+  pretending to track it. If the API is down or out of quota, it offers a real answer saved earlier,
+  shown with its date (`frontend/src/data/recorded.json`, made by `scripts/record-examples.mjs`).
 - **Provider fallback.** Gemini is tried first; if it is unavailable (missing key, quota,
   timeout) the request goes to OpenAI, if a key is set. The answer names the model that wrote
-  it, and the settings menu only lists engines the API can use.
+  it, and a model menu appears only when the API has more than one engine.
 - **Prompt-injection hygiene.** User input is wrapped in tags and the system prompt tells the
   model to ignore instructions found inside it; inputs are length-limited by Pydantic.
 - **Public-demo protection.** Every recommendation is a paid LLM call, so the recommendation
@@ -172,7 +178,7 @@ pytest                      # offline: the LLM and Open Library are stubbed
 ruff check .
 
 cd ../frontend
-npm run lint && npm run build
+npm run lint && npm test && npm run build
 ```
 
 The backend tests cover the recommendation core (normalisation, provider fallback, JSON
@@ -194,8 +200,11 @@ backend/
   evaluation/              50-book evaluation: script, inputs and saved results
   tests/                   pytest suite
 frontend/
-  src/App.jsx              conversation flow (title -> feeling -> results)
-  src/components/BookCard.jsx
+  src/App.jsx              the page: card, waiting, errors, results
+  src/components/          LoanCard (the sentence), DateStamp, Shelf (spines, covers, reasons)
+  src/lib/                 API client, call numbers, cover colours
+  src/data/                example sentences and their saved answers
+  tests/                   unit tests (node --test)
 ```
 
 ## Limitations
@@ -205,9 +214,10 @@ frontend/
 - "Not verified" does not mean invented: some translated books are only filed under their
   original title and are not found by their English one.
 - Years come from Open Library's record and can be wrong, especially for translations that
-  Open Library files under their original title (in the screenshot above, the year shown for
-  *The Nightingale* is Open Library's, not the 2015 novel's).
-- The "% match" is the model's own estimate, not a measured accuracy.
+  Open Library files under their original title (*The Invisible Life of Addie LaRue*, in the
+  screenshot above, came out in 2020).
+- The `confidence` in the API's answer is the model's own estimate, not a measured accuracy; the
+  interface does not show it.
 - The rate limits, including the daily cap, live in process memory: they reset on restart and
   each instance counts its own requests, so the real ceiling is the cap times the number of
   instances. A hard spending limit has to be set with the LLM provider.
