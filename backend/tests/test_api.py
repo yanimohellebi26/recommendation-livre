@@ -27,7 +27,7 @@ def api(monkeypatch):
     async def fake_generate(title, feeling, mode, provider):
         return LLM_RESULT
 
-    async def fake_book_info(title, author=None):
+    async def fake_book_info(title, author=None, model_year=None):
         if title == "The Martian":
             # The route passes the LLM's author along so Open Library can tell namesakes apart.
             assert author == "Andy Weir"

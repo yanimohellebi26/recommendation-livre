@@ -156,3 +156,22 @@ def test_a_namesake_by_another_author_is_not_returned(serve):
     serve(handler)
 
     assert asyncio.run(openlibrary.get_book_info("The Alchemist", "Paulo Coelho")) is None
+
+
+@pytest.mark.parametrize(
+    ("first", "editions", "model_year", "expected"),
+    [
+        (2015, [2015, 2020, 2021], "2020", 2020),  # Addie LaRue: one misdated edition
+        (1936, [1936, 1957, 1958], "1957", 1957),  # On the Beach
+        (2020, [2020], "1994", 1994),  # The Memory Police: the translation has its own record
+        (1965, [1965, 1973], "1965", 1965),
+        (1965, [1965, 1973], "1970", 1965),  # no edition carries the model's year
+        (1965, [1965, 1973], None, 1965),
+        (1965, [1965, 1973], "around 1960", 1965),
+        (None, [], "1961", 1961),
+        (None, [], None, "Unknown year"),
+    ],
+)
+def test_publication_year_ignores_a_misdated_edition(first, editions, model_year, expected):
+    doc = {"first_publish_year": first, "publish_year": editions}
+    assert openlibrary._publication_year(doc, model_year) == expected

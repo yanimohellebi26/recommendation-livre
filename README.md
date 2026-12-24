@@ -58,6 +58,8 @@ flowchart LR
    the model's behalf: no default score, no stock sentence.
 4. **Verification and enrichment.** The three picks are looked up on Open Library in parallel, by title and by
    the author the model gave, for the cover, author, first publication year and description.
+   Open Library's first year is the earliest date typed on any edition, sometimes a wrong one,
+   so the model's year is used to correct it.
    Among exact title matches, the record with a cover and the most editions wins, so a
    graphic novel or a study guide does not stand in for the book itself. If a lookup fails or
    only finds books by other authors, the card shows the model's metadata, without a cover,

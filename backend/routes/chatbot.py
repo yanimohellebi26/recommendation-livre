@@ -75,7 +75,7 @@ async def _build_books_payload(recommendation_result: dict) -> dict:
     # Fetch all 3 Open Library lookups in parallel; the LLM's author disambiguates the title.
     async def _lookup(cat: str):
         book = llm_books.get(cat)
-        return await get_book_info(book["title"], book.get("author")) if book else None
+        return await get_book_info(book["title"], book.get("author"), book.get("year")) if book else None
 
     ol_results = await asyncio.gather(
         *[_lookup(cat) for cat in CATEGORIES],

@@ -13,7 +13,7 @@ OPEN_LIBRARY_BASE = "https://openlibrary.org"
 _MAX_RETRIES = 2
 _RETRY_DELAY = 1.0
 _SEARCH_LIMIT = 10
-_SEARCH_FIELDS = "key,title,author_name,first_publish_year,cover_i,edition_count"
+_SEARCH_FIELDS = "key,title,author_name,first_publish_year,publish_year,cover_i,edition_count"
 _SOURCE_FIELDS = "title,author_name,first_publish_year,readinglog_count,subject"
 # A title identifies a book when one author has this many readers, and this many times the next one's.
 _MIN_READERS = 100
@@ -61,6 +61,25 @@ def _pick_doc(docs: list[dict], title: str, surname: str | None = None) -> dict 
     if exact:
         return max(exact, key=lambda doc: (bool(doc.get("cover_i")), doc.get("edition_count") or 0))
     return docs[0] if docs else None
+
+
+def _publication_year(doc: dict, model_year: object = None) -> int | str:
+    """The year the book first came out, from Open Library and the model.
+
+    Open Library's ``first_publish_year`` is the earliest date typed on any edition, so one
+    misdated edition is enough to move it back (*Addie LaRue*, 2020, was dated 2015), and a
+    translation filed on its own only has its own date (*The Memory Police*, 1994, was 2020).
+    The model's year settles both cases: a later one counts if an edition carries it, an
+    earlier one because no edition can precede the first.
+    """
+    first = doc.get("first_publish_year")
+    try:
+        claimed = int(str(model_year))
+    except ValueError:
+        return first or "Unknown year"
+    if not first or claimed < first or claimed in (doc.get("publish_year") or []):
+        return claimed
+    return first
 
 
 async def _get_with_retry(
@@ -160,7 +179,7 @@ async def get_source_record(title: str) -> dict | None:
     }
 
 
-async def get_book_info(title: str, author: str | None = None) -> dict | None:
+async def get_book_info(title: str, author: str | None = None, model_year: object = None) -> dict | None:
     """Search Open Library for a book and return its metadata.
 
     A title alone is ambiguous ("The Alchemist" ranks Ben Jonson's 1612 play first), so
@@ -203,7 +222,7 @@ async def get_book_info(title: str, author: str | None = None) -> dict | None:
             real_title = first.get("title", "Unknown title")
             author_names = first.get("author_name") or ["Unknown author"]
             author = _clean_author(author_names[0])
-            year = first.get("first_publish_year", "Unknown year")
+            year = _publication_year(first, model_year)
             cover_id = first.get("cover_i")
             cover_url = f"https://covers.openlibrary.org/b/id/{cover_id}-L.jpg" if cover_id else None
 

@@ -159,7 +159,7 @@ function App() {
               <div>
                 {answer.recordedAt && (
                   <p className="results__recorded">
-                    Saved answer from {longDate(answer.recordedAt)}, shown as the model wrote it.
+                    Saved answer from {longDate(answer.recordedAt)}, shown as the model wrote it, with the publication years checked since.
                   </p>
                 )}
                 <p>{answer.reply}</p>
