@@ -64,16 +64,38 @@ h1 {
   font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
   font-weight: 600;
   line-height: 1.12;
-  text-align: center;
   text-wrap: balance;
-  margin: 0.35rem 0 1.4rem;
+  margin: 0.35rem 0 1.1rem;
 }
+
+/* --- The counter: a drawer of cards on the left, the answer on the right --- */
+.counter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 2.4rem;
+  padding-bottom: 1.6rem;
+}
+
+/* Divider tabs of a card drawer; the one in view belongs to the white card. */
+.tabs { display: flex; gap: 4px; padding: 0 1.2rem; }
+.tabs button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--green-edge);
+  color: var(--on-green);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.tabs button:last-child { margin-left: auto; }
+.tabs button:hover:not(:disabled, [aria-pressed="true"]) { background: #55726a; }
+.tabs button[aria-pressed="true"] { background: var(--card); color: var(--ink); cursor: default; }
+.tabs button:disabled { cursor: default; }
 
 /* --- Loan card --- */
 .loan-card {
   --focus: #6d5415;
-  max-width: 860px;
-  margin: 0 auto;
   padding: 1.6rem 1.9rem 1.4rem;
   display: grid;
   grid-template-columns: 1fr 158px;
@@ -183,56 +205,35 @@ h1 {
 .send:active:not(:disabled) { transform: translateY(1px); }
 .send:disabled { background: #dfe5e1; color: #56645e; cursor: default; }
 
-/* --- Under the card: examples, waiting, trouble --- */
-.desk { max-width: 860px; min-height: 9.4rem; margin: 0 auto; padding: 1.2rem 0 1.5rem; }
-
-.examples p { padding: 0 0 0.2rem; color: var(--on-green-soft); }
-.examples ul { padding: 0; list-style: none; }
-.examples button {
-  width: 100%;
-  padding: 0.35rem 0;
+/* --- The answer, or what stands in for it --- */
+.desk h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  scroll-margin-top: 1.25rem;
+  text-wrap: balance;
+}
+.desk h2:focus { outline: none; }
+.desk p { max-width: 68ch; }
+.desk__model { margin-top: 0.7rem; color: var(--on-green-soft); font-size: 1rem; }
+.desk button {
+  min-height: 2.75rem;
+  padding: 0;
   border: 0;
   background: none;
-  text-align: left;
-  color: var(--on-green-soft);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
-.examples b { color: var(--on-green); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--green-edge); }
-.examples button:hover, .examples button:hover b { color: #fff; text-decoration-color: currentColor; }
 
-.waiting { display: grid; grid-template-columns: 5rem 1fr; }
+.waiting { display: grid; grid-template-columns: 3.6rem 1fr; }
 .waiting__clock { font: 700 1.5rem/1.2 var(--typed); }
 .waiting ol { margin: 0.3rem 0; padding-left: 1.3rem; color: var(--on-green-soft); }
 .waiting cite { color: var(--on-green); }
 
 .trouble { padding: 1rem 1.2rem; background: var(--card); color: var(--ink); border-radius: 3px; --focus: #6d5415; }
 .trouble p:first-child { font-weight: 600; margin-bottom: 0.3rem; }
-.trouble button, .results__model button {
-  padding: 0.3rem 0;
-  border: 0;
-  background: none;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-/* --- Results --- */
-.results__intro {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 0 2rem;
-  padding-bottom: 1.6rem;
-}
-.results__intro h2 {
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.15;
-  scroll-margin-top: 1.25rem;
-  text-wrap: balance;
-}
-.results__intro h2:focus { outline: none; }
-.results__intro p { max-width: 68ch; }
-.results__recorded { font-weight: 600; }
-.results__model { color: var(--on-green-soft); }
 
 /* --- Shelf --- */
 .shelf {
@@ -246,6 +247,7 @@ h1 {
 }
 .bay { min-width: 0; background: var(--green-deep); }
 .bay__books {
+  container-type: inline-size;
   height: 292px;
   padding-top: 14px;
   display: flex;
@@ -303,6 +305,8 @@ h1 {
 /* A book is a real box corner: spine and cover share a hinge and turn together. */
 .book {
   --turn: 620ms cubic-bezier(0.45, 0, 0.2, 1);
+  --spine: var(--spine-width);
+  --cover: min(var(--shelf-height, 278px) * 0.62, 100cqw - 4px);
   position: relative;
   flex: none;
   width: var(--spine);
@@ -312,12 +316,13 @@ h1 {
   border: 0;
   background: none;
   perspective: 900px;
-  transition: width var(--turn);
-  animation: shelve 480ms cubic-bezier(0.25, 0.8, 0.35, 1) calc(var(--order) * 170ms + 250ms) both;
+  transition: width var(--turn), translate 220ms ease-out;
 }
+.book--new { animation: shelve 480ms cubic-bezier(0.25, 0.8, 0.35, 1) calc(var(--order) * 170ms + 250ms) both; }
 .book:focus-visible { outline-offset: -3px; z-index: 1; }
 @keyframes shelve { from { transform: translateY(-112%); } }
-.book--open { width: calc(var(--shelf-height, 278px) * 0.62); }
+.book--facing { width: var(--cover); }
+.book--facing:hover, .book--open { translate: 0 -8px; }
 
 .book__hinge {
   position: absolute;
@@ -326,7 +331,7 @@ h1 {
   transform: translateX(var(--spine));
   transition: transform var(--turn);
 }
-.book--open .book__hinge { transform: translateX(0); }
+.book--facing .book__hinge { transform: translateX(0); }
 
 .book__spine, .book__cover { position: absolute; top: 0; bottom: 0; transition: transform var(--turn), background-color 300ms, color 300ms; }
 .book__spine {
@@ -345,8 +350,8 @@ h1 {
     linear-gradient(transparent 10px, var(--band) 10px 16px, transparent 16px),
     var(--cloth);
 }
-.book--open .book__spine { transform: rotateY(-90deg); }
-.book:not(.book--open):hover .book__hinge { transform: translateX(var(--spine)) translateZ(26px); }
+.book--facing .book__spine { transform: rotateY(-90deg); }
+.book:not(.book--facing):hover .book__hinge { transform: translateX(var(--spine)) translateZ(26px); }
 
 .book__title {
   flex: 1;
@@ -376,13 +381,13 @@ h1 {
 
 .book__cover {
   left: 0;
-  width: calc(var(--shelf-height, 278px) * 0.62);
+  width: var(--cover);
   transform-origin: left;
   transform: rotateY(90deg);
   background: var(--cloth);
 }
-.book--open .book__cover { transform: none; }
-.book__cover img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.book--facing .book__cover { transform: none; }
+.book__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .book__plain {
   height: 100%;
   padding: 1.2rem 0.9rem;
@@ -390,9 +395,14 @@ h1 {
   flex-direction: column;
   justify-content: space-between;
   text-align: left;
-  color: #1d2724;
+  color: var(--ink);
 }
 .book__plain b { font-size: 1.25rem; line-height: 1.15; }
+
+/* In a narrow bay the other saved books would cut the cover, so they wait until none faces out. */
+@container (max-width: 320px) {
+  .shelf:not(.shelf--spines) .book:not(.book--facing, .book--new) { display: none; }
+}
 
 /* --- Slips under each bay --- */
 .slips { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 8px; gap: 8px; }
@@ -460,9 +470,11 @@ h1 {
   font-size: 1rem;
 }
 
+@media (max-width: 1150px) {
+  .counter { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+}
+
 @media (max-width: 860px) {
-  .results__intro { display: block; }
-  .results__intro h2 { margin-bottom: 0.5rem; }
   .modes { flex-direction: column; gap: 0.6rem; }
 }
 
@@ -487,9 +499,9 @@ h1 {
   .modes { gap: 0.4rem; }
   .send { width: 100%; margin: 0; }
 
-  .desk { padding: 0.9rem 0 1.2rem; }
-  .examples button { padding: 0.55rem 0; line-height: 1.35; }
-  .waiting { grid-template-columns: 3.6rem 1fr; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-bottom: 3px; padding: 0; }
+  .tabs button { padding: 0 0.5rem; border-radius: 3px; }
+  .tabs button:last-child { margin: 0; }
 
   .shelf { --shelf-height: 172px; gap: 5px; padding: 8px 5px 0; }
   .bay__books { height: 214px; }
@@ -497,6 +509,11 @@ h1 {
   .holder { padding: 1px 0.3rem; border-width: 2px; font-size: 0.875rem; font-stretch: 85%; }
   .book__spine { padding: 22px 0 8px; gap: 4px; }
   .book__title { font-size: 0.95rem; font-stretch: 75%; }
+  /* Three spines fill a bay here. */
+  .shelf--spines .volumes,
+  .shelf--spines .book__label { display: none; }
+  .shelf--spines .book { --spine: calc((100cqw - 6px) / 3); margin: 0 1px; }
+  .shelf--spines .book__title { font-size: 0.85rem; }
   .book__label { width: 34px; font-size: 0.8rem; }
 
   .slips { grid-template-columns: 1fr; padding: 0; margin-top: 8px; }
@@ -505,6 +522,10 @@ h1 {
   .slip__label { display: inline; }
   .bottom { display: block; }
   .bottom p + p { margin-top: 0.7rem; }
+}
+
+@media (max-width: 359px) {
+  .loan-card__dates { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

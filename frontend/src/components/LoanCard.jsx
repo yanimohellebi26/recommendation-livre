@@ -8,7 +8,7 @@ const MODES = [
   { value: "deep", name: "Deep", help: "Same model, given longer to reason" },
 ];
 
-function LoanCard({ card, onChange, onSubmit, engines, stamps, dateLines, loading, titleRef, submitRef }) {
+function LoanCard({ card, onChange, onSubmit, engines, stamps, dateLines, loading, titleRef }) {
   const ready = card.title.trim() && card.feeling.trim();
   const set = (field) => (event) => onChange({ ...card, [field]: event.target.value });
 
@@ -99,7 +99,7 @@ function LoanCard({ card, onChange, onSubmit, engines, stamps, dateLines, loadin
           </label>
         )}
 
-        <button className="send" type="submit" ref={submitRef} disabled={!ready || loading}>
+        <button className="send" type="submit" disabled={!ready || loading}>
           {loading ? "Finding three books" : "Find three books"}
         </button>
       </div>

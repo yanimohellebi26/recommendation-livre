@@ -1,0 +1,42 @@
+{
+  "https://covers.openlibrary.org/b/id/8597976-L.jpg": {
+    "cloth": "rgb(48, 75, 144)",
+    "band": "rgb(135, 120, 110)",
+    "ink": "#ffffff"
+  },
+  "https://covers.openlibrary.org/b/id/8753949-L.jpg": {
+    "cloth": "rgb(9, 8, 8)",
+    "band": "rgb(111, 84, 49)",
+    "ink": "#ffffff"
+  },
+  "https://covers.openlibrary.org/b/id/10092261-L.jpg": {
+    "cloth": "rgb(42, 38, 40)",
+    "band": "rgb(142, 103, 77)",
+    "ink": "#ffffff"
+  },
+  "https://covers.openlibrary.org/b/id/997896-L.jpg": {
+    "cloth": "rgb(140, 210, 87)",
+    "band": "rgb(74, 81, 67)",
+    "ink": "#14191a"
+  },
+  "https://covers.openlibrary.org/b/id/15223719-L.jpg": {
+    "cloth": "rgb(84, 108, 119)",
+    "band": "rgb(44, 46, 48)",
+    "ink": "#ffffff"
+  },
+  "https://covers.openlibrary.org/b/id/8310729-L.jpg": {
+    "cloth": "rgb(117, 104, 18)",
+    "band": "rgb(3, 3, 4)",
+    "ink": "#ffffff"
+  },
+  "https://covers.openlibrary.org/b/id/9157148-L.jpg": {
+    "cloth": "rgb(41, 52, 44)",
+    "band": "rgb(121, 144, 138)",
+    "ink": "#ffffff"
+  },
+  "https://covers.openlibrary.org/b/id/9330577-L.jpg": {
+    "cloth": "rgb(204, 206, 211)",
+    "band": "rgb(140, 142, 148)",
+    "ink": "#14191a"
+  }
+}

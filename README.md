@@ -20,12 +20,12 @@ answer usually takes 5 to 15 seconds.
 OpenAI when a key is set; the demo has none. Each answer names its model, and
 [`/health`](https://bookbot-api.vercel.app/health) lists the engines available.
 
-![BookBot: three recommended books on a library shelf, one turned to show its cover, with the reason for each below](docs/screenshot.webp)
+![BookBot on arrival: a filled-in loan card, the model's answer beside it, and a shelf where the three recommended books face out](docs/screenshot.webp)
 
 <sub>Real output of Gemini 3.5 Flash (23 December 2026) for "I loved *The Night Circus* because it
 felt like walking through a dream, and the romance took its time". Covers, authors, years and descriptions
 come from Open Library; the reply, the hooks and the match explanations are written by the
-model.</sub>
+model. This is the saved answer the page opens on.</sub>
 
 ## How it works
 
@@ -68,11 +68,15 @@ flowchart LR
 Other choices worth noting:
 
 - **The interface is a loan card and a shelf.** Each book arrives spine out, bound in the main
-  colour of its real cover (read in the browser from the Open Library image), and turns to its
-  cover when picked. The three reasons sit side by side under the shelf.
+  colour of its real cover (read in the browser from the Open Library image), then turns to its
+  cover. The three reasons sit side by side under the shelf.
+- **There is something to read before typing.** The page opens on a saved card and the answer the
+  model gave it, with its date. Tabs switch between three saved cards and a blank one; the shelf
+  holds the books of all three.
 - **Honest waiting and failing.** While the model works, the page lists what the API does without
-  pretending to track it. If the API is down or out of quota, it offers a real answer saved earlier,
-  shown with its date (`frontend/src/data/recorded.json`, made by `scripts/record-examples.mjs`).
+  pretending to track it. If the API is down or out of quota, the saved answers still open
+  (`frontend/src/data/recorded.json`, made by `scripts/record-examples.mjs`; four publication
+  years were corrected by hand afterwards).
 - **Provider fallback.** Gemini is tried first; if it is unavailable (missing key, quota,
   timeout) the request goes to OpenAI, if a key is set. The answer names the model that wrote
   it, and a model menu appears only when the API has more than one engine.
@@ -204,8 +208,8 @@ backend/
 frontend/
   src/App.jsx              the page: card, waiting, errors, results
   src/components/          LoanCard (the sentence), DateStamp, Shelf (spines, covers, reasons)
-  src/lib/                 API client, call numbers, cover colours
-  src/data/                example sentences and their saved answers
+  src/lib/                 API client, card edits, call numbers, cover colours
+  src/data/                example sentences, their saved answers and cover colours
   tests/                   unit tests (node --test)
 ```
 
@@ -215,9 +219,8 @@ frontend/
   whether it is a good match.
 - "Not verified" does not mean invented: some translated books are only filed under their
   original title and are not found by their English one.
-- Years come from Open Library's record and can be wrong, especially for translations that
-  Open Library files under their original title (*The Invisible Life of Addie LaRue*, in the
-  screenshot above, came out in 2020).
+- Years come from Open Library's record, checked against the model's, and can still be wrong,
+  especially for translations filed under their original title.
 - The `confidence` in the API's answer is the model's own estimate, not a measured accuracy; the
   interface does not show it.
 - The rate limits, including the daily cap, live in process memory: they reset on restart and
