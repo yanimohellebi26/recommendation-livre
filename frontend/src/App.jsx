@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import LoanCard from "./components/LoanCard";
 import Shelf from "./components/Shelf";
-import { EXAMPLES } from "./data/examples";
 import recorded from "./data/recorded.json";
 import { DEFAULT_PROVIDER, explainError, fetchEngines, recommend } from "./lib/api";
+import { OWN, editCard } from "./lib/card";
 import "./App.css";
 
 const REPOSITORY = "https://github.com/yanimohellebi26/recommendation-livre";
-const EMPTY_CARD = { title: "", feeling: "", mode: "flash", provider: DEFAULT_PROVIDER };
 const DATE_LINES = 4;
 
+const noon = (iso) => new Date(`${iso}T12:00:00`);
 const longDate = (iso) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  noon(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+const savedAnswer = ({ title, recordedAt, answer }) => ({ ...answer, title, recordedAt });
+const savedStamps = (index) => [{ id: index, date: noon(recorded[index].recordedAt) }];
 
 /** What the API does with a card, in order. It reports no progress, so no step is ticked off. */
 function Waiting({ title }) {
@@ -38,36 +41,55 @@ function Waiting({ title }) {
 }
 
 function App() {
-  const [card, setCard] = useState(EMPTY_CARD);
+  // The page opens on a saved card and its answer, so there is a result to read before typing.
+  const [view, setView] = useState(0);
+  const [card, setCard] = useState({
+    title: recorded[0].title,
+    feeling: recorded[0].feeling,
+    mode: "flash",
+    provider: DEFAULT_PROVIDER,
+  });
+  const [stamps, setStamps] = useState(() => savedStamps(0));
+  // { title, recordedAt? or id and seconds, ...the API's answer }
+  const [answer, setAnswer] = useState(() => savedAnswer(recorded[0]));
   const [engines, setEngines] = useState({});
-  const [stamps, setStamps] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  // { title, recordedAt?, seconds?, id, ...the API's answer }
-  const [answer, setAnswer] = useState(null);
 
+  const own = useRef(null); // the visitor's card, kept while they look at a saved one
   const titleRef = useRef(null);
-  const submitRef = useRef(null);
   const headingRef = useRef(null);
+  const liveId = answer?.id;
 
   useEffect(() => {
     fetchEngines().then(setEngines).catch(() => {});
   }, []);
 
+  // A live answer takes the focus. Saved ones change in place, next to the tab just pressed.
   useEffect(() => {
-    if (!answer) return;
+    if (!liveId) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stacked = window.matchMedia("(max-width: 1150px)").matches;
     headingRef.current?.focus({ preventScroll: true });
-    headingRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-  }, [answer]);
+    headingRef.current?.scrollIntoView({
+      behavior: calm ? "auto" : "smooth",
+      block: stacked ? "start" : "nearest",
+    });
+  }, [liveId]);
+
+  const edit = (next) => {
+    const edited = editCard(view, card, next);
+    if (edited.view !== view) setStamps([]);
+    setView(edited.view);
+    setCard(edited.card);
+  };
 
   const submit = async () => {
     const started = new Date();
     const title = card.title.trim();
-    setStamps((previous) => {
-      const next = { id: (previous.at(-1)?.id ?? -1) + 1, date: started };
-      return previous.length === DATE_LINES ? [next] : [...previous, next];
-    });
+    const earlier = view === OWN && stamps.length < DATE_LINES ? stamps : [];
+    setView(OWN);
+    setStamps([...earlier, { id: (stamps.at(-1)?.id ?? recorded.length) + 1, date: started }]);
     setError("");
     setAnswer(null);
     setLoading(true);
@@ -81,17 +103,24 @@ function App() {
     }
   };
 
-  const pickExample = (example) => {
-    setCard((current) => ({ ...current, ...example }));
-    // Focus once React has enabled the button.
-    requestAnimationFrame(() => submitRef.current?.focus());
+  const openSaved = (index) => {
+    if (view === OWN) own.current = { card, stamps, answer };
+    const { title, feeling } = recorded[index];
+    setView(index);
+    setCard((current) => ({ ...current, title, feeling }));
+    setStamps(savedStamps(index));
+    setAnswer(savedAnswer(recorded[index]));
+    setError("");
   };
 
-  const showRecorded = () => {
-    const match = recorded.find(({ title }) => title === card.title.trim()) || recorded[0];
+  /** The visitor's card: the one they left, or a blank one. */
+  const openOwn = (kept) => {
+    setView(OWN);
+    setCard((current) => ({ ...current, title: kept?.card.title ?? "", feeling: kept?.card.feeling ?? "" }));
+    setStamps(kept?.stamps ?? []);
+    setAnswer(kept?.answer ?? null);
     setError("");
-    setCard((current) => ({ ...current, title: match.title, feeling: match.feeling }));
-    setAnswer({ ...match.answer, title: match.title, recordedAt: match.recordedAt, id: Date.now() });
+    titleRef.current?.focus();
   };
 
   const changeSentence = () => {
@@ -111,66 +140,94 @@ function App() {
       <main>
         <h1>Finish the sentence, get three books</h1>
 
-        <LoanCard
-          card={card}
-          onChange={setCard}
-          onSubmit={submit}
-          engines={engines}
-          stamps={stamps}
-          dateLines={DATE_LINES}
-          loading={loading}
-          titleRef={titleRef}
-          submitRef={submitRef}
-        />
-
-        <div className="desk">
-          {loading && <Waiting title={card.title.trim()} />}
-
-          {error && (
-            <div className="trouble" role="alert">
-              <p>{error}</p>
-              <p>
-                Meanwhile, you can look at a real answer saved on {longDate(recorded[0].recordedAt)}.{" "}
-                <button type="button" onClick={showRecorded}>Show the saved answer</button>
-              </p>
+        <div className="counter">
+          <div>
+            <div className="tabs" role="group" aria-label="Cards">
+              {recorded.map(({ title }, index) => (
+                <button
+                  type="button"
+                  key={title}
+                  aria-pressed={view === index}
+                  disabled={loading}
+                  onClick={() => openSaved(index)}
+                >
+                  {title}
+                </button>
+              ))}
+              <button
+                type="button"
+                aria-pressed={view === OWN}
+                disabled={loading}
+                onClick={() => view !== OWN && openOwn(own.current)}
+              >
+                Your own book
+              </button>
             </div>
-          )}
 
-          {!loading && !error && (
-            <div className="examples">
-              <p id="examples-title">No book in mind? Borrow a sentence:</p>
-              <ul aria-labelledby="examples-title">
-                {EXAMPLES.map((example) => (
-                  <li key={example.title}>
-                    <button type="button" onClick={() => pickExample(example)}>
-                      <b>{example.title}</b> because {example.feeling}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+            <LoanCard
+              card={card}
+              onChange={edit}
+              onSubmit={submit}
+              engines={engines}
+              stamps={stamps}
+              dateLines={DATE_LINES}
+              loading={loading}
+              titleRef={titleRef}
+            />
+          </div>
+
+          <section className="desk" aria-label="Answer">
+            {loading && <Waiting title={card.title.trim()} />}
+
+            {error && (
+              <div className="trouble" role="alert">
+                <p>{error}</p>
+                <p>The three saved answers still open.</p>
+                <button type="button" onClick={() => openSaved(0)}>Show a saved answer</button>
+              </div>
+            )}
+
+            {answer && (
+              <>
+                <h2 ref={headingRef} tabIndex={-1}>After {answer.title}</h2>
+                <p>{answer.reply}</p>
+                <p className="desk__model">
+                  {answer.recordedAt
+                    ? `Saved answer, written by ${answer.model} on ${longDate(answer.recordedAt)}. Publication years were checked since.`
+                    : `Chosen by ${answer.model} in ${answer.seconds} seconds.`}
+                </p>
+                {answer.recordedAt ? (
+                  <button type="button" onClick={() => openOwn(null)}>Write your own card</button>
+                ) : (
+                  <button type="button" onClick={changeSentence}>Change the sentence</button>
+                )}
+              </>
+            )}
+
+            {!loading && !error && !answer && (
+              <>
+                <h2>A blank card</h2>
+                <p>
+                  Name a book, then say what stayed with you: a mood, a character, the way it ended. The model
+                  reads both.
+                </p>
+                <p className="desk__model">
+                  The coloured books on the shelf come from the three saved cards. Yours will take their place.
+                </p>
+              </>
+            )}
+          </section>
         </div>
 
-        <section className="results" aria-label="Recommended books">
-          {answer && (
-            <div className="results__intro">
-              <h2 ref={headingRef} tabIndex={-1}>After {answer.title}</h2>
-              <div>
-                {answer.recordedAt && (
-                  <p className="results__recorded">
-                    Saved answer from {longDate(answer.recordedAt)}, shown as the model wrote it, with the publication years checked since.
-                  </p>
-                )}
-                <p>{answer.reply}</p>
-                <p className="results__model">
-                  Chosen by {answer.model}{answer.seconds ? ` in ${answer.seconds} seconds` : ""}.{" "}
-                  <button type="button" onClick={changeSentence}>Change the sentence</button>
-                </p>
-              </div>
-            </div>
-          )}
-          <Shelf key={answer?.id ?? "empty"} answer={answer} loading={loading} />
+        <section aria-label="Recommended books">
+          <Shelf
+            key={liveId ?? (loading ? "searching" : "saved")}
+            answer={answer}
+            saved={recorded}
+            facing={answer?.recordedAt ? recorded.findIndex(({ title }) => title === answer.title) : -1}
+            onPickSaved={openSaved}
+            loading={loading}
+          />
         </section>
       </main>
 

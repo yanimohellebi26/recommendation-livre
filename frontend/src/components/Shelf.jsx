@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import bindings from "../data/bindings.json";
 import { callNumber, cleanDescription, openLibraryUrl, spineSize } from "../lib/books";
 import { PLAIN_BINDING, readCover } from "../lib/coverColors";
 
@@ -38,37 +39,49 @@ function Volumes({ side, volumes }) {
   );
 }
 
-function Book({ book, open, onToggle, order }) {
-  const [cover, setCover] = useState({ state: "loading", colors: PLAIN_BINDING });
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** A new book lands spine out, then turns to its cover. A saved one is already there: `facing` alone turns it. */
+function Book({ book, isNew = false, facing = false, open = false, onPress, label, order }) {
+  const known = bindings[book.cover_url];
+  const [colors, setColors] = useState(known || PLAIN_BINDING);
+  const [failed, setFailed] = useState(false);
+  const [landed, setLanded] = useState(!isNew);
   const { width, height } = spineSize(book.title);
 
   useEffect(() => {
-    if (!book.cover_url) return;
+    if (!isNew) return;
     let current = true;
-    readCover(book.cover_url)
-      .then((colors) => current && setCover({ state: "ready", colors }))
-      .catch(() => current && setCover({ state: "failed", colors: PLAIN_BINDING }));
+    const colored = book.cover_url && !known
+      ? readCover(book.cover_url).then(
+          (read) => current && setColors(read),
+          () => current && setFailed(true)
+        )
+      : null;
+    // Wait for the cover, but not for long: the title is printed underneath it.
+    Promise.all([sleep(1000 + order * 380), Promise.race([colored, sleep(4000)])])
+      .then(() => current && setLanded(true));
     return () => { current = false; };
-  }, [book.cover_url]);
+  }, [book.cover_url, isNew, known, order]);
 
-  const { cloth, band, ink } = cover.colors;
   const style = {
-    "--spine": `${width}px`,
+    "--spine-width": `${width}px`,
     "--height": `${height}%`,
-    "--cloth": cloth,
-    "--band": band,
-    "--ink": ink,
+    "--cloth": colors.cloth,
+    "--band": colors.band,
+    "--ink": colors.ink,
     "--order": order,
   };
+  const classes = ["book", isNew && "book--new", facing && landed && "book--facing", open && "book--open"];
 
   return (
     <button
       type="button"
-      className={`book ${open ? "book--open" : ""}`}
+      className={classes.filter(Boolean).join(" ")}
       style={style}
-      onClick={onToggle}
-      aria-expanded={open}
-      aria-label={open ? `Put ${book.title} back spine out` : `Turn ${book.title} to its cover`}
+      onClick={onPress}
+      aria-expanded={facing ? open : undefined}
+      aria-label={label}
     >
       <span className="book__hinge">
         <span className="book__spine">
@@ -78,13 +91,12 @@ function Book({ book, open, onToggle, order }) {
           </span>
         </span>
         <span className="book__cover">
-          {book.cover_url && cover.state !== "failed" ? (
-            <img src={book.cover_url} alt="" crossOrigin="anonymous" />
-          ) : (
-            <span className="book__plain">
-              <b>{book.title}</b>
-              <span>{book.author}</span>
-            </span>
+          <span className="book__plain">
+            <b>{book.title}</b>
+            <span>{book.author}</span>
+          </span>
+          {book.cover_url && !failed && (
+            <img src={book.cover_url} alt="" crossOrigin="anonymous" onError={() => setFailed(true)} />
           )}
         </span>
       </span>
@@ -115,7 +127,7 @@ function Slip({ bay, book, insight, open, onToggle, order }) {
       {insight?.why_match && <p className="slip__why">{insight.why_match}</p>}
 
       <button type="button" className="slip__toggle" onClick={onToggle} aria-expanded={open}>
-        {open ? "Put it back" : "Take it off the shelf"}
+        {open ? "Show less" : "More about this book"}
         <span className="visually-hidden">: {book.title}</span>
       </button>
     </article>
@@ -154,31 +166,63 @@ function Details({ book, insight, order }) {
   );
 }
 
-/** Three gaps between bound volumes; the recommendations fill them, spine out. */
-function Shelf({ answer, loading }) {
-  const [openKey, setOpenKey] = useState(null);
-  const toggle = (key) => setOpenKey((current) => (current === key ? null : key));
+/**
+ * Without a live answer the shelf holds the books of every saved card: those of the card in view face
+ * out, the others stand spine out. A live answer has the shelf to itself.
+ */
+function Shelf({ answer, saved, facing, onPickSaved, loading }) {
+  const [open, setOpen] = useState(null); // { key, title }: the title closes it when the card changes
+  const live = Boolean(answer && !answer.recordedAt);
+  const openKey = open && open.title === answer?.title && answer.books[open.key] ? open.key : null;
+  const toggle = (key) => setOpen(openKey === key ? null : { key, title: answer.title });
+
+  const pick = (key, order, id) => {
+    const book = answer.books[key];
+    return (
+      <Book
+        key={id}
+        book={book}
+        isNew={live}
+        facing
+        open={openKey === key}
+        onPress={() => toggle(key)}
+        label={`${openKey === key ? "Show less" : "Show more"} about ${book.title}`}
+        order={order}
+      />
+    );
+  };
+
+  const booksOf = (key, order) => {
+    if (loading || (live && !answer.books[key])) return <span className="gap" />;
+    if (live) return pick(key, order, "live");
+    return saved.map(({ title, answer: { books } }, index) => {
+      if (!books[key]) return null;
+      if (index === facing) return pick(key, order, title);
+      return (
+        <Book
+          key={title}
+          book={books[key]}
+          onPress={() => onPickSaved(index)}
+          label={`${books[key].title}: open the card for ${title}`}
+          order={order}
+        />
+      );
+    });
+  };
 
   return (
     <>
-      <div className={`shelf ${loading ? "shelf--searching" : ""}`}>
-        {BAYS.map(({ key, label }, index) => {
-          const book = answer?.books[key];
-          return (
-            <div className="bay" key={key}>
-              <div className="bay__books">
-                <Volumes side="left" volumes={VOLUMES[index][0]} />
-                {book ? (
-                  <Book book={book} order={index} open={openKey === key} onToggle={() => toggle(key)} />
-                ) : (
-                  <span className="gap" />
-                )}
-                <Volumes side="right" volumes={VOLUMES[index][1]} />
-              </div>
-              <div className="bay__edge"><span className="holder">{label}</span></div>
+      <div className={`shelf ${loading ? "shelf--searching" : ""} ${answer || loading ? "" : "shelf--spines"}`}>
+        {BAYS.map(({ key, label }, index) => (
+          <div className="bay" key={key}>
+            <div className="bay__books">
+              <Volumes side="left" volumes={VOLUMES[index][0]} />
+              {booksOf(key, index)}
+              <Volumes side="right" volumes={VOLUMES[index][1]} />
             </div>
-          );
-        })}
+            <div className="bay__edge"><span className="holder">{label}</span></div>
+          </div>
+        ))}
       </div>
 
       {answer && (
